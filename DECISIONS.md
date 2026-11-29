@@ -236,3 +236,20 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
   current seed values remain hand-assigned placeholders until Phase 3 data
   pipeline (3.03, 3.04, 3.05) replaces them with real sourced data.
 
+## D-021 Danish open data sources verified for Demographics (TODO 3.03)
+
+- Status: Accepted (sources identified; values not yet replaced).
+- Decision: StatBank API (api.statbank.dk) is free, CC 4.0 BY, no registration
+  required, commercial use allowed with source citation. Copenhagen municipality
+  Statistikbank (kk.statistikbank.dk) table KKBEF2 provides population by
+  district, sex, 10-year age groups (20-29, 30-39) and origin; districts match
+  those in `seed_data.py` (Indre By, Østerbro, Nørrebro, Vesterbro/Kongens
+  Enghave, Valby, Vanløse, Brønshøj-Husum, Bispebjerg, Amager Øst, Amager Vest).
+- Reason: confirms real, zero-cost data sources exist before replacing hand-written
+  seed values (budget zero rule).
+- Discarded: replacing hand-written values with invented numbers (prohibited).
+- Consequences: 3.03 marked `[~]` (partly done). Sources verified; values in
+  `seed_data.py` remain hand-assigned until a batch job downloads real data via
+  API and computes the 18-35 share. Still missing: income source per district
+  (per capita vs household not yet determined).
+
