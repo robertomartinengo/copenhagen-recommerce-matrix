@@ -96,6 +96,14 @@ if a decision changes, add a new entry and mark the old one "Superseded by D-0XX
 - Discarded: policies that let `anon` insert leads directly (they would allow public writes and spam).
 - Consequence: if a browser client ever talks to Supabase (e.g. user login, TODO 4.10), policies per user must be designed first.
 
+## D-013 Multi-city schema: cities, zones, zone_metrics
+
+- Status: Accepted (TODO 3.01).
+- Decision: migration `20261115122335_3.01_multicity_schema.sql` adds `cities` (dimension), `zones` (FK to `cities`, `district_code` UNIQUE per city), and `zone_metrics` (dated snapshots for time series). Legacy `copenhagen_zones` keeps `district_code` UNIQUE and gains a nullable `city_id` column; existing rows are preserved and moved into the new model without data loss. `supabase/schema.sql` updated to final state.
+- Reason: a new city must mean new rows, not new code; the CPI needs dated, per-city data to be meaningful (Time series, Saturation index).
+- Discarded: adding a `city` column directly on `copenhagen_zones` without normalisation (would duplicate city metadata); creating separate tables per city.
+- Consequence: the API (`main.py`, `cpi_engine.py`) still reads `copenhagen_zones`; multi-city reads through `zones`/`cities` are left for Phase 3+ work (3.02+). `district_code` remains UNIQUE per city, not globally.
+
 ## D-014 Removal of public setup and deployment instructions
 - Status: Accepted.
 - Decision: all getting-started documentation, local setup commands, Dockerfile,
@@ -187,6 +195,7 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
 - 2026-11-10: Duplicate bot polling eliminated (task 1.12); `_bot_task` reference in `main.py` lifespan prevents duplicate starts on reload, `_telegram_app` in `bot.py` enables clean shutdown via `stop_telegram_bot()`.
 - 2026-11-11: Lead deduplication and unique constraint (task 1.13); migration `20261111000000_dedupe_leads_unique_telegram_user_id.sql` deduplicates existing rows, adds `UNIQUE (telegram_user_id)`, and makes `insert_lead_with_consent` an upsert.
 - 2026-11-11: Security hardening (tasks 1.17-1.19): `POST /leads` endpoint removed from `main.py`; CORS `allow_credentials` set to `False`; no PII or secrets found in `bot.py`/`database.py` logs.
+- 2026-11-15: Multi-city schema migration 20261115122335_3.01_multicity_schema.sql applied: `cities`, `zones`, `zone_metrics` tables created; `copenhagen_zones` keeps `district_code` UNIQUE and gains `city_id`; `supabase/schema.sql` updated to final state.
 
 ## D-019 Consent-aware, auditable lead persistence
 - Status: Implemented in code; production migration pending.

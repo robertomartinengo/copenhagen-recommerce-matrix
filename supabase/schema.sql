@@ -1,7 +1,7 @@
 -- Copenhagen Re-Commerce Matrix — database schema (stato finale)
 -- Righe addittive e ripetibili. Non modificare mai migrazioni già applicate.
 
--- Tabella zone di Copenhagen
+-- Tabella zone di Copenhagen (legacy: mantiene district_code UNIQUE; city_id aggiunto dalla migration 3.01 per il supporto multi-city)
 CREATE TABLE IF NOT EXISTS copenhagen_zones (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
@@ -12,8 +12,55 @@ CREATE TABLE IF NOT EXISTS copenhagen_zones (
     market_gap_score NUMERIC NOT NULL,
     cpi_score NUMERIC DEFAULT 0,
     demographics_score NUMERIC DEFAULT 0,
+    city_id BIGINT,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Tabella città (dimensione multi-city, migration 3.01)
+CREATE TABLE IF NOT EXISTS public.cities (
+    id BIGSERIAL PRIMARY KEY,
+    code TEXT NOT NULL,
+    name TEXT NOT NULL,
+    centroid_lat NUMERIC(10,7),
+    centroid_lon NUMERIC(10,7),
+    population_gen_z INTEGER,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_cities_code ON public.cities(code);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_cities_code_unique ON public.cities(code);
+
+-- Tabella zone per città (migration 3.01): district_code UNIQUE per città
+CREATE TABLE IF NOT EXISTS public.zones (
+    id BIGSERIAL PRIMARY KEY,
+    city_id BIGINT NOT NULL REFERENCES public.cities(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    district_code TEXT NOT NULL,
+    population_gen_z INTEGER,
+    avg_income_dkk NUMERIC,
+    waste_supply_score NUMERIC,
+    market_gap_score NUMERIC,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    UNIQUE (city_id, district_code)
+);
+
+CREATE INDEX IF NOT EXISTS idx_zones_city_id ON public.zones(city_id);
+CREATE INDEX IF NOT EXISTS idx_zones_city_name ON public.zones(city_id, name);
+
+-- Tabella snapshot / serie temporali (migration 3.01)
+CREATE TABLE IF NOT EXISTS public.zone_metrics (
+    id BIGSERIAL PRIMARY KEY,
+    zone_id BIGINT NOT NULL REFERENCES public.zones(id) ON DELETE CASCADE,
+    metric TEXT NOT NULL,
+    value NUMERIC,
+    snapshot_date DATE NOT NULL,
+    source TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    UNIQUE (zone_id, metric, snapshot_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_zone_metrics_zone_id ON public.zone_metrics(zone_id);
+CREATE INDEX IF NOT EXISTS idx_zone_metrics_snapshot_date ON public.zone_metrics(snapshot_date);
 
 -- Tabella lead acquisiti dal bot Telegram
 -- telegram_user_id è UNIQUE: un utente Telegram ha una sola riga lead attiva.
