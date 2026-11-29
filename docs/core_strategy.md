@@ -15,9 +15,23 @@ Il CPI è calcolato con pesi che dipendono dal profilo di business selezionato (
 | Upcycling | 0.40 | 0.20 | 0.40 | 1.00 |
 | Curated Vintage | 0.33 | 0.33 | 0.34 | 1.00 |
 
-- **Supply:** textile waste density and recoverable material volume.
-- **Demographics:** share of the 18-35 target resident base and disposable income (DKK). Derived from `population_gen_z` and `avg_income_dkk` via min-max normalisation (see `D-016` in `DECISIONS.md`).
-- **Market Gap:** resident population versus existing second-hand stores and collection bins.
+### Supply pillar — `waste_supply_score` (0-10)
+**Inputs:** textile waste density (estimated kg of textile waste per capita per year in the district), number of municipal textile collection bins/sorting points, recoverable material volume estimate.
+**Normalization:** min-max normalisation on [0, 10] across all districts within the same city: `normalised = (value - min) / (max - min) * 10`, computed separately for each input component and then averaged. A district with the highest waste supply in the city scores 10, the lowest scores 0.
+**Output:** 0-10 score where higher means more textile waste/supply available for re-commerce.
+**Current state:** values are hand-assigned for prototyping (see `seed_data.py`, TODO 2.09). No real data source yet (see TODO 3.05).
+
+### Demographics pillar — `demographics_score` (0-10)
+**Inputs:** `population_gen_z` (absolute count of residents aged 18-35), `avg_income_dkk` (average annual disposable income in DKK).
+**Normalization:** min-max normalisation on [0, 10] across all districts within the same city for each input separately, avoiding the bug where absolute `population_gen_z` automatically favoured populous districts.
+**Formula:** `demographics_score = 0.6 * gen_z_normalised + 0.4 * income_normalised` (decision D-016 in `DECISIONS.md`; implemented in `seed_data.py::compute_demographics_score`).
+**Output:** 0-10 score where higher means a stronger demographic fit for second-hand retail.
+
+### Market Gap pillar — `market_gap_score` (0-10)
+**Inputs:** resident population, count of existing second-hand/vintage shops, count of textile collection points, competition density per capita.
+**Normalization:** min-max normalisation on [0, 10] across all districts within the same city: `normalised = (value - min) / (max - min) * 10`, computed per component and averaged.
+**Output:** 0-10 score where higher means a larger unmet market opportunity (more demand relative to existing second-hand supply).
+**Current state:** values are hand-assigned for prototyping (see `seed_data.py`, TODO 2.09). No real data source yet (see TODO 3.04 for OpenStreetMap/Overpass data).
 
 ## 2. Strategia di Posizionamento
 - **Oceano Blu:** A differenza dei sistemi GIS tradizionali (es. CARTO) focalizzati solo sul footfall pedonale e su affitti di centro città, il CPI scova quartieri ad alto potenziale di approvvigionamento e presenza Gen Z, abbattendo i costi fisici per le micro-imprese.

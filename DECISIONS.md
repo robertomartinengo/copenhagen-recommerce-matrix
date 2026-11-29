@@ -217,3 +217,22 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
   fields are anonymized while aggregate metadata is retained. The migration must
   be applied and the service-role key verified before production use.
 
+## D-020 CPI pillar formulas (Supply, Demographics, Market Gap)
+
+- Status: Accepted (TODO 3.02).
+- Decision: each CPI pillar is a 0-10 score derived via min-max normalisation
+  within a city. Supply (`waste_supply_score`): inputs = textile waste density,
+  collection bins/sorting points, recoverable material volume; output = higher
+  = more supply. Demographics (`demographics_score`): inputs = `population_gen_z`
+  (18-35 count) and `avg_income_dkk`; formula = `0.6 * gen_z_norm + 0.4 *
+  income_norm` (D-016). Market Gap (`market_gap_score`): inputs = resident
+  population, existing second-hand shops, textile collection points; output =
+  higher = larger unmet market opportunity.
+- Reason: makes the CPI computation honest and auditable; each pillar has
+  explicit inputs, normalization and output scale instead of magic numbers.
+- Discarded: using raw absolute counts without normalization (favours populous
+  districts by construction, see TODO 1.02).
+- Consequences: `docs/core_strategy.md` documents all three pillar formulas;
+  current seed values remain hand-assigned placeholders until Phase 3 data
+  pipeline (3.03, 3.04, 3.05) replaces them with real sourced data.
+
