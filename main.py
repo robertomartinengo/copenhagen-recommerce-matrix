@@ -9,6 +9,7 @@ from supabase import create_client
 from dotenv import load_dotenv
 
 from cpi_engine import calculate_dynamic_cpi
+from schemas import ZoneOut
 from bot import start_telegram_bot, stop_telegram_bot
 
 load_dotenv(override=True)
@@ -103,7 +104,7 @@ def delete_lead(
     return {"deleted": int(deleted)}
 
 
-@app.get("/zones")
+@app.get("/zones", response_model=list[ZoneOut])
 def get_zones(business_type: str = "curated_vintage"):
     # Recupera i dati da Supabase
     response = supabase.table("copenhagen_zones").select("*").execute()

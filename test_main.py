@@ -62,8 +62,8 @@ def test_demographics_score_is_required():
 # ---------------------------------------------------------
 
 FAKE_ZONES = [
-    {"name": "Zona A", "waste_supply_score": 10, "demographics_score": 1, "market_gap_score": 1},
-    {"name": "Zona B", "waste_supply_score": 2, "demographics_score": 8, "market_gap_score": 8},
+    {"name": "Zona A", "district_code": "DK-1111", "population_gen_z": 5000, "avg_income_dkk": 300000.0, "waste_supply_score": 10, "demographics_score": 1, "market_gap_score": 1},
+    {"name": "Zona B", "district_code": "DK-2222", "population_gen_z": 12000, "avg_income_dkk": 280000.0, "waste_supply_score": 2, "demographics_score": 8, "market_gap_score": 8},
 ]
 
 
