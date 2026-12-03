@@ -31,7 +31,7 @@ jobs:
 
     - name: Run Type Checks with Mypy
       run: |
-        mypy cpi_engine.py schemas.py --ignore-missing-imports
+        mypy ai_reporter.py autorouting.py cpi_engine.py dashboard.py database.py pdf_generator.py privacy.py schemas.py seed_data.py --ignore-missing-imports
 
     - name: Run Pytest with Coverage
       env:
@@ -40,4 +40,4 @@ jobs:
       run: |
         pytest --cov=. --cov-report=term-missing
         python -m ruff check .
-        python -m mypy cpi_engine.py schemas.py --ignore-missing-imports
+        python -m mypy ai_reporter.py autorouting.py cpi_engine.py dashboard.py database.py pdf_generator.py privacy.py schemas.py seed_data.py --ignore-missing-imports
