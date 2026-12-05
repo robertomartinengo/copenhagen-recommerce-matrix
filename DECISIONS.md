@@ -253,3 +253,32 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
   API and computes the 18-35 share. Still missing: income source per district
   (per capita vs household not yet determined).
 
+## D-022 Demographics pillar uses KKBEF1 share of 18-35 residents (TODO 3.03 completed)
+
+- Status: Accepted (2026-12-05).
+- Decision: the Demographics pillar input `population_gen_z` in `seed_data.py`
+  is now the share (%) of residents aged 18-35 per district, computed from
+  Copenhagen Municipality Statistikbank table KKBEF1
+  ("Population by marital status, age, sex, district and time", period 2026Q4,
+  CPR register). Data downloaded manually from
+  https://kk.statistikbank.dk/ on 2026-12-05 (two CSVs: one for ages 18-35, one
+  for total population). Formula: `share_18_35 = population(18-35) / population(total) * 100`.
+  `scripts/fetch_demographics.py` configured with TABLE_POPULATION="KKBEF1",
+  VAR_AREA="OMRÅDE", VAR_TIME="TID", VAR_AGE="ALDER",
+  REFERENCE_YEAR="2026Q4", AGE_YOUNG_CODES=18..35; ready for automated monthly
+  refresh via `.github/workflows/update-demographics.yml`.
+- Reason: using the share (not the absolute count) avoids favouring populous
+  districts by construction (see TODO 1.02, D-016). KKBEF1 provides exact
+  single-year ages (18..35) instead of 10-year bands, and is free (CC 4.0 BY,
+  no registration).
+- Discarded: KKBEF2 (discontinued); FOLK1A (municipality level, not district);
+  absolute population counts (favour populous districts).
+- Consequences: `population_gen_z` values replaced with real shares
+  (Indre By 37.85, Østerbro 36.88, Nørrebro 44.59, Vesterbro/Kongens Enghave
+  39.31, Valby 38.68, Vanløse 32.78, Brønshøj-Husum 27.26, Bispebjerg 42.04,
+  Amager Øst 40.00, Amager Vest 37.89). Frederiksberg has no KKBEF1 row
+  (separate municipality) and keeps a hand-assigned value pending a source.
+  District-level income (`avg_income_dkk`) still hand-assigned: no free
+  district-level income API found yet. 3.03 marked `[x]` in TODO.md.
+
+

@@ -30,22 +30,31 @@ SEED_PATH = Path(__file__).resolve().parents[1] / "seed_data.py"
 # ---------------------------------------------------------------------------
 # CONFIGURA QUI I CODICI TABELLA DOPO AVERLI VERIFICATI SU api.statbank.dk
 # ---------------------------------------------------------------------------
-# Esempio di tabella candidata (da verificare): popolazione per età e comune.
-TABLE_POPULATION = ""  # es. "FOLK1A" o simile — da cercare su StatBank
+# Tabella popolazione per distretto ed età (verificata su kk.statistikbank.dk).
+# Fonte: KKBEF1 "Population by marital status, age, sex, district and time",
+# periodo 2026Q4, dati del Comune di Copenhagen (CPR register).
+# Scaricata manualmente da https://kk.statistikbank.dk/ il 2026-12-05.
+TABLE_POPULATION = "KKBEF1"
 
-# Codice della variabile "area/comune" nella tabella (da verificare)
+# Codici variabile della tabella KKBEF1 (da confermare sull'API live prima del primo run automatico).
 VAR_AREA = "OMRÅDE"
-
-# Codice della variabile "tempo/anno" nella tabella (da verificare)
 VAR_TIME = "TID"
-
-# Codice della variabile "età" nella tabella (da verificare)
 VAR_AGE = "ALDER"
 
-# Anno di riferimento più recente disponibile
-REFERENCE_YEAR = "2024"
+# Periodo di riferimento più recente disponibile
+REFERENCE_YEAR = "2026Q4"
 
-# Distretti di Copenhagen (kommunekoder o nomi usati nella tabella StatBank)
+# Classi età che compongono la fascia 18-35 (etichette esatte come restituite da KKBEF1).
+AGE_YOUNG_CODES: list[str] = [
+    "18", "19", "20", "21", "22", "23", "24", "25", "26", "27",
+    "28", "29", "30", "31", "32", "33", "34", "35",
+]
+
+# Tabella reddito medio per distretto (nessuna fonte API gratuita trovata per distretto).
+# Il reddito (avg_income_dkk) resta hand-assigned in seed_data.py in attesa di una fonte verificabile.
+TABLE_INCOME = ""
+
+# Distretti di Copenhagen (nomi esatti come restituiti dalla tabella StatBank scelta)
 COPENHAGEN_DISTRICTS = [
     "Indre By",
     "Østerbro",
@@ -107,13 +116,16 @@ def _extract_values(data: dict[str, Any]) -> list[dict[str, Any]]:
     return rows
 
 
-def compute_gen_z_share(rows: list[dict[str, Any]]) -> dict[str, float | None]:
-    """Calcola la share 18-35 per distretto dalle righe StatBank.
+def compute_gen_z_share(
+    rows: list[dict[str, Any]], young_codes: list[str]
+) -> dict[str, float | None]:
+    """Calcola la share 18-35 per distretto: giovani 18-35 / popolazione totale.
 
     Restituisce un dict {nome_distretto: share_0_1} oppure None se i dati
     non sono disponibili per quel distretto.
     """
-    shares: dict[str, float | None] = {}
+    totals: dict[str, float] = {}
+    young: dict[str, float] = {}
     for row in rows:
         area = row.get("OMRÅDE") or row.get("area") or row.get("district")
         age = row.get("ALDER") or row.get("age") or row.get("alder")
@@ -126,8 +138,17 @@ def compute_gen_z_share(rows: list[dict[str, Any]]) -> dict[str, float | None]:
             continue
         if age in (None, "IALT", "I alt", "Total"):
             continue
-        shares.setdefault(area, 0.0)
-        shares[area] = (shares[area] or 0.0) + value
+        totals.setdefault(area, 0.0)
+        totals[area] += value
+        if age in young_codes:
+            young.setdefault(area, 0.0)
+            young[area] += value
+    shares: dict[str, float | None] = {}
+    for area, total in totals.items():
+        if total > 0:
+            shares[area] = round(young.get(area, 0.0) / total, 4)
+        else:
+            shares[area] = None
     return shares
 
 
@@ -181,11 +202,13 @@ def main() -> None:
         )
         sys.exit(1)
 
-    # Esempio di chiamata: popolazione per distretto, anno, età
+    # Esempio di chiamata: popolazione per distretto, anno, età.
+    # "*" su VAR_AGE chiede tutte le classi età; il filtro 18-35 avviene
+    # dopo in compute_gen_z_share tramite AGE_YOUNG_CODES.
     variables = [
         {"code": VAR_AREA, "values": COPENHAGEN_DISTRICTS},
         {"code": VAR_TIME, "values": [REFERENCE_YEAR]},
-        {"code": VAR_AGE, "values": ["*", "20-29", "30-39"]},  # da verificare
+        {"code": VAR_AGE, "values": ["*"]},
     ]
 
     try:
@@ -194,10 +217,11 @@ def main() -> None:
         sys.exit(1)
 
     rows = _extract_values(data)
-    shares = compute_gen_z_share(rows)
+    shares = compute_gen_z_share(rows, AGE_YOUNG_CODES)
 
     print(json.dumps(shares, ensure_ascii=False, indent=2))
     print("\n[fetch_demographics] Dati scaricati. Verifica i numeri sopra prima di usare --apply.")
+    print("[fetch_demographics] Ogni valore è la share 18-35 (0-1) del distretto.")
 
     if args.apply:
         _update_seed(SEED_PATH, shares)
