@@ -282,3 +282,16 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
   district-level income API found yet. 3.03 marked `[x]` in TODO.md.
 
 
+## D-023 Fully automated demographic refresh (no manual data entry)
+
+- Status: Accepted (2026-12-05).
+- Decision: `copenhagen_stats.py` downloads population data automatically every run:
+  - Copenhagen 10 bydele from kk.statistikbank.dk table KKBEF1 (form POST scraping; no public REST API exists for bydele).
+  - Frederiksberg from api.statbank.dk table FOLK1A (municipality 147, separate municipality).
+  - Share 18-35 computed as pop(18-35) / pop(total) * 100.
+  - `seed_data.py` updated via `--apply` flag.
+- Reason: user requires zero manual data entry every quarter. No free district-level income API exists; `avg_income_dkk` remains hand-assigned pending a source.
+- Discarded: continuing with `scripts/fetch_demographics.py` calling `api.statbank.dk` directly (no district-level data for bydele); manual CSV download + paste (violates zero-manual-entry requirement).
+- Consequences: `scripts/fetch_demographics.py` is now a thin wrapper delegating to `copenhagen_stats.main()`. The GitHub Actions workflow `.github/workflows/update-demographics.yml` should call `copenhagen_stats.py --apply` on a monthly schedule. District-level income remains the one missing automated data source.
+
+
