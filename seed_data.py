@@ -57,7 +57,7 @@ INITIAL_ZONES = [
     {
         "name": "Amager Vest",
         "district_code": "DK-2300",
-        "population_gen_z": 37.89,
+        "population_gen_z": 38.99,
         "avg_income_dkk": 320000,
         "waste_supply_score": 6.8,
         "market_gap_score": 8.0
@@ -65,7 +65,7 @@ INITIAL_ZONES = [
     {
         "name": "Amager Øst",
         "district_code": "DK-2300-E",
-        "population_gen_z": 40.00,
+        "population_gen_z": 40.0,
         "avg_income_dkk": 305000,
         "waste_supply_score": 6.5,
         "market_gap_score": 7.8
@@ -89,7 +89,7 @@ INITIAL_ZONES = [
     {
         "name": "Vanløse",
         "district_code": "DK-2720",
-        "population_gen_z": 32.78,
+        "population_gen_z": 35.23,
         "avg_income_dkk": 330000,
         "waste_supply_score": 5.2,
         "market_gap_score": 6.0
@@ -105,7 +105,7 @@ INITIAL_ZONES = [
     {
         "name": "Frederiksberg",
         "district_code": "DK-2000",
-        "population_gen_z": 13500,
+        "population_gen_z": 32.66,
         "avg_income_dkk": 410000,
         "waste_supply_score": 7.8,
         "market_gap_score": 5.5

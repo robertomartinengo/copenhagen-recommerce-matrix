@@ -1,0 +1,103 @@
+"Population by marital status, age, sex, district and time"
+
+" "," "," "," ","2026Q4"
+"TOT Marital status total"
+" ","TOT Age total"
+" "," ","TOT Sex total"
+" "," "," ","1000 Copenhagen total",674396
+" "," "," ","1001 District - Indre By",58150
+" "," "," ","1002 District - Østerbro",82393
+" "," "," ","1003 District - Nørrebro",79820
+" "," "," ","1004 District - Vesterbro/Kongens Enghave",85842
+" "," "," ","1005 District - Valby",66163
+" "," "," ","1006 District - Vanløse",41039
+" "," "," ","1007 District - Brønshøj-Husum",44960
+" "," "," ","1008 District - Bispebjerg",55939
+" "," "," ","1009 District - Amager Øst",64346
+" "," "," ","1010 District - Amager Vest",92042
+" "," "," ","1099 District - Unlocated",3702
+" "," "," ","2001 Local committee district - Indre By",44629
+" "," "," ","2002 Local committee district - Christianshavn",13521
+" "," "," ","2003 Local committee district - Østerbro",82393
+" "," "," ","2004 Local committee district - Nørrebro",79820
+" "," "," ","2005 Local committee district - Vesterbro",50234
+" "," "," ","2006 Local committee district - Kgs. Enghave",35608
+" "," "," ","2007 Local committee district - Valby",66163
+" "," "," ","2008 Local committee district - Vanløse",41039
+" "," "," ","2009 Local committee district - Brønshøj-Husum",44960
+" "," "," ","2010 Local committee district - Bispebjerg",55939
+" "," "," ","2011 Local committee district - Amager Øst",64346
+" "," "," ","2012 Local committee district - Amager Vest",92042
+" "," "," ","2099 Local committee district - Unlocated",3702
+" "," "," ","20101 Indre By - Middelalderbyen",8896
+" "," "," ","20102 Indre By - Metropolzonen",3099
+" "," "," ","20103 Indre By - Nansensgade-kvarteret",6712
+" "," "," ","20104 Indre By - Øster Farimagsgade-kvarteret",7310
+" "," "," ","20105 Indre By - Østerport",4605
+" "," "," ","20106 Indre By - Frederiksstaden",10661
+" "," "," ","20107 Indre By - Gammelholm og Nyhavn",3346
+" "," "," ","20201 Christianshavn - Neden Vandet",3199
+" "," "," ","20202 Christianshavn - Oven Vandet",6769
+" "," "," ","20203 Christianshavn - Holmen og Refshaleøen",3553
+" "," "," ","20301 Østerbro - Nord/Komponistkvarteret",3618
+" "," "," ","20302 Østerbro - Svanemøllen Syd/Øst",11323
+" "," "," ","20303 Østerbro - Århusgade Nord",9414
+" "," "," ","20304 Østerbro - Århusgade Syd",11916
+" "," "," ","20305 Østerbro - Rosenvænget",10080
+" "," "," ","20306 Østerbro - Ny Ryvang",3282
+" "," "," ","20307 Østerbro - Nord",5047
+" "," "," ","20308 Østerbro - Nordhavn",6671
+" "," "," ","20309 Østerbro - Lyngbyvej Vest",5378
+" "," "," ","20310 Østerbro - Lyngbyvej Øst/Klimakvarteret",7358
+" "," "," ","20311 Østerbro - Fælled",8306
+" "," "," ","20401 Nørrebro - Blågårdskvarteret/Assistens/Rantzausgade",14724
+" "," "," ","20402 Nørrebro - Guldbergskvarteret/Panum/Ravnsborggade",19650
+" "," "," ","20403 Nørrebro - Stefansgade/Nørrebroparken/Lundtoftegade",17675
+" "," "," ","20404 Nørrebro - Mimersgade-kvarteret/ Nørrebro St.",17524
+" "," "," ","20405 Nørrebro - Haraldsgade-kvarteret",10247
+" "," "," ","20501 Vesterbro - Vest",14134
+" "," "," ","20502 Vesterbro - Central",23299
+" "," "," ","20503 Vesterbro - Øst",8095
+" "," "," ","20504 Vesterbro - Syd",4706
+" "," "," ","20601 Kgs. Enghave - Bavnehøj",3991
+" "," "," ","20602 Kgs. Enghave - Gl. Sydhavn",14090
+" "," "," ","20603 Kgs. Enghave - Holmene",17527
+" "," "," ","20701 Valby - Gl. Valby",12532
+" "," "," ","20702 Valby - Syd",21244
+" "," "," ","20703 Valby - Ålholm",9837
+" "," "," ","20704 Valby - Valby Sydvest",15260
+" "," "," ","20705 Valby - Vigerslev",7290
+" "," "," ","20801 Vanløse - Jyllingevej Kvarter",11771
+" "," "," ","20802 Vanløse - Jernbane Allé Kvarter",14251
+" "," "," ","20803 Vanløse - Sallingvej Kvarter",9707
+" "," "," ","20804 Vanløse - Grøndals Park Kvarter",5310
+" "," "," ","20901 Brønshøj-Husum - Husum",15874
+" "," "," ","20902 Brønshøj-Husum - Husum Nord",8837
+" "," "," ","20903 Brønshøj-Husum - Tingbjerg",5793
+" "," "," ","20904 Brønshøj-Husum - Brønshøj",10745
+" "," "," ","20905 Brønshøj-Husum - Bellahøj",3711
+" "," "," ","21001 Bispebjerg - Emdrup",4480
+" "," "," ","21002 Bispebjerg- Ryparken-Lundehus",6544
+" "," "," ","21003 Bispebjerg - Bispebjerg",6207
+" "," "," ","21004 Bispebjerg - Utterslev",5879
+" "," "," ","21005 Bispebjerg - Nordvest",32829
+" "," "," ","21101 Amager Øst - Amagerbro Øst",23498
+" "," "," ","21102 Amager Øst - Sundbyøster",14328
+" "," "," ","21103 Amager Øst - Villakvartererne",15930
+" "," "," ","21104 Amager Øst - Nordøstamager",10590
+" "," "," ","21201 Amager Vest - Amagerbro Vest",7085
+" "," "," ","21202 Amager Vest - Bryggen Syd",5631
+" "," "," ","21203 Amager Vest - Faste Batteri",5601
+" "," "," ","21204 Amager Vest - Gamle Bryggen",7831
+" "," "," ","21205 Amager Vest - Grønjordssøen (Ørestad Nord and Vejlandskvarter)",3784
+" "," "," ","21206 Amager Vest - Kolonihavekvarteret",6038
+" "," "," ","21207 Amager Vest - Sundbyvester",13385
+" "," "," ","21208 Amager Vest - Sundholmsvejs kvarteret",12005
+" "," "," ","21209 Amager Vest - Urbanplanen",4509
+" "," "," ","21210 Amager Vest - Ørestad City",11529
+" "," "," ","21211 Amager Vest - Ørestad Syd",14644
+" "," "," ","29999 Neighborhood - Unlocated",3702
+
+"Source: Calculations made by the City of Copenhagen based on data "
+"from the Civil Registration System (CPR). "
+

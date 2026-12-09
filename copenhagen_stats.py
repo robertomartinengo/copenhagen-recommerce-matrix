@@ -149,50 +149,83 @@ def fetch_frederiksberg_population() -> tuple[str, dict[str, dict[str, int]]]:
 
 
 def _parse_kkbef1_csv(path: Path) -> dict[str, dict[str, int]]:
+    """Parsa un CSV KKBEF1 scaricato da kk.statistikbank.dk.
+
+    Formato atteso (nessun header tradizionale):
+        " "," "," "," ","2026Q4"
+        "TOT Marital status total"
+        " ","TOT Age total"
+        " "," ","TOT Sex total"
+        " "," "," ","1001 District - Indre By",58150
+
+    L'età (es. "TOT Age total", "18 18 year") è in righe separate senza
+    distretto e si applica alle righe distretto che seguono.
+    """
     if not path.exists():
         return {}
+
     with open(path, encoding="latin-1") as f:
         content = f.read()
+
     for sep in [";", ","]:
         reader = csv.reader(io.StringIO(content), delimiter=sep)
         rows = list(reader)
         if not rows:
             continue
-        header = [c.strip().strip('"') for c in rows[0]]
-        area_idx = 0
-        age_idx = None
-        pop_idx = None
-        for i, col in enumerate(header):
-            cl = col.lower()
-            if any(k in cl for k in ["alder", "age"]):
-                age_idx = i
-            if any(k in cl for k in ["indhold", "value", "population", "folketal"]):
-                pop_idx = i
-        if age_idx is None or pop_idx is None:
-            continue
+
         data: dict[str, dict[str, int]] = {}
-        for row in rows[1:]:
-            if len(row) <= max(area_idx, age_idx, pop_idx):
-                continue
-            area_raw = row[area_idx].strip().strip('"')
-            age_raw = row[age_idx].strip().strip('"')
-            pop_raw = row[pop_idx].strip().strip('"')
+        current_age = ""
+
+        for row in rows:
+            # Trova se la riga contiene un codice distretto noto
             dist_code = None
-            for code in COPENHAGEN_DISTRICT_CODES:
-                if area_raw == code or area_raw.startswith(code + " "):
-                    dist_code = code
+            pop_raw = ""
+
+            for i, field in enumerate(row):
+                field = field.strip().strip('"')
+                for code in COPENHAGEN_DISTRICT_CODES:
+                    if field == code or field.startswith(code + " "):
+                        dist_code = code
+                        # La popolazione è l'ultimo campo della riga
+                        pop_raw = row[-1].strip().strip('"')
+                        break
+                if dist_code:
                     break
+
             if dist_code is None:
+                # Non è una riga distretto.
+                # Se l'ultimo campo è un numero (popolazione), è una riga
+                # "Copenhagen total" o simile: salta.
+                last_field = row[-1].strip().strip('"') if row else ""
+                last_clean = last_field.replace(" ", "").replace(".", "").replace(",", "")
+                if last_clean.isdigit():
+                    continue
+
+                # Altrimenti cerca un campo età
+                for field in row:
+                    field = field.strip().strip('"')
+                    if field and field not in (" ", ""):
+                        fl = field.lower()
+                        if any(k in fl for k in ["year", "age", "tot", "ialt", "total"]):
+                            current_age = field
+                            break
                 continue
+
+            # È una riga distretto
             pop = _clean_number(pop_raw)
             data.setdefault(dist_code, {"total": 0, "young_18_35": 0})
-            age_num = _clean_number(age_raw.split()[0]) if age_raw.split() else -1
-            if age_raw.upper() == "TOT" or age_raw.lower() in ("total", "i alt"):
+
+            # Classifica per età corrente
+            if current_age.upper() == "TOT" or "total" in current_age.lower() or "ialt" in current_age.lower():
                 data[dist_code]["total"] += pop
-            elif 18 <= age_num <= 35:
-                data[dist_code]["young_18_35"] += pop
+            else:
+                age_num = _clean_number(current_age.split()[0]) if current_age.split() else -1
+                if 18 <= age_num <= 35:
+                    data[dist_code]["young_18_35"] += pop
+
         if data:
             return data
+
     return {}
 
 
