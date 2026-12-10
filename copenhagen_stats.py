@@ -6,10 +6,8 @@ calculates the 18-35 share per district, and updates seed_data.py.
 Sources (zero budget, no API key required):
   - Copenhagen Municipality Statistikbank (kk.statistikbank.dk), table KKBEF1
     "Population by marital status, age, sex, district and time".
-    NOTE: kk.statistikbank.dk blocks automated POST requests from this host.
-    Download the CSV manually from https://kk.statistikbank.dk/ and place it
-    in data/input/kbbef1_total.csv (total population) and
-    data/input/kbbef1_18_35.csv (ages 18-35). See README in data/input/.
+    Downloaded automatically via Playwright (Chromium headless) and saved to
+    data/input/copenaghen_popolazione.csv. No manual CSV required.
   - Statistics Denmark StatBank API (api.statbank.dk), table FOLK1A
     for Frederiksberg (municipality code 147), which is a separate
     municipality and not present in KKBEF1. Fully automatic.
@@ -25,12 +23,22 @@ import argparse
 import csv
 import io
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 import requests
 
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # playwright installato al volo da ensure_playwright()
+    sync_playwright = None
+
 DST_API_BASE = "https://api.statbank.dk/v1"
+KKBEF1_URL = (
+    "https://kk.statistikbank.dk/statbank5a/SelectVarVal/"
+    "Define.asp?Maintable=KKBEF1&PLanguage=1"
+)
 
 COPENHAGEN_DISTRICT_CODES = [
     "1001",  # Indre By
@@ -68,6 +76,7 @@ REQUEST_TIMEOUT = 30
 INPUT_DIR = Path(__file__).resolve().parent / "data" / "input"
 KKBEF1_TOTAL_CSV = INPUT_DIR / "kkbef1_total.csv"
 KKBEF1_YOUNG_CSV = INPUT_DIR / "kkbef1_18_35.csv"
+COPENHAGEN_POP_CSV = INPUT_DIR / "copenaghen_popolazione.csv"
 
 
 def _clean_number(raw: str) -> int:
@@ -79,6 +88,88 @@ def _clean_number(raw: str) -> int:
         return int(float(s))
     except (ValueError, TypeError):
         return 0
+
+
+def ensure_playwright() -> None:
+    """Installa playwright e chromium se mancanti."""
+    global sync_playwright
+    if sync_playwright is None:
+        print("[copenhagen_stats] Installo playwright...")
+        subprocess.run([sys.executable, "-m", "pip", "install", "playwright"], check=True)
+        from playwright.sync_api import sync_playwright as _sp
+
+        sync_playwright = _sp
+    try:
+        with sync_playwright() as p:
+            p.chromium.launch(headless=True).close()
+    except Exception:
+        print("[copenhagen_stats] Installo chromium...")
+        subprocess.run(
+            [sys.executable, "-m", "playwright", "install", "chromium"], check=True
+        )
+
+
+def download_kkbef1_csv() -> Path:
+    """Scarica KKBEF1 da kk.statistikbank.dk via Playwright e salva in data/input/."""
+    ensure_playwright()
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(accept_downloads=True)
+        page = context.new_page()
+
+        print(f"[copenhagen_stats] Apro {KKBEF1_URL} ...")
+        page.goto(KKBEF1_URL, timeout=60000)
+        page.wait_for_load_state("networkidle")
+
+        # --- Selezione grouping1 = "District" ---
+        grouping1 = page.locator("select").nth(0)
+        grouping1.select_option(value="202132316311319215491")  # "District"
+        page.wait_for_timeout(1000)
+
+        # var1 = distretti 1001-1010
+        page.locator("select").nth(1).select_option(
+            ["1001", "1002", "1003", "1004", "1005", "1006", "1007", "1008", "1009", "1010"]
+        )
+        # var2 = TOT (sesso)
+        page.locator("select").nth(3).select_option(value="TOT")
+        # var3 = TOT + età 18-35
+        page.locator("select").nth(5).select_option(
+            ["TOT"] + [f"{a:02d}" for a in range(18, 36)]
+        )
+        # var4 = TOT (stato civile)
+        page.locator("select").nth(7).select_option(value="TOT")
+        # var5 = primo trimestre (più recente)
+        page.locator("select").nth(9).select_option(index=0)
+
+        # Clicca Forward (SHOW TABLE)
+        page.locator("input[name='Forward']").click()
+        page.wait_for_load_state("networkidle")
+        print("[copenhagen_stats] Tabella mostrata")
+
+        # Pagina risultati: spunta Codes in sep. columns (name='dbl')
+        try:
+            page.locator("input[name='dbl']").check()
+        except Exception:
+            page.locator("input[type='checkbox']").first.check()
+        print("[copenhagen_stats] Codes in sep. columns: spuntato")
+
+        # Seleziona Semicolon sep. (*.csv) (name='fileformatid', value='6')
+        page.locator("select[name='fileformatid']").select_option(value="6")
+        print("[copenhagen_stats] Formato: Semicolon sep. (*.csv)")
+
+        # Clicca submit1 e intercetta il download
+        print("[copenhagen_stats] Avvio download CSV...")
+        with page.expect_download(timeout=60000) as download_info:
+            page.locator("input[name='submit1']").click()
+
+        download = download_info.value
+        download.save_as(str(COPENHAGEN_POP_CSV))
+        print(f"[copenhagen_stats] CSV salvato in: {COPENHAGEN_POP_CSV}")
+        browser.close()
+
+    return COPENHAGEN_POP_CSV
 
 
 def fetch_frederiksberg_population() -> tuple[str, dict[str, dict[str, int]]]:
@@ -148,109 +239,95 @@ def fetch_frederiksberg_population() -> tuple[str, dict[str, dict[str, int]]]:
     return latest_quarter, {FREDERIKSBERG_CODE: {"total": total, "young_18_35": young}}
 
 
-def _parse_kkbef1_csv(path: Path) -> dict[str, dict[str, int]]:
-    """Parsa un CSV KKBEF1 scaricato da kk.statistikbank.dk.
+def _parse_copenaghen_popolazione_csv(path: Path) -> tuple[str, dict[str, dict[str, int]]]:
+    """Parsa il CSV KKBEF1 scaricato da kk.statistikbank.dk via Playwright.
 
-    Formato atteso (nessun header tradizionale):
-        " "," "," "," ","2026Q4"
-        "TOT Marital status total"
-        " ","TOT Age total"
-        " "," ","TOT Sex total"
-        " "," "," ","1001 District - Indre By",58150
+    Formato del file (separatore `;`, codifica cp1252/latin-1):
+        Riga 0: titolo
+        Riga 1: vuota
+        Riga 2: " "," "," "," ","District - Indre By";... (nomi distretti)
+        Riga 3: "Marital status total"
+        Riga 4: " ","Sex total"
+        Riga 5: " "," ","2026Q4"                              <- trimestre (campo 2)
+        Riga 6: " "," "," ","Age total";58150;82393;...       <- totale per distretto (campi 5-14)
+        Riga 7: " "," "," ","18 year";569;744;...             <- età 18
+        ...
+        Riga 21: " "," "," ","35 year";805;1371;...            <- età 35
 
-    L'età (es. "TOT Age total", "18 18 year") è in righe separate senza
-    distretto e si applica alle righe distretto che seguono.
+    Le colonne 5-14 corrispondono rispettivamente a COPENHAGEN_DISTRICT_CODES
+    (1001 Indre By ... 1010 Amager Vest).
     """
     if not path.exists():
-        return {}
+        raise FileNotFoundError(f"CSV non trovato: {path}")
 
-    with open(path, encoding="latin-1") as f:
+    with open(path, encoding="cp1252", errors="replace") as f:
         content = f.read()
 
-    for sep in [";", ","]:
-        reader = csv.reader(io.StringIO(content), delimiter=sep)
-        rows = list(reader)
-        if not rows:
+    reader = csv.reader(io.StringIO(content), delimiter=";")
+    rows = [r for r in reader if r]
+
+    if len(rows) < 7:
+        raise RuntimeError(f"CSV KKBEF1 troppo corto ({len(rows)} righe): {path}")
+
+    # Estrai il trimestre dalla riga 6 (index 5, campo 2)
+    quarter = ""
+    if len(rows[5]) > 2:
+        q_raw = rows[5][2].strip().strip('"')
+        m = re.search(r"\d{4}Q[1-4]", q_raw)
+        if m:
+            quarter = m.group(0)
+
+    # Inizializza dati per ogni distretto (colonne 5-14)
+    data: dict[str, dict[str, int]] = {}
+    for idx, code in enumerate(COPENHAGEN_DISTRICT_CODES):
+        data[code] = {"total": 0, "young_18_35": 0}
+
+    for row in rows:
+        if len(row) < 5:
             continue
+        # Il campo etichetta è solitamente il campo 3 (dopo 3 campi vuoti " ")
+        label = row[3].strip().strip('"') if len(row) > 3 else ""
 
-        data: dict[str, dict[str, int]] = {}
-        current_age = ""
-
-        for row in rows:
-            # Trova se la riga contiene un codice distretto noto
-            dist_code = None
-            pop_raw = ""
-
-            for i, field in enumerate(row):
-                field = field.strip().strip('"')
-                for code in COPENHAGEN_DISTRICT_CODES:
-                    if field == code or field.startswith(code + " "):
-                        dist_code = code
-                        # La popolazione è l'ultimo campo della riga
-                        pop_raw = row[-1].strip().strip('"')
-                        break
-                if dist_code:
-                    break
-
-            if dist_code is None:
-                # Non è una riga distretto.
-                # Se l'ultimo campo è un numero (popolazione), è una riga
-                # "Copenhagen total" o simile: salta.
-                last_field = row[-1].strip().strip('"') if row else ""
-                last_clean = last_field.replace(" ", "").replace(".", "").replace(",", "")
-                if last_clean.isdigit():
-                    continue
-
-                # Altrimenti cerca un campo età
-                for field in row:
-                    field = field.strip().strip('"')
-                    if field and field not in (" ", ""):
-                        fl = field.lower()
-                        if any(k in fl for k in ["year", "age", "tot", "ialt", "total"]):
-                            current_age = field
-                            break
-                continue
-
-            # È una riga distretto
-            pop = _clean_number(pop_raw)
-            data.setdefault(dist_code, {"total": 0, "young_18_35": 0})
-
-            # Classifica per età corrente
-            if current_age.upper() == "TOT" or "total" in current_age.lower() or "ialt" in current_age.lower():
-                data[dist_code]["total"] += pop
+        # Valori per distretto: campi 4..13 (dopo i 4 campi vuoti/etichetta)
+        values = []
+        for col in range(4, 14):
+            if col < len(row):
+                values.append(_clean_number(row[col]))
             else:
-                age_num = _clean_number(current_age.split()[0]) if current_age.split() else -1
+                values.append(0)
+
+        if label == "Age total":
+            for i, code in enumerate(COPENHAGEN_DISTRICT_CODES):
+                data[code]["total"] += values[i]
+        else:
+            # Età singola: verifica se è nel range 18-35
+            m = re.match(r"^(\d+)\s*year", label, re.IGNORECASE)
+            if m:
+                age_num = int(m.group(1))
                 if 18 <= age_num <= 35:
-                    data[dist_code]["young_18_35"] += pop
+                    for i, code in enumerate(COPENHAGEN_DISTRICT_CODES):
+                        data[code]["young_18_35"] += values[i]
 
-        if data:
-            return data
-
-    return {}
+    return quarter, data
 
 
 def fetch_copenhagen_population() -> tuple[str, dict[str, dict[str, int]]]:
-    total_data = _parse_kkbef1_csv(KKBEF1_TOTAL_CSV)
-    young_data = _parse_kkbef1_csv(KKBEF1_YOUNG_CSV)
+    """Scarica (se necessario) e parsa KKBEF1 per Copenaghen.
 
-    if not total_data or not young_data:
-        missing = []
-        if not total_data:
-            missing.append(str(KKBEF1_TOTAL_CSV))
-        if not young_data:
-            missing.append(str(KKBEF1_YOUNG_CSV))
+    Se data/input/copenaghen_popolazione.csv non esiste, lo scarica
+    automaticamente da kk.statistikbank.dk tramite Playwright.
+    """
+    if not COPENHAGEN_POP_CSV.exists():
+        print(f"[copenhagen_stats] CSV mancante, scarico da {KKBEF1_URL} ...")
+        download_kkbef1_csv()
+
+    quarter, data = _parse_copenaghen_popolazione_csv(COPENHAGEN_POP_CSV)
+
+    if not data:
         raise RuntimeError(
-            "CSV KKBEF1 mancanti o non parsabili: " + ", ".join(missing)
+            f"CSV KKBEF1 non parsabile: {COPENHAGEN_POP_CSV}"
         )
-
-    merged: dict[str, dict[str, int]] = {}
-    all_codes = set(total_data.keys()) | set(young_data.keys())
-    for code in all_codes:
-        merged[code] = {
-            "total": total_data.get(code, {}).get("total", 0),
-            "young_18_35": young_data.get(code, {}).get("young_18_35", 0),
-        }
-    return "manual_CSV", merged
+    return quarter, data
 
 
 def calculate_shares(

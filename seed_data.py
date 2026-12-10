@@ -57,7 +57,7 @@ INITIAL_ZONES = [
     {
         "name": "Amager Vest",
         "district_code": "DK-2300",
-        "population_gen_z": 38.99,
+        "population_gen_z": 37.89,
         "avg_income_dkk": 320000,
         "waste_supply_score": 6.8,
         "market_gap_score": 8.0
@@ -89,7 +89,7 @@ INITIAL_ZONES = [
     {
         "name": "Vanløse",
         "district_code": "DK-2720",
-        "population_gen_z": 35.23,
+        "population_gen_z": 32.78,
         "avg_income_dkk": 330000,
         "waste_supply_score": 5.2,
         "market_gap_score": 6.0

@@ -5,8 +5,8 @@ Questo script resta come punto d'ingresso per il workflow
 copenhagen_stats.py, che scarica i dati da:
 
 - Copenhagen Municipality Statistikbank (kk.statistikbank.dk), tabella KKBEF1
-  (CSV scaricati manualmente in data/input/ perché il sito comunale blocca
-  le richieste POST automatizzate).
+  (scaricata automaticamente via Playwright/Chromium headless e salvata in
+  data/input/copenaghen_popolazione.csv).
 - Statistics Denmark StatBank API (api.statbank.dk), tabella FOLK1A
   per Frederiksberg (comune separato, codice 147).
 
