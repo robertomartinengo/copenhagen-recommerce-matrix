@@ -292,6 +292,22 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
   - `seed_data.py` updated via `--apply` flag.
 - Reason: user requires zero manual number entry every quarter. No free district-level income API exists; `avg_income_dkk` remains hand-assigned pending a source. kk.statistikbank.dk has no public REST API and blocks automated form POST, so CSV download is the only viable path.
 - Discarded: continuing with `scripts/fetch_demographics.py` calling `api.statbank.dk` directly (no district-level data for bydele); form POST scraping on kk.statistikbank.dk (server returns 500, blocks automation).
-- Consequences: `scripts/fetch_demographics.py` is now a thin wrapper delegating to `copenhagen_stats.main()`. The GitHub Actions workflow `.github/workflows/update-demographics.yml` should call `copenhagen_stats.py --apply` on a monthly schedule, after the user has placed fresh KKBEF1 CSVs in `data/input/`. District-level income remains the one missing automated data source.
+- Consequences: `scripts/fetch_demographics.py` is now a thin wrapper delegating to `copenhagen_stats.main()`. The GitHub Actions workflow `.github/workflows/update-demographics.yml` should call `copenhagen_stats.py --apply` on a monthly schedule. District-level income remains the one missing automated data source.
+- Status: Superseded by D-024 (2026-12-10). KKBEF1 is now downloaded automatically via Playwright headless browser, no manual CSV placement required.
+
+
+## D-024 Automated KKBEF1 download via Playwright headless browser
+
+- Status: Accepted (2026-12-10).
+- Decision: `copenhagen_stats.py` downloads KKBEF1 population data automatically on every run by scraping the kk.statistikbank.dk ASP statbank5a form with Playwright (Chromium headless):
+  - Opens https://kk.statistikbank.dk/statbank5a/SelectVarVal/Define.asp?Maintable=KKBEF1&PLanguage=1
+  - Selects grouping1="District", then var1 codes 1001-1010 (the 10 Copenhagen bydele)
+  - Selects var2 (kon) = TOT, var3 (alder) = TOT + ages 18-35 (values "18".."35"), var4 (civilstand) = TOT, var5 (Tid) = index 0 (latest quarter)
+  - Clicks Forward (SHOW TABLE), then on the results page checks "Codes in sep. columns" (name='dbl'), selects "Semicolon sep. (*.csv)" (name='fileformatid', value='6'), clicks submit1 and intercepts the download
+  - Saves to data/input/copenaghen_popolazione.csv (encoding cp1252)
+  - Parser extracts quarter from row 6 field 3 (e.g. 2026Q4), reads "Age total" row for district totals and "18 year".."35 year" rows for young population from columns 4-13
+- Reason: user requires fully automatic data refresh with zero manual CSV download every quarter. kk.statistikbank.dk has no public REST API and blocks server-side form POST (HTTP 500), so headless browser automation is the only viable zero-cost path.
+- Discarded: manual CSV download in data/input/ (D-023, now superseded); direct api.statbank.dk calls (no district-level bydele data).
+- Consequences: `copenhagen_stats.py` now includes `ensure_playwright()` and `download_kkbef1_csv()`; `scripts/fetch_demographics.py` remains a thin wrapper; `requirements.txt` adds playwright==1.65.3; `scarica_copenaghen.py` is a standalone test script for the download flow. Limitation: the ASP statbank5a form selectors may change, requiring selector updates.
 
 
