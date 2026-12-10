@@ -311,3 +311,18 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
 - Consequences: `copenhagen_stats.py` now includes `ensure_playwright()` and `download_kkbef1_csv()`; `scripts/fetch_demographics.py` remains a thin wrapper; `requirements.txt` adds playwright==1.65.3; `scarica_copenaghen.py` is a standalone test script for the download flow. Limitation: the ASP statbank5a form selectors may change, requiring selector updates.
 
 
+## D-025 District-level income: Frederiksberg via INDKP101, Copenhagen bydele not available (KKIND1 does not exist)
+
+- Status: Accepted (2026-12-10).
+- Decision: average disposable income (`avg_income_dkk`) for Frederiksberg (code 147) is downloaded automatically from Statistics Denmark StatBank API table INDKP101:
+  - OMRÅDE = 147 (Frederiksberg)
+  - ENHED = 116 (Average income for all people, DKK)
+  - KOEN = MOK (Sex total)
+  - INDKOMSTTYPE = 100 (Disposable income)
+  - Tid = latest year available (2025)
+  - Result: 355,651 DKK, written to seed_data.py via `_update_seed_income()`.
+- Reason: user requires fully automatic data refresh with zero manual entry. INDKP101 is a free API (CC 4.0 BY, no registration) and provides Frederiksberg as a separate municipality (code 147).
+- Discarded: table KKIND1 (municipal income by district) — verified via Playwright inspection of https://kk.statistikbank.dk/statbank5a/SelectVarVal/Define.asp?Maintable=KKIND1&PLanguage=1: the page returns 0 select elements (table does not exist). Also absent from api.statbank.dk table list. Direct api.statbank.dk calls cannot provide the 10 Copenhagen bydele (national API has municipality level only, not bydele).
+- Consequences: `avg_income_dkk` for Frederiksberg is now automated (355,651 DKK, year 2025). `avg_income_dkk` for the 10 Copenhagen bydele remains hand-assigned in `seed_data.py` because no free district-level income API exists. This is documented honestly in TODO.md and DECISIONS.md; no invented numbers are used.
+
+

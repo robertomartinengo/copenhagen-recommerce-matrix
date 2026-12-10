@@ -106,7 +106,7 @@ INITIAL_ZONES = [
         "name": "Frederiksberg",
         "district_code": "DK-2000",
         "population_gen_z": 32.66,
-        "avg_income_dkk": 410000,
+        "avg_income_dkk": 355651,
         "waste_supply_score": 7.8,
         "market_gap_score": 5.5
     }

@@ -9,8 +9,14 @@ Sources (zero budget, no API key required):
     Downloaded automatically via Playwright (Chromium headless) and saved to
     data/input/copenaghen_popolazione.csv. No manual CSV required.
   - Statistics Denmark StatBank API (api.statbank.dk), table FOLK1A
-    for Frederiksberg (municipality code 147), which is a separate
+    for Frederiksberg population (municipality code 147), which is a separate
     municipality and not present in KKBEF1. Fully automatic.
+  - Statistics Denmark StatBank API (api.statbank.dk), table INDKP101
+    for Frederiksberg average disposable income (DKK). Fully automatic.
+    NOTE: table KKIND1 (municipal income by district) does not exist on
+    kk.statistikbank.dk nor on api.statbank.dk; district-level income for the
+    10 Copenhagen bydele is therefore not available from any free API and
+    avg_income_dkk for those districts remains hand-assigned in seed_data.py.
 
 Usage:
     python copenhagen_stats.py           # dry-run: print fetched values
@@ -239,6 +245,79 @@ def fetch_frederiksberg_population() -> tuple[str, dict[str, dict[str, int]]]:
     return latest_quarter, {FREDERIKSBERG_CODE: {"total": total, "young_18_35": young}}
 
 
+def fetch_frederiksberg_income() -> tuple[str, int | None]:
+    """Scarica reddito medio disponibile pro capite di Frederiksberg da INDKP101 (API nazionale).
+
+    Variabili selezionate:
+      - OMRÅDE = 147 (Frederiksberg)
+      - ENHED = 116 (Average income for all people, DKK)
+      - KOEN = MOK (Sex total)
+      - INDKOMSTTYPE = 100 (Disposable income)
+      - Tid = ultimo anno disponibile
+    """
+    meta_resp = requests.get(
+        f"{DST_API_BASE}/tableinfo/INDKP101?format=JSON&lang=en",
+        timeout=REQUEST_TIMEOUT,
+    )
+    meta_resp.raise_for_status()
+    meta = meta_resp.json()
+
+    time_var = next(
+        (v for v in meta.get("variables", []) if v.get("id", "").upper() == "TID"),
+        None,
+    )
+    if time_var is None:
+        raise RuntimeError("Variabile Tid non trovata in INDKP101.")
+    time_values = [v["id"] for v in time_var.get("values", [])]
+    latest_year = sorted(time_values, reverse=True)[0]
+
+    payload = {
+        "table": "INDKP101",
+        "format": "CSV",
+        "lang": "en",
+        "variables": [
+            {"code": "OMRÅDE", "values": [FREDERIKSBERG_CODE]},
+            {"code": "ENHED", "values": ["116"]},
+            {"code": "KOEN", "values": ["MOK"]},
+            {"code": "INDKOMSTTYPE", "values": ["100"]},
+            {"code": "Tid", "values": [latest_year]},
+        ],
+    }
+    data_resp = requests.post(
+        f"{DST_API_BASE}/data/INDKP101", json=payload, timeout=REQUEST_TIMEOUT
+    )
+    data_resp.raise_for_status()
+
+    reader = csv.reader(io.StringIO(data_resp.text), delimiter=";")
+    rows = list(reader)
+    if len(rows) < 2:
+        return latest_year, None
+    header = [c.strip().strip('"') for c in rows[0]]
+    pop_idx = header.index("INDHOLD") if "INDHOLD" in header else len(header) - 1
+    value = _clean_number(rows[1][pop_idx])
+    return latest_year, value if value > 0 else None
+
+
+def _update_seed_income(path: Path, incomes: dict[str, int | None]) -> None:
+    """Aggiorna avg_income_dkk in seed_data.py per i distretti specificati."""
+    text = path.read_text(encoding="utf-8")
+    for code, income in incomes.items():
+        if income is None:
+            continue
+        name = DISTRICT_NAMES.get(code, FREDERIKSBERG_NAME if code == FREDERIKSBERG_CODE else code)
+        pattern = re.compile(
+            rf'(\"name\": \"{re.escape(name)}\".*?\"avg_income_dkk\": )(\d+)',
+            re.DOTALL,
+        )
+        text, n = pattern.subn(lambda m: m.group(1) + str(income), text, count=1)
+        if n == 0:
+            print(
+                f"[copenhagen_stats] AVVISO: distretto '{name}' non trovato in seed_data.py per avg_income_dkk",
+                file=sys.stderr,
+            )
+    path.write_text(text, encoding="utf-8")
+
+
 def _parse_copenaghen_popolazione_csv(path: Path) -> tuple[str, dict[str, dict[str, int]]]:
     """Parsa il CSV KKBEF1 scaricato da kk.statistikbank.dk via Playwright.
 
@@ -405,7 +484,18 @@ def main() -> None:
         print(f"[copenhagen_stats] ERRORE FOLK1A: {exc}", file=sys.stderr)
         frb_data = {}
 
-    if not cph_data and not frb_data:
+    frb_income = None
+    frb_income_year = ""
+    print("[copenhagen_stats] Scaricamento reddito da INDKP101 (Frederiksberg)...")
+    try:
+        frb_income_year, frb_income = fetch_frederiksberg_income()
+        print(
+            f"[copenhagen_stats] Anno reddito Frederiksberg: {frb_income_year}, valore: {frb_income} DKK"
+        )
+    except Exception as exc:
+        print(f"[copenhagen_stats] ERRORE INDKP101: {exc}", file=sys.stderr)
+
+    if not cph_data and not frb_data and frb_income is None:
         print("[copenhagen_stats] Nessun dato scaricato. Esco.", file=sys.stderr)
         sys.exit(1)
 
@@ -418,6 +508,12 @@ def main() -> None:
     if args.apply:
         seed_path = Path(__file__).resolve().parent / "seed_data.py"
         _update_seed(seed_path, shares)
+        incomes = {FREDERIKSBERG_CODE: frb_income} if frb_income else {}
+        if incomes:
+            _update_seed_income(seed_path, incomes)
+            print(
+                f"[copenhagen_stats] avg_income_dkk aggiornato per Frederiksberg: {frb_income} DKK (anno {frb_income_year})"
+            )
         print(f"\n[copenhagen_stats] seed_data.py aggiornato ({seed_path}).")
     else:
         print("\n[copenhagen_stats] Dry-run completo. Usa --apply per aggiornare seed_data.py.")

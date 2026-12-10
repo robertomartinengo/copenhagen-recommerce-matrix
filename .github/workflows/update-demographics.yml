@@ -25,6 +25,10 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
+      - name: Install Playwright Chromium (with system deps)
+        run: |
+          python -m playwright install chromium --with-deps
+
       - name: Run demographics fetch and update seed_data.py
         id: fetch
         run: |
