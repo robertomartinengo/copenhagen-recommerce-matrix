@@ -32,7 +32,7 @@ jobs:
       - name: Run demographics fetch and update seed_data.py
         id: fetch
         run: |
-          python scripts/fetch_demographics.py --apply || true
+          python scripts/fetch_demographics.py --apply
 
       - name: Check for changes
         id: changes
@@ -48,17 +48,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b update-demographics-$(date +%Y%m)
-          git add seed_data.py
+          git checkout main
+          git pull --rebase origin main
+          BRANCH="update-demographics-$(date +%Y%m%d-%H%M)"
+          git checkout -b "$BRANCH"
+          git add seed_data.py data/input/copenaghen_popolazione.csv data/input/copenaghen_reddito.csv
           git commit -m "chore(demographics): update seed_data.py from StatBank API"
-          git push origin update-demographics-$(date +%Y%m)
+          git push origin "$BRANCH"
 
       - name: Create pull request
         if: steps.changes.outputs.changed == 'true'
         run: |
+          BRANCH="update-demographics-$(date +%Y%m%d-%H%M)"
           gh pr create \
             --base main \
-            --head update-demographics-$(date +%Y%m) \
+            --head "$BRANCH" \
             --title "chore(demographics): update seed_data.py from StatBank API" \
             --body "Automatic update of district demographic data from Statistics Denmark StatBank API.\n\nPlease review the changed values in seed_data.py before merging. No real secrets or personal data are included." \
             --label chore
