@@ -326,3 +326,14 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
 - Consequences: `avg_income_dkk` for Frederiksberg is now automated (355,651 DKK, year 2025). `avg_income_dkk` for the 10 Copenhagen bydele remains hand-assigned in `seed_data.py` because no free district-level income API exists. This is documented honestly in TODO.md and DECISIONS.md; no invented numbers are used.
 
 
+## D-026 District-level income fully automated: KKIND3 for Copenhagen bydele, INDKP101 for Frederiksberg
+
+- Status: Accepted (2026-12-10).
+- Decision: average disposable income (`avg_income_dkk`) for all 11 districts is now fully automated:
+  - 10 Copenhagen bydele (codes 1001-1010): downloaded via Playwright (Chromium headless) scraping kk.statistikbank.dk table KKIND3 ("Income for persons (14 years +) by district, unit, sex and type of income"). Selections: District = 1001-1010, UNIT = "003" (Average income for people with the type of income, DKK), SEX = TOT, TYPE OF INCOME = "02" (Disposable income), YEAR = index 0 (latest year, dynamic, never hardcoded). Saved to data/input/copenaghen_reddito.csv (encoding cp1252).
+  - Frederiksberg (code 147): downloaded via Statistics Denmark StatBank API table INDKP101. Selections: OMRÅDE=147, ENHED=121 (Average income for people with the type of income, DKK), KOEN=MOK, INDKOMSTTYPE=100 (Disposable income), Tid="(1)" (latest period, dynamic).
+- Reason: user requires fully automatic data refresh with zero manual entry every period. KKIND3 provides district-level average income for all Copenhagen bydele; INDKP101 provides Frederiksberg as a separate municipality. No year is hardcoded anywhere: KKIND3 uses index 0 (latest year), INDKP101 uses Tid="(1)" (latest period).
+- Discarded: KKIND1 (does not exist on kk.statistikbank.dk or api.statbank.dk, verified via Playwright); hardcoding year values (would break when new data is published).
+- Consequences: all 11 districts now have both population_gen_z and avg_income_dkk updated automatically by `copenhagen_stats.py --apply`. `seed_data.py` comment for avg_income_dkk updated to reflect automatic sourcing. `requirements.txt` already includes playwright==1.65.3. Limitation: ASP statbank5a form selectors may change, requiring selector updates.
+
+

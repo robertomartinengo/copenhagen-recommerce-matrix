@@ -8,15 +8,17 @@ Sources (zero budget, no API key required):
     "Population by marital status, age, sex, district and time".
     Downloaded automatically via Playwright (Chromium headless) and saved to
     data/input/copenaghen_popolazione.csv. No manual CSV required.
+  - Copenhagen Municipality Statistikbank (kk.statistikbank.dk), table KKIND3
+    "Income for persons (14 years +) by district, unit, sex and type of income".
+    Downloaded automatically via Playwright (Chromium headless) and saved to
+    data/input/copenaghen_reddito.csv. No manual CSV required.
   - Statistics Denmark StatBank API (api.statbank.dk), table FOLK1A
     for Frederiksberg population (municipality code 147), which is a separate
     municipality and not present in KKBEF1. Fully automatic.
   - Statistics Denmark StatBank API (api.statbank.dk), table INDKP101
     for Frederiksberg average disposable income (DKK). Fully automatic.
     NOTE: table KKIND1 (municipal income by district) does not exist on
-    kk.statistikbank.dk nor on api.statbank.dk; district-level income for the
-    10 Copenhagen bydele is therefore not available from any free API and
-    avg_income_dkk for those districts remains hand-assigned in seed_data.py.
+    kk.statistikbank.dk nor on api.statbank.dk.
 
 Usage:
     python copenhagen_stats.py           # dry-run: print fetched values
@@ -83,6 +85,11 @@ INPUT_DIR = Path(__file__).resolve().parent / "data" / "input"
 KKBEF1_TOTAL_CSV = INPUT_DIR / "kkbef1_total.csv"
 KKBEF1_YOUNG_CSV = INPUT_DIR / "kkbef1_18_35.csv"
 COPENHAGEN_POP_CSV = INPUT_DIR / "copenaghen_popolazione.csv"
+KKIND3_URL = (
+    "https://kk.statistikbank.dk/statbank5a/SelectVarVal/"
+    "Define.asp?Maintable=KKIND3&PLanguage=1"
+)
+COPENHAGEN_INCOME_CSV = INPUT_DIR / "copenaghen_reddito.csv"
 
 
 def _clean_number(raw: str) -> int:
@@ -178,6 +185,71 @@ def download_kkbef1_csv() -> Path:
     return COPENHAGEN_POP_CSV
 
 
+def download_kkind3_csv() -> Path:
+    """Scarica KKIND3 (reddito medio per distretto) da kk.statistikbank.dk via Playwright."""
+    ensure_playwright()
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(accept_downloads=True)
+        page = context.new_page()
+
+        print(f"[copenhagen_stats] Apro {KKIND3_URL} ...")
+        page.goto(KKIND3_URL, timeout=60000)
+        page.wait_for_load_state("networkidle")
+
+        # --- Selezione grouping1 = "District" ---
+        grouping1 = page.locator("select").nth(0)
+        grouping1.select_option(value="202132316311319215491")  # "District"
+        page.wait_for_timeout(1000)
+
+        # var1 = distretti 1001-1010
+        page.locator("select").nth(1).select_option(
+            ["1001", "1002", "1003", "1004", "1005", "1006", "1007", "1008", "1009", "1010"]
+        )
+        page.wait_for_timeout(500)
+        # var2 = UNIT: "003" = Average income for people with the type of income (DKK)
+        page.locator("select").nth(3).select_option(value="003")
+        page.wait_for_timeout(500)
+        # var3 = kon: "TOT" = Sex total
+        page.locator("select").nth(5).select_option(value="TOT")
+        page.wait_for_timeout(500)
+        # var4 = indkomsttype: "02" = Disposable income (select multiplo)
+        page.locator("select").nth(7).select_option(value="02")
+        page.wait_for_timeout(500)
+        # var5 = time: prima opzione (anno più recente, dinamico)
+        page.locator("select").nth(9).select_option(index=0)
+
+        # Clicca Forward (SHOW TABLE)
+        page.locator("input[name='Forward']").click()
+        page.wait_for_load_state("networkidle")
+        print("[copenhagen_stats] Tabella mostrata (KKIND3)")
+
+        # Pagina risultati: spunta Codes in sep. columns (name='dbl')
+        try:
+            page.locator("input[name='dbl']").check()
+        except Exception:
+            page.locator("input[type='checkbox']").first.check()
+        print("[copenhagen_stats] Codes in sep. columns: spuntato (KKIND3)")
+
+        # Seleziona Semicolon sep. (*.csv) (name='fileformatid', value='6')
+        page.locator("select[name='fileformatid']").select_option(value="6")
+        print("[copenhagen_stats] Formato: Semicolon sep. (*.csv) (KKIND3)")
+
+        # Clicca submit1 e intercetta il download
+        print("[copenhagen_stats] Avvio download CSV reddito...")
+        with page.expect_download(timeout=60000) as download_info:
+            page.locator("input[name='submit1']").click()
+
+        download = download_info.value
+        download.save_as(str(COPENHAGEN_INCOME_CSV))
+        print(f"[copenhagen_stats] CSV reddito salvato in: {COPENHAGEN_INCOME_CSV}")
+        browser.close()
+
+    return COPENHAGEN_INCOME_CSV
+
+
 def fetch_frederiksberg_population() -> tuple[str, dict[str, dict[str, int]]]:
     """Scarica popolazione di Frederiksberg da FOLK1A (API nazionale)."""
     meta_resp = requests.get(
@@ -250,10 +322,10 @@ def fetch_frederiksberg_income() -> tuple[str, int | None]:
 
     Variabili selezionate:
       - OMRÅDE = 147 (Frederiksberg)
-      - ENHED = 116 (Average income for all people, DKK)
+      - ENHED = 121 (Average income for people with the type of income (DKK))
       - KOEN = MOK (Sex total)
       - INDKOMSTTYPE = 100 (Disposable income)
-      - Tid = ultimo anno disponibile
+      - Tid = "(1)" (ultimo periodo dinamico, senza anno fisso)
     """
     meta_resp = requests.get(
         f"{DST_API_BASE}/tableinfo/INDKP101?format=JSON&lang=en",
@@ -277,7 +349,7 @@ def fetch_frederiksberg_income() -> tuple[str, int | None]:
         "lang": "en",
         "variables": [
             {"code": "OMRÅDE", "values": [FREDERIKSBERG_CODE]},
-            {"code": "ENHED", "values": ["116"]},
+            {"code": "ENHED", "values": ["121"]},
             {"code": "KOEN", "values": ["MOK"]},
             {"code": "INDKOMSTTYPE", "values": ["100"]},
             {"code": "Tid", "values": [latest_year]},
@@ -291,11 +363,11 @@ def fetch_frederiksberg_income() -> tuple[str, int | None]:
     reader = csv.reader(io.StringIO(data_resp.text), delimiter=";")
     rows = list(reader)
     if len(rows) < 2:
-        return latest_year, None
+        return "", None
     header = [c.strip().strip('"') for c in rows[0]]
     pop_idx = header.index("INDHOLD") if "INDHOLD" in header else len(header) - 1
     value = _clean_number(rows[1][pop_idx])
-    return latest_year, value if value > 0 else None
+    return "", value if value > 0 else None
 
 
 def _update_seed_income(path: Path, incomes: dict[str, int | None]) -> None:
@@ -388,6 +460,59 @@ def _parse_copenaghen_popolazione_csv(path: Path) -> tuple[str, dict[str, dict[s
                         data[code]["young_18_35"] += values[i]
 
     return quarter, data
+
+
+def _parse_kkind3_csv(path: Path) -> tuple[str, dict[str, int]]:
+    """Parsa il CSV KKIND3 scaricato da kk.statistikbank.dk via Playwright.
+
+    Formato del file (separatore `;`, codifica cp1252/latin-1):
+        Riga 0: titolo
+        Riga 1: vuota
+        Riga 2: " "," "," "," ","District - Indre By";... (nomi distretti)
+        Riga 3: "Disposable income"
+        Riga 4: " ","Sex total"
+        Riga 5: " "," ","Average income for people with the type of income (DKK)"
+        Riga 6: " "," "," ","2025";413483;353590;264400;... (anno + valori distretto)
+
+    L'anno è al campo 3, i valori per distretto ai campi 4-13
+    (respectivamente COPENHAGEN_DISTRICT_CODES 1001-1010).
+    """
+    if not path.exists():
+        raise FileNotFoundError(f"CSV reddito non trovato: {path}")
+
+    with open(path, encoding="cp1252", errors="replace") as f:
+        content_inner = f.read()
+
+    reader = csv.reader(io.StringIO(content_inner), delimiter=";")
+    rows = [r for r in reader if r]
+
+    if len(rows) < 7:
+        raise RuntimeError(f"CSV KKIND3 troppo corto ({len(rows)} righe): {path}")
+
+    # Trova la riga dati: contiene un anno (YYYY) al campo 3 e almeno 14 campi
+    year = ""
+    data_row = None
+    for row in rows:
+        if len(row) >= 14:
+            m = re.search(r"\d{4}", row[3].strip().strip('"') if len(row) > 3 else "")
+            if m:
+                year = m.group(0)
+                data_row = row
+                break
+
+    if data_row is None:
+        raise RuntimeError(f"Nessuna riga dati trovata in CSV KKIND3: {path}")
+
+    # Estrai i valori per distretto (campi 4-13)
+    data: dict[str, int] = {}
+    for i, code in enumerate(COPENHAGEN_DISTRICT_CODES):
+        col = 4 + i
+        if col < len(data_row):
+            data[code] = _clean_number(data_row[col])
+        else:
+            data[code] = 0
+
+    return year, data
 
 
 def fetch_copenhagen_population() -> tuple[str, dict[str, dict[str, int]]]:
@@ -495,7 +620,23 @@ def main() -> None:
     except Exception as exc:
         print(f"[copenhagen_stats] ERRORE INDKP101: {exc}", file=sys.stderr)
 
-    if not cph_data and not frb_data and frb_income is None:
+    cph_income: dict[str, int] = {}
+    cph_income_year = ""
+    print("[copenhagen_stats] Scaricamento reddito KKIND3 (10 bydele Copenaghen)...")
+    try:
+        if not COPENHAGEN_INCOME_CSV.exists():
+            print(f"[copenhagen_stats] CSV reddito mancante, scarico da {KKIND3_URL} ...")
+            download_kkind3_csv()
+        cph_income_year, cph_income = _parse_kkind3_csv(COPENHAGEN_INCOME_CSV)
+        print(f"[copenhagen_stats] Fonte reddito Copenaghen: {cph_income_year}")
+        for code in sorted(cph_income):
+            name = DISTRICT_NAMES.get(code, code)
+            print(f"  {name} ({code}): avg_income_dkk={cph_income[code]:,} DKK")
+    except Exception as exc:
+        print(f"[copenhagen_stats] ERRORE KKIND3 CSV: {exc}", file=sys.stderr)
+        cph_income = {}
+
+    if not cph_data and not frb_data and frb_income is None and not cph_income:
         print("[copenhagen_stats] Nessun dato scaricato. Esco.", file=sys.stderr)
         sys.exit(1)
 
@@ -505,15 +646,19 @@ def main() -> None:
         name = DISTRICT_NAMES.get(code, FREDERIKSBERG_NAME if code == FREDERIKSBERG_CODE else code)
         print(f"  {name}: {shares[code]}%")
 
+    print("\n[copenhagen_stats] Reddito medio per distretto calcolato:")
+    all_incomes: dict[str, int | None] = {}
+    for code in COPENHAGEN_DISTRICT_CODES:
+        all_incomes[code] = cph_income.get(code)
+        name = DISTRICT_NAMES.get(code, code)
+        print(f"  {name} ({code}): {all_incomes[code]} DKK")
+    all_incomes[FREDERIKSBERG_CODE] = frb_income
+    print(f"  Frederiksberg ({FREDERIKSBERG_CODE}): {frb_income} DKK")
+
     if args.apply:
         seed_path = Path(__file__).resolve().parent / "seed_data.py"
         _update_seed(seed_path, shares)
-        incomes = {FREDERIKSBERG_CODE: frb_income} if frb_income else {}
-        if incomes:
-            _update_seed_income(seed_path, incomes)
-            print(
-                f"[copenhagen_stats] avg_income_dkk aggiornato per Frederiksberg: {frb_income} DKK (anno {frb_income_year})"
-            )
+        _update_seed_income(seed_path, all_incomes)
         print(f"\n[copenhagen_stats] seed_data.py aggiornato ({seed_path}).")
     else:
         print("\n[copenhagen_stats] Dry-run completo. Usa --apply per aggiornare seed_data.py.")

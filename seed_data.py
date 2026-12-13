@@ -12,8 +12,11 @@ from cpi_engine import calculate_dynamic_cpi
 #                   share_18_35 = population(18-35) / population(total) * 100.
 #                   Frederiksberg has no KKBEF1 row (separate municipality);
 #                   its value remains hand-assigned pending a source.
-# avg_income_dkk:   average annual disposable income in DKK (hand-assigned).
-#                   No free district-level income API found yet; see TODO 3.03.
+# avg_income_dkk:   average annual disposable income in DKK.
+#                   Source: Copenhagen Municipality Statistikbank table KKIND3
+#                   (10 bydele) and Statistics Denmark StatBank API table INDKP101
+#                   (Frederiksberg, code 147). Downloaded automatically by
+#                   copenhagen_stats.py; no manual entry required.
 # waste_supply_score: textile waste / supply pillar score 0-10 (hand-assigned).
 # market_gap_score:   market gap / opportunity pillar score 0-10 (hand-assigned).
 # district_code:      Danish 4-digit postal codes; suffixes like "E" in
@@ -26,7 +29,7 @@ INITIAL_ZONES = [
         "name": "Indre By",
         "district_code": "DK-1000",
         "population_gen_z": 37.85,
-        "avg_income_dkk": 380000,
+        "avg_income_dkk": 413483,
         "waste_supply_score": 8.5,
         "market_gap_score": 6.0
     },
@@ -34,7 +37,7 @@ INITIAL_ZONES = [
         "name": "Nørrebro",
         "district_code": "DK-2200",
         "population_gen_z": 44.59,
-        "avg_income_dkk": 290000,
+        "avg_income_dkk": 264400,
         "waste_supply_score": 9.5,
         "market_gap_score": 8.8
     },
@@ -42,7 +45,7 @@ INITIAL_ZONES = [
         "name": "Vesterbro / Kongens Enghave",
         "district_code": "DK-1600",
         "population_gen_z": 39.31,
-        "avg_income_dkk": 340000,
+        "avg_income_dkk": 324092,
         "waste_supply_score": 8.2,
         "market_gap_score": 7.5
     },
@@ -50,7 +53,7 @@ INITIAL_ZONES = [
         "name": "Østerbro",
         "district_code": "DK-2100",
         "population_gen_z": 36.88,
-        "avg_income_dkk": 390000,
+        "avg_income_dkk": 353590,
         "waste_supply_score": 7.0,
         "market_gap_score": 6.5
     },
@@ -58,7 +61,7 @@ INITIAL_ZONES = [
         "name": "Amager Vest",
         "district_code": "DK-2300",
         "population_gen_z": 37.89,
-        "avg_income_dkk": 320000,
+        "avg_income_dkk": 316421,
         "waste_supply_score": 6.8,
         "market_gap_score": 8.0
     },
@@ -66,7 +69,7 @@ INITIAL_ZONES = [
         "name": "Amager Øst",
         "district_code": "DK-2300-E",
         "population_gen_z": 40.0,
-        "avg_income_dkk": 305000,
+        "avg_income_dkk": 306749,
         "waste_supply_score": 6.5,
         "market_gap_score": 7.8
     },
@@ -74,7 +77,7 @@ INITIAL_ZONES = [
         "name": "Valby",
         "district_code": "DK-2500",
         "population_gen_z": 38.68,
-        "avg_income_dkk": 310000,
+        "avg_income_dkk": 301509,
         "waste_supply_score": 6.0,
         "market_gap_score": 7.2
     },
@@ -82,7 +85,7 @@ INITIAL_ZONES = [
         "name": "Bispebjerg",
         "district_code": "DK-2400",
         "population_gen_z": 42.04,
-        "avg_income_dkk": 275000,
+        "avg_income_dkk": 261240,
         "waste_supply_score": 7.5,
         "market_gap_score": 8.5
     },
@@ -90,7 +93,7 @@ INITIAL_ZONES = [
         "name": "Vanløse",
         "district_code": "DK-2720",
         "population_gen_z": 32.78,
-        "avg_income_dkk": 330000,
+        "avg_income_dkk": 322982,
         "waste_supply_score": 5.2,
         "market_gap_score": 6.0
     },
@@ -98,7 +101,7 @@ INITIAL_ZONES = [
         "name": "Brønshøj-Husum",
         "district_code": "DK-2700",
         "population_gen_z": 27.26,
-        "avg_income_dkk": 295000,
+        "avg_income_dkk": 291945,
         "waste_supply_score": 4.8,
         "market_gap_score": 6.2
     },
@@ -106,7 +109,7 @@ INITIAL_ZONES = [
         "name": "Frederiksberg",
         "district_code": "DK-2000",
         "population_gen_z": 32.66,
-        "avg_income_dkk": 355651,
+        "avg_income_dkk": 357483,
         "waste_supply_score": 7.8,
         "market_gap_score": 5.5
     }
