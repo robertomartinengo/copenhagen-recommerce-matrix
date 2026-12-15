@@ -7,18 +7,23 @@ from cpi_engine import calculate_dynamic_cpi
 # population_gen_z: share (%) of residents aged 18-35 in each district.
 #                   Source: Copenhagen Municipality Statistikbank, table KKBEF1
 #                   "Population by marital status, age, sex, district and time",
-#                   period 2026Q4, CPR register. Downloaded manually from
-#                   https://kk.statistikbank.dk/ on 2026-12-05.
+#                   period 2026Q4, CPR register. Downloaded automatically by
+#                   copenhagen_stats.py via Playwright (KKBEF1 form) and
+#                   Statistics Denmark StatBank API (FOLK1A for Frederiksberg).
 #                   share_18_35 = population(18-35) / population(total) * 100.
-#                   Frederiksberg has no KKBEF1 row (separate municipality);
-#                   its value remains hand-assigned pending a source.
 # avg_income_dkk:   average annual disposable income in DKK.
 #                   Source: Copenhagen Municipality Statistikbank table KKIND3
 #                   (10 bydele) and Statistics Denmark StatBank API table INDKP101
 #                   (Frederiksberg, code 147). Downloaded automatically by
 #                   copenhagen_stats.py; no manual entry required.
-# waste_supply_score: textile waste / supply pillar score 0-10 (hand-assigned).
-# market_gap_score:   market gap / opportunity pillar score 0-10 (hand-assigned).
+# waste_supply_score: textile waste / supply pillar score 0-10.
+#                     Auto: WFS bydel boundaries (kk.dk) + OSM recycling:clothes/textiles
+#                     points per 1000 inh., min-max normalised. Updated by
+#                     copenhagen_stats.py; Frederiksberg hand-assigned (no WFS boundary).
+# market_gap_score:   market gap / opportunity pillar score 0-10.
+#                     Auto: WFS bydel boundaries (kk.dk) + OSM shop=second_hand/charity
+#                     per 1000 inh., inverse min-max normalised (fewer shops = higher gap).
+#                     Updated by copenhagen_stats.py; Frederiksberg hand-assigned.
 # district_code:      Danish 4-digit postal codes; suffixes like "E" in
 #                     "DK-2300-E" are internal project labels, not official
 #                     Danish administrative subdivisions.
@@ -30,80 +35,80 @@ INITIAL_ZONES = [
         "district_code": "DK-1000",
         "population_gen_z": 37.85,
         "avg_income_dkk": 413483,
-        "waste_supply_score": 8.5,
-        "market_gap_score": 6.0
+        "waste_supply_score": 1.35,
+        "market_gap_score": 3.03
     },
     {
         "name": "Nørrebro",
         "district_code": "DK-2200",
         "population_gen_z": 44.59,
         "avg_income_dkk": 264400,
-        "waste_supply_score": 9.5,
-        "market_gap_score": 8.8
+        "waste_supply_score": 6.29,
+        "market_gap_score": 1.18
     },
     {
         "name": "Vesterbro / Kongens Enghave",
         "district_code": "DK-1600",
         "population_gen_z": 39.31,
         "avg_income_dkk": 324092,
-        "waste_supply_score": 8.2,
-        "market_gap_score": 7.5
+        "waste_supply_score": 4.24,
+        "market_gap_score": 8.93
     },
     {
         "name": "Østerbro",
         "district_code": "DK-2100",
         "population_gen_z": 36.88,
         "avg_income_dkk": 353590,
-        "waste_supply_score": 7.0,
-        "market_gap_score": 6.5
+        "waste_supply_score": 10.0,
+        "market_gap_score": 0.0
     },
     {
         "name": "Amager Vest",
         "district_code": "DK-2300",
         "population_gen_z": 37.89,
         "avg_income_dkk": 316421,
-        "waste_supply_score": 6.8,
-        "market_gap_score": 8.0
+        "waste_supply_score": 1.73,
+        "market_gap_score": 10.0
     },
     {
         "name": "Amager Øst",
         "district_code": "DK-2300-E",
         "population_gen_z": 40.0,
         "avg_income_dkk": 306749,
-        "waste_supply_score": 6.5,
-        "market_gap_score": 7.8
+        "waste_supply_score": 5.12,
+        "market_gap_score": 7.16
     },
     {
         "name": "Valby",
         "district_code": "DK-2500",
         "population_gen_z": 38.68,
         "avg_income_dkk": 301509,
-        "waste_supply_score": 6.0,
-        "market_gap_score": 7.2
+        "waste_supply_score": 3.47,
+        "market_gap_score": 7.35
     },
     {
         "name": "Bispebjerg",
         "district_code": "DK-2400",
         "population_gen_z": 42.04,
         "avg_income_dkk": 261240,
-        "waste_supply_score": 7.5,
-        "market_gap_score": 8.5
+        "waste_supply_score": 2.04,
+        "market_gap_score": 7.26
     },
     {
         "name": "Vanløse",
         "district_code": "DK-2720",
         "population_gen_z": 32.78,
         "avg_income_dkk": 322982,
-        "waste_supply_score": 5.2,
-        "market_gap_score": 6.0
+        "waste_supply_score": 7.27,
+        "market_gap_score": 9.48
     },
     {
         "name": "Brønshøj-Husum",
         "district_code": "DK-2700",
         "population_gen_z": 27.26,
         "avg_income_dkk": 291945,
-        "waste_supply_score": 4.8,
-        "market_gap_score": 6.2
+        "waste_supply_score": 0.0,
+        "market_gap_score": 4.1
     },
     {
         "name": "Frederiksberg",

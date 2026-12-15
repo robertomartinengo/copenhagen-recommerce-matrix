@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import json
 import re
 import subprocess
 import sys
@@ -41,6 +42,14 @@ try:
     from playwright.sync_api import sync_playwright
 except ImportError:  # playwright installato al volo da ensure_playwright()
     sync_playwright = None
+
+try:
+    from shapely.geometry import Point, shape
+    from shapely.prepared import prep
+except ImportError:  # shapely installato al volo da ensure_shapely()
+    shape = None
+    prep = None
+    Point = None
 
 DST_API_BASE = "https://api.statbank.dk/v1"
 KKBEF1_URL = (
@@ -90,6 +99,42 @@ KKIND3_URL = (
     "Define.asp?Maintable=KKIND3&PLanguage=1"
 )
 COPENHAGEN_INCOME_CSV = INPUT_DIR / "copenaghen_reddito.csv"
+
+# --- WFS confini distretti (Comune di Copenaghen) ---
+WFS_BYDEL_URL = (
+    "https://wfs-kbhkort.kk.dk/k101/ows"
+    "?service=WFS&version=1.0.0&request=GetFeature"
+    "&typeName=k101:bydel&outputFormat=application/json"
+    "&srsName=EPSG:4326"
+)
+COPENHAGEN_WFS_GEOJSON = INPUT_DIR / "copenaghen_bydel.geojson"
+
+# --- OpenStreetMap Overpass (negozi second-hand, raccolta tessili) ---
+OSM_OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OSM_QUERY = """[out:json][timeout:25];
+area["name"="Københavns Kommune"]["admin_level"="7"]->.cph;
+(
+  nwr["shop"~"^(second_hand|charity)$"](area.cph);
+  nwr["amenity"="recycling"]["recycling:clothes"="yes"](area.cph);
+  nwr["amenity"="recycling"]["recycling:textiles"="yes"](area.cph);
+);
+out center;
+"""
+COPENHAGEN_OSM_JSON = INPUT_DIR / "osm_second_hand_textile.json"
+
+
+def ensure_shapely() -> None:
+    """Installa shapely se mancante."""
+    global shape, prep, Point
+    if shape is not None:
+        return
+    print("[copenhagen_stats] Installo shapely...")
+    subprocess.run([sys.executable, "-m", "pip", "install", "shapely"], check=True)
+    from shapely.geometry import Point as _Point, shape as _shape
+    from shapely.prepared import prep as _prep
+    shape = _shape
+    prep = _prep
+    Point = _Point
 
 
 def _clean_number(raw: str) -> int:
@@ -370,6 +415,190 @@ def fetch_frederiksberg_income() -> tuple[str, int | None]:
     return "", value if value > 0 else None
 
 
+def download_wfs_bydel() -> Path:
+    """Scarica confini distretti (bydele) da WFS del Comune di Copenaghen (EPSG:4326)."""
+    ensure_shapely()
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+    print(f"[copenhagen_stats] Scarico WFS confini distretti da {WFS_BYDEL_URL} ...")
+    r = requests.get(WFS_BYDEL_URL, timeout=60)
+    r.raise_for_status()
+    COPENHAGEN_WFS_GEOJSON.write_text(r.text, encoding="utf-8")
+    print(f"[copenhagen_stats] WFS salvato in: {COPENHAGEN_WFS_GEOJSON}")
+    return COPENHAGEN_WFS_GEOJSON
+
+
+def download_osm_poi() -> Path:
+    """Scarica POI OpenStreetMap (negozi second-hand/charity, raccolta tessili) via Overpass."""
+    ensure_shapely()
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+    headers = {
+        "User-Agent": "copenhagen-recommerce-matrix/1.0 (research)",
+        "Accept": "application/json",
+    }
+    print(f"[copenhagen_stats] Scarico POI OpenStreetMap da {OSM_OVERPASS_URL} ...")
+    r = requests.get(OSM_OVERPASS_URL, params={"data": OSM_QUERY}, headers=headers, timeout=60)
+    r.raise_for_status()
+    COPENHAGEN_OSM_JSON.write_text(r.text, encoding="utf-8")
+    print(f"[copenhagen_stats] OSM salvato in: {COPENHAGEN_OSM_JSON}")
+    return COPENHAGEN_OSM_JSON
+
+
+def load_district_polygons() -> dict[str, dict]:
+    """Carica poligoni distretti da WFS GeoJSON.
+
+    Restituisce dict codice_bydel_nr -> {name, geometry, prepared}.
+    """
+    if not COPENHAGEN_WFS_GEOJSON.exists():
+        download_wfs_bydel()
+    gj = json.loads(COPENHAGEN_WFS_GEOJSON.read_text(encoding="utf-8"))
+    districts: dict[str, dict] = {}
+    for feat in gj["features"]:
+        props = feat["properties"]
+        bydel_nr = str(props["bydel_nr"])
+        navn = props["navn"]
+        geom = shape(feat["geometry"])
+        districts[bydel_nr] = {
+            "name": navn,
+            "geometry": geom,
+            "prepared": prep(geom),
+        }
+    return districts
+
+
+def load_osm_points() -> list[dict]:
+    """Carica punti OSM e restituisce lista di {lat, lon, tipo}.
+
+    Tipo: "negozio_second_hand" o "raccolta_tessili".
+    """
+    if not COPENHAGEN_OSM_JSON.exists():
+        download_osm_poi()
+    data = json.loads(COPENHAGEN_OSM_JSON.read_text(encoding="utf-8"))
+    points: list[dict] = []
+    for el in data.get("elements", []):
+        tags = el.get("tags", {})
+        shop = tags.get("shop")
+        if shop in ("second_hand", "charity"):
+            tipo = "negozi_second_hand"
+        elif tags.get("amenity") == "recycling" and tags.get("recycling:clothes") == "yes":
+            tipo = "raccolta_tessili"
+        elif tags.get("amenity") == "recycling" and tags.get("recycling:textiles") == "yes":
+            tipo = "raccolta_tessili"
+        else:
+            continue
+        lat = el.get("lat") or el.get("center", {}).get("lat")
+        lon = el.get("lon") or el.get("center", {}).get("lon")
+        if lat is None or lon is None:
+            continue
+        points.append({"lat": float(lat), "lon": float(lon), "tipo": tipo})
+    return points
+
+
+def _wfs_name_to_seed_name(navn: str) -> str:
+    """Mappa nome danese WFS -> nome usato in seed_data.py."""
+    mapping = {
+        "Indre By": "Indre By",
+        "Østerbro": "Østerbro",
+        "Nørrebro": "Nørrebro",
+        "Vesterbro-Kongens Enghave": "Vesterbro / Kongens Enghave",
+        "Valby": "Valby",
+        "Vanløse": "Vanløse",
+        "Brønshøj-Husum": "Brønshøj-Husum",
+        "Bispebjerg": "Bispebjerg",
+        "Amager Øst": "Amager Øst",
+        "Amager Vest": "Amager Vest",
+    }
+    return mapping.get(navn, navn)
+
+
+def assign_points_to_districts(
+    districts: dict[str, dict],
+    points: list[dict],
+) -> dict[str, dict[str, int]]:
+    """Assegna ogni punto OSM al distretto contenente e conta per tipo."""
+    counts: dict[str, dict[str, int]] = {
+        code: {"negozi_second_hand": 0, "raccolta_tessili": 0} for code in districts
+    }
+    for pt in points:
+        p = Point(pt["lon"], pt["lat"])
+        for code, dist in districts.items():
+            if dist["prepared"].contains(p):
+                counts[code][pt["tipo"]] += 1
+                break
+    return counts
+
+
+def calculate_supply_gap_scores(
+    counts: dict[str, dict[str, int]],
+    populations: dict[str, int],
+) -> tuple[dict[str, float], dict[str, float]]:
+    """Calcola waste_supply_score e market_gap_score normalizzati 0-10.
+
+    - waste_supply_score: punti raccolta tessili per 1000 abitanti (più = più alto).
+    - market_gap_score: negozi second_hand per 1000 abitanti (meno = più gap = più alto).
+    """
+    supply_rates: dict[str, float] = {}
+    gap_rates: dict[str, float] = {}
+    for code in counts:
+        pop = populations.get(code, 1)
+        tessili = counts[code]["raccolta_tessili"]
+        negozi = counts[code]["negozi_second_hand"]
+        supply_rates[code] = (tessili / pop * 1000) if pop > 0 else 0.0
+        gap_rates[code] = (negozi / pop * 1000) if pop > 0 else 0.0
+
+    def _normalize_direct(rates: dict[str, float]) -> dict[str, float]:
+        vals = list(rates.values())
+        vmin, vmax = min(vals), max(vals)
+        if vmax == vmin:
+            return {k: 5.0 for k in rates}
+        return {k: round((v - vmin) / (vmax - vmin) * 10.0, 2) for k, v in rates.items()}
+
+    def _normalize_inverse(rates: dict[str, float]) -> dict[str, float]:
+        vals = list(rates.values())
+        vmin, vmax = min(vals), max(vals)
+        if vmax == vmin:
+            return {k: 5.0 for k in rates}
+        return {k: round((vmax - v) / (vmax - vmin) * 10.0, 2) for k, v in rates.items()}
+
+    waste_scores = _normalize_direct(supply_rates)
+    gap_scores = _normalize_inverse(gap_rates)
+    return waste_scores, gap_scores
+
+
+def _update_seed_scores(
+    path: Path,
+    waste_scores: dict[str, float],
+    gap_scores: dict[str, float],
+) -> None:
+    """Aggiorna waste_supply_score e market_gap_score in seed_data.py."""
+    districts = load_district_polygons()
+    text = path.read_text(encoding="utf-8")
+    for code, score in waste_scores.items():
+        name = _wfs_name_to_seed_name(districts[code]["name"]) if code in districts else DISTRICT_NAMES.get(code, code)
+        pattern = re.compile(
+            fr'(\"name\": \"{re.escape(name)}\".*?\"waste_supply_score\": )(\d+\.?\d*)',
+            re.DOTALL,
+        )
+        text, n = pattern.subn(lambda m: m.group(1) + str(score), text, count=1)
+        if n == 0:
+            print(
+                f"[copenhagen_stats] AVVISO: distretto '{name}' non trovato per waste_supply_score",
+                file=sys.stderr,
+            )
+    for code, score in gap_scores.items():
+        name = _wfs_name_to_seed_name(districts[code]["name"]) if code in districts else DISTRICT_NAMES.get(code, code)
+        pattern = re.compile(
+            fr'(\"name\": \"{re.escape(name)}\".*?\"market_gap_score\": )(\d+\.?\d*)',
+            re.DOTALL,
+        )
+        text, n = pattern.subn(lambda m: m.group(1) + str(score), text, count=1)
+        if n == 0:
+            print(
+                f"[copenhagen_stats] AVVISO: distretto '{name}' non trovato per market_gap_score",
+                file=sys.stderr,
+            )
+    path.write_text(text, encoding="utf-8")
+
+
 def _update_seed_income(path: Path, incomes: dict[str, int | None]) -> None:
     """Aggiorna avg_income_dkk in seed_data.py per i distretti specificati."""
     text = path.read_text(encoding="utf-8")
@@ -640,6 +869,31 @@ def main() -> None:
         print("[copenhagen_stats] Nessun dato scaricato. Esco.", file=sys.stderr)
         sys.exit(1)
 
+    # --- waste_supply_score e market_gap_score da WFS + OpenStreetMap ---
+    waste_scores: dict[str, float] = {}
+    gap_scores: dict[str, float] = {}
+    print("\n[copenhagen_stats] Calcolo waste_supply_score e market_gap_score (WFS + OSM)...")
+    try:
+        districts = load_district_polygons()
+        points = load_osm_points()
+        counts = assign_points_to_districts(districts, points)
+        # Popolazioni totali per i 10 bydele (da cph_data).
+        # I codici WFS bydel_nr (1-10) mappano ai codici distretto (1001-1010) via +1000.
+        pop_totals = {}
+        for wfs_code in districts:
+            district_code = str(int(wfs_code) + 1000)
+            pop_totals[wfs_code] = cph_data.get(district_code, {}).get("total", 0)
+        waste_scores, gap_scores = calculate_supply_gap_scores(counts, pop_totals)
+        for code in sorted(waste_scores):
+            name = _wfs_name_to_seed_name(districts[code]["name"])
+            print(
+                f"  {name} ({code}): negozi={counts[code]['negozi_second_hand']}, "
+                f"tessili={counts[code]['raccolta_tessili']}, "
+                f"waste={waste_scores[code]}, gap={gap_scores[code]}"
+            )
+    except Exception as exc:
+        print(f"[copenhagen_stats] ERRORE WFS/OSM score: {exc}", file=sys.stderr)
+
     shares = calculate_shares(cph_data, frb_data)
     print("\n[copenhagen_stats] Share 18-35 calcolate:")
     for code in sorted(shares):
@@ -662,6 +916,7 @@ def main() -> None:
         print(f"\n[copenhagen_stats] seed_data.py aggiornato ({seed_path}).")
     else:
         print("\n[copenhagen_stats] Dry-run completo. Usa --apply per aggiornare seed_data.py.")
+        _update_seed_scores(seed_path, waste_scores, gap_scores)
 
 
 if __name__ == "__main__":

@@ -337,3 +337,16 @@ Only verifiable facts. Add one line after each significant fix or trade-off.
 - Consequences: all 11 districts now have both population_gen_z and avg_income_dkk updated automatically by `copenhagen_stats.py --apply`. `seed_data.py` comment for avg_income_dkk updated to reflect automatic sourcing. `requirements.txt` already includes playwright==1.65.3. Limitation: ASP statbank5a form selectors may change, requiring selector updates.
 
 
+## D-027 waste_supply_score and market_gap_score fully automated: WFS + OpenStreetMap
+
+- Status: Accepted (2026-12-10).
+- Decision: `waste_supply_score` and `market_gap_score` for all 10 Copenhagen bydele are now fully automated in `copenhagen_stats.py`:
+  - Boundaries: downloaded from Københavns Kommune WFS (`k101:bydel`, EPSG:4326), saved to `data/input/copenaghen_bydel.geojson`. Properties `bydel_nr` (1-10) map to district codes 1001-1010 via +1000; `navn` maps to seed_data.py names.
+  - POI: downloaded from OpenStreetMap Overpass API (area = Københavns Kommune), filtering `shop=second_hand|charity` and `amenity=recycling` with `recycling:clothes=yes`/`recycling:textiles=yes`. Saved to `data/input/osm_second_hand_textile.json`.
+  - Spatial join: shapely `prepared.contains()` assigns each point (node lat/lon or way/relation center) to its containing bydel polygon.
+  - Scores: `waste_supply_score` = direct min-max normalisation (0-10) on textile collection points per 1000 inh. (more points = higher supply). `market_gap_score` = inverse min-max normalisation (0-10) on second-hand/charity shops per 1000 inh. (fewer shops = higher gap).
+  - Frederiksberg (code 147) is NOT in the WFS (separate municipality) and not in the Overpass area; its scores remain hand-assigned in seed_data.py.
+- Reason: user requires fully automatic data refresh with zero manual entry for all scores, including supply and market gap. WFS + OSM are free, zero-budget sources.
+- Discarded: hardcoding scores (would be dishonest, no real source); using national API for district-level income/shop data (not available at bydele level).
+- Consequences: all 10 Copenhagen bydele now have population_gen_z, avg_income_dkk, waste_supply_score, and market_gap_score updated automatically by `copenhagen_stats.py --apply`. `seed_data.py` comments updated. `requirements.txt` includes shapely==2.0.6. Limitations: Overpass fair use (respect rate limits, monthly batch job recommended), ODbL attribution required, WFS/OSM selectors may change.
+

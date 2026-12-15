@@ -1,0 +1,3055 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-15T16:13:24Z",
+    "timestamp_areas_base": "2026-12-15T14:06:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 736564686,
+  "lat": 55.6692362,
+  "lon": 12.5531893,
+  "tags": {
+    "name": "Mødrejælpen",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 895896739,
+  "lat": 55.6722696,
+  "lon": 12.4894863,
+  "tags": {
+    "name": "Aalholm Kirkelige Genbrug",
+    "phone": "+45 36165278",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 899170195,
+  "lat": 55.6656683,
+  "lon": 12.5784842,
+  "tags": {
+    "name": "Drømmeslottet",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 902928962,
+  "lat": 55.6598691,
+  "lon": 12.6059207,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "Mo-Tu 13:00-17:00; We-Fr 10:00-17:00",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 1141451337,
+  "lat": 55.7063403,
+  "lon": 12.5812035,
+  "tags": {
+    "alt_name": "Svalernes Fair Trade & Genbrugsbutik",
+    "check_date:opening_hours": "2024-12-09",
+    "fvst:navnelbnr": "713538",
+    "name": "Svalerne Fair Trade & Genbrug",
+    "opening_hours": "Tu-Fr 13:00-17:30; Sa 11:00-15:00; Mo 13:00-15:15",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+45 91544530",
+    "ref:DK:cvr": "49640412",
+    "ref:DK:cvr:pnummer": "1003093243",
+    "shop": "charity",
+    "website": "https://svalerne.dk/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1272121422,
+  "lat": 55.6661537,
+  "lon": 12.5764628,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2024-09-11",
+    "recycling:clothes": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container",
+    "source": "Self"
+  }
+},
+{
+  "type": "node",
+  "id": 1487005347,
+  "lat": 55.6914329,
+  "lon": 12.5764197,
+  "tags": {
+    "name": "Kirkens Genbrug",
+    "opening_hours": "Mo-Fr 12:00-17:00; Sa off",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 1628886100,
+  "lat": 55.6821330,
+  "lon": 12.5732740,
+  "tags": {
+    "name": "Kirkens Genbrug",
+    "second_hand": "yes",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 1655800635,
+  "lat": 55.6662827,
+  "lon": 12.5138026,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "check_date": "2025-08-03",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "Mo,We-Fr 10:30-17:30; Tu,Sa 10:30-14:00",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 1657449735,
+  "lat": 55.6665037,
+  "lon": 12.5184181,
+  "tags": {
+    "name": "Mødrehjælpen",
+    "opening_hours": "Mo-Th 11:00-17:00; Fr,Sa 10:00-14:00",
+    "second_hand": "only",
+    "shop": "charity",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1779031005,
+  "lat": 55.7224224,
+  "lon": 12.5618178,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 2255992757,
+  "lat": 55.6666944,
+  "lon": 12.6155692,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 2428544773,
+  "lat": 55.6977815,
+  "lon": 12.5764849,
+  "tags": {
+    "name": "Ryesgade Genbrug",
+    "opening_hours": "Mo,Th,Fr 12:00-17:30; Tu 12:00-17:00; We,Sa,Su off",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "second_hand",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2658196202,
+  "lat": 55.6563194,
+  "lon": 12.6027143,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2023-02-15",
+    "recycling:cans": "no",
+    "recycling:clothes": "yes",
+    "recycling:glass": "no",
+    "recycling:paper": "no",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 3473026188,
+  "lat": 55.6870419,
+  "lon": 12.5590852,
+  "tags": {
+    "name": "Topskat",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3522963913,
+  "lat": 55.6723508,
+  "lon": 12.4894898,
+  "tags": {
+    "name": "Aalholm Genbrug´s",
+    "second_hand": "yes",
+    "shop": "charity",
+    "source": "survey",
+    "website": "https://aalholmkirke.dk/page/486/aalholm-genbrug%C2%B4s"
+  }
+},
+{
+  "type": "node",
+  "id": 3656460825,
+  "lat": 55.7001980,
+  "lon": 12.5525146,
+  "tags": {
+    "name": "Crims Crams",
+    "opening_hours": "13:00-19:00; Mo,Sa off",
+    "shop": "second_hand",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 3703206926,
+  "lat": 55.6938692,
+  "lon": 12.5499206,
+  "tags": {
+    "clothes": "yes",
+    "email": "kontakt@genbro.dk",
+    "furniture": "yes",
+    "name": "Genbro",
+    "opening_hours": "Tu-Fr 11:00-18:00; Sa-Su 11:00-18:00; Mo off",
+    "ref:DK:cvr": "38450131",
+    "second_hand": "only",
+    "shop": "second_hand",
+    "website": "https://genbro.dk"
+  }
+},
+{
+  "type": "node",
+  "id": 3828914280,
+  "lat": 55.7039252,
+  "lon": 12.5873522,
+  "tags": {
+    "brand": "Kirkens Korshær Genbrug",
+    "brand:wikidata": "Q12321915",
+    "check_date:opening_hours": "2025-05-11",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Mo-Th 12:00-17:00",
+    "operator": "Kirkens Korshær Genbrug",
+    "operator:wikidata": "Q12321915",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+45 35424102",
+    "second_hand": "yes",
+    "shop": "charity",
+    "website": "https://www.kirkenskorshaer.dk/sider/2100-kbh-kirkens-korsh%C3%A6r-genbrug",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4006260938,
+  "lat": 55.6718677,
+  "lon": 12.5928211,
+  "tags": {
+    "alt_name": "Genbrugsen",
+    "brand": "Kirkens Korshær Genbrug",
+    "brand:wikidata": "Q12321915",
+    "check_date": "2025-04-19",
+    "email": "kk@kirkenskorshaer.dk",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Mo-Fr 10:00-16:00",
+    "operator": "Kirkens Korshær Genbrug",
+    "operator:wikidata": "Q12321915",
+    "phone": "+45 32577144",
+    "ref:DK:cvr": "82883711",
+    "ref:DK:cvr:pnummer": "1009410089",
+    "second_hand": "yes",
+    "shop": "charity",
+    "website": "https://kirkenskorshaer.dk/genbrugsbutik/kirkens-korshaer-genbrug-koebenhavn-torvegade/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4006588789,
+  "lat": 55.6969234,
+  "lon": 12.5489118,
+  "tags": {
+    "fvst:name": "Frelsens Hær Nørrebro Køkken",
+    "fvst:navnelbnr": "113639",
+    "name": "Frelsens Hær Nørrebro",
+    "operator": "Frelsens Hær",
+    "phone": "+45 35850087",
+    "ref:DK:cvr": "43417312",
+    "ref:DK:cvr:pnummer": "1013593953",
+    "shop": "charity",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4015318617,
+  "lat": 55.6890869,
+  "lon": 12.5578809,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "check_date": "2025-10-30",
+    "contact:phone": "+45 35 35 46 24",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "Mo-Fr 10:00-17:00; Sa[1] 11:00-14:00",
+    "operator": "Røde Kors",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 4133378089,
+  "lat": 55.7016731,
+  "lon": 12.5348967,
+  "tags": {
+    "branch": "Frederikssundsvej",
+    "brand": "Kirkens Korshær Genbrug",
+    "brand:wikidata": "Q12321915",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Mo-Fr 13:00-17:00; Sa off",
+    "operator": "Kirkens Korshær Genbrug",
+    "operator:wikidata": "Q12321915",
+    "phone": "+45 23235937",
+    "second_hand": "yes",
+    "shop": "charity",
+    "website": "https://kirkenskorshaer.dk/afdeling/kirkens-korshaer-genbrug-koebenhavn-frederikssundsvej"
+  }
+},
+{
+  "type": "node",
+  "id": 4133387689,
+  "lat": 55.7030266,
+  "lon": 12.5353305,
+  "tags": {
+    "brand": "Kirkens Korshær Genbrug",
+    "brand:wikidata": "Q12321915",
+    "facebook": "https://facebook.com/profile.php?id=100064313307111",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Tu 12:00-15:00",
+    "operator": "Kirkens Korshær Genbrug",
+    "operator:wikidata": "Q12321915",
+    "second_hand": "yes",
+    "shop": "charity",
+    "website": "https://kirkenskorshaer.dk/koebenhavn/find-sted/drejervej"
+  }
+},
+{
+  "type": "node",
+  "id": 4204761592,
+  "lat": 55.6976442,
+  "lon": 12.5523051,
+  "tags": {
+    "name": "Ang Mas",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 4380251172,
+  "lat": 55.6896117,
+  "lon": 12.5634101,
+  "tags": {
+    "name": "Godt Fund vintage",
+    "opening_hours": "Fr 14:00-17:00; Sa 11:00-16:00",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4380257472,
+  "lat": 55.6897650,
+  "lon": 12.5636281,
+  "tags": {
+    "check_date": "2023-10-08",
+    "name": "Globus Antik",
+    "opening_hours": "Fr, Sa 12:00-17:00",
+    "phone": "+45 21215121",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4387037344,
+  "lat": 55.7008011,
+  "lon": 12.5409935,
+  "tags": {
+    "name": "Genbrugs Bazaren",
+    "opening_hours": "Tu-Su 12:00-18:00; Mo off",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 4387037350,
+  "lat": 55.7003384,
+  "lon": 12.5398201,
+  "tags": {
+    "check_date:opening_hours": "2026-10-31",
+    "name": "Brugte Møbler og Småting",
+    "opening_hours": "Mo-Fr 10:00-17:00; Sa 10:00-16:00; Su 11:00-16:00",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 4387037510,
+  "lat": 55.7003068,
+  "lon": 12.5399129,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "Mo,We 11:00-17:00; Th 11:00-15:00",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 4502512352,
+  "lat": 55.7073234,
+  "lon": 12.5803753,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2022-11-23",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "centre",
+    "wikimedia_commons": "File:Korsørgade recycling.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 4517926584,
+  "lat": 55.6664699,
+  "lon": 12.5512162,
+  "tags": {
+    "check_date": "2025-06-19",
+    "name": "Settlementet",
+    "phone": "+45 33228820",
+    "shop": "charity",
+    "website": "https://settlementet.dk/"
+  }
+},
+{
+  "type": "node",
+  "id": 4575935471,
+  "lat": 55.7057900,
+  "lon": 12.4918300,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 4663702132,
+  "lat": 55.6529767,
+  "lon": 12.5244298,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 4817867130,
+  "lat": 55.6815106,
+  "lon": 12.5725805,
+  "tags": {
+    "name": "Folkekirkens Nødhjælp",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 4885994327,
+  "lat": 55.7116110,
+  "lon": 12.4740745,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 4886063025,
+  "lat": 55.6829876,
+  "lon": 12.4835733,
+  "tags": {
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "Mo-Fr 10:00-17:00",
+    "operator": "Folkekirkens Nødhjælp",
+    "second_hand": "only",
+    "shop": "charity",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4886121140,
+  "lat": 55.7104003,
+  "lon": 12.4768490,
+  "tags": {
+    "brand": "Kirkens Korshær Genbrug",
+    "brand:wikidata": "Q12321915",
+    "check_date": "2025-04-28",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Mo-Th 10:00-17:00",
+    "operator": "Kirkens Korshær Genbrug",
+    "operator:wikidata": "Q12321915",
+    "second_hand": "yes",
+    "shop": "charity",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4889242631,
+  "lat": 55.6786485,
+  "lon": 12.5697826,
+  "tags": {
+    "check_date": "2025-06-04",
+    "check_date:opening_hours": "2025-06-04",
+    "name": "Wasteland",
+    "opening_hours": "Mo-Th 10:30-18:00; Fr 10:30-19:00; Sa 10:30-17:00; Su 12:00-16:00",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 4976796296,
+  "lat": 55.6625568,
+  "lon": 12.5173326,
+  "tags": {
+    "name": "iGenbrugsen",
+    "opening_hours": "Mo-We,Fr 10:00-17:00; Th 13:30-17:00",
+    "operator": "Johannes Døbers Kirke",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 4977424894,
+  "lat": 55.6656539,
+  "lon": 12.5109368,
+  "tags": {
+    "brand": "Frelsens Hær Genbrug",
+    "brand:wikidata": "Q188307",
+    "name": "Frelsens Hær Genbrug",
+    "opening_hours": "Mo-Fr 11:00-18:00, Sa 11:00-15:00",
+    "ref:DK:cvr": "43417312",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 5017934278,
+  "lat": 55.7117740,
+  "lon": 12.5754490,
+  "tags": {
+    "check_date:opening_hours": "2023-08-29",
+    "fvst:navnelbnr": "713341",
+    "name": "Lidkøb",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa,Su,PH 10:00-17:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "ref:DK:cvr": "38316494",
+    "ref:DK:cvr:pnummer": "1022746711",
+    "shop": "second_hand",
+    "start_date": "2018-08-26",
+    "website": "https://lidkob.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5442671423,
+  "lat": 55.6891256,
+  "lon": 12.5598686,
+  "tags": {
+    "check_date:opening_hours": "2024-10-25",
+    "name": "Gemmeren second hand",
+    "opening_hours": "Mo-Fr 12:00-18:00",
+    "operator": "Folkekirkens Nødhjælp",
+    "second_hand": "only",
+    "shop": "charity",
+    "website": "https://www.gogreendanmark.dk/gemmeren/"
+  }
+},
+{
+  "type": "node",
+  "id": 5583124574,
+  "lat": 55.6863467,
+  "lon": 12.4909958,
+  "tags": {
+    "brand": "Kirkens Korshær",
+    "brand:wikidata": "Q12321915",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "operator": "Kirkens Korshær",
+    "operator:wikidata": "Q12321915",
+    "second_hand": "only",
+    "shop": "charity",
+    "website": "https://noegleportalen.dk/indnu/?d=Kidx123"
+  }
+},
+{
+  "type": "node",
+  "id": 5893167409,
+  "lat": 55.6458702,
+  "lon": 12.6049675,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass": "no",
+    "recycling:glass_bottles": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 5926548892,
+  "lat": 55.7002692,
+  "lon": 12.5446008,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2026-07-06",
+    "description": "Røde-kors tøjcontainer",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 6271037885,
+  "lat": 55.6186040,
+  "lon": 12.5724390,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass": "no",
+    "recycling:glass_bottles": "yes",
+    "recycling:paper": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 6356687929,
+  "lat": 55.7013740,
+  "lon": 12.5482526,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 6466621353,
+  "lat": 55.6655750,
+  "lon": 12.5573422,
+  "tags": {
+    "name": "Golden camel",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 6790552060,
+  "lat": 55.7080976,
+  "lon": 12.5708807,
+  "tags": {
+    "name": "Vintage 199",
+    "opening_hours": "Tu-Fr 11:00-18:00; Sa 11:00-15:00; Su,Mo off",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "ref:DK:cvr": "37437336",
+    "ref:DK:cvr:pnummer": "1021408006",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6790559541,
+  "lat": 55.7093736,
+  "lon": 12.5730863,
+  "tags": {
+    "check_date:opening_hours": "2023-05-06",
+    "name": "Kirkens Genbrug",
+    "opening_hours": "Mo-Fr 11:00-17:00; Sa 11:00-14:00; Su off",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "second_hand": "only",
+    "shop": "charity",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6848479065,
+  "lat": 55.6549633,
+  "lon": 12.6104775,
+  "tags": {
+    "brand": "Danmission",
+    "brand:wikidata": "Q11964723",
+    "name": "Danmission Genbrug",
+    "opening_hours": "Mo-Fr 11:00-16:00",
+    "operator": "Danmission",
+    "operator:wikidata": "Q11964723",
+    "phone": "+45 32 59 57 64",
+    "second_hand": "yes",
+    "shop": "charity",
+    "website": "https://genbrug.danmission.dk"
+  }
+},
+{
+  "type": "node",
+  "id": 6848492063,
+  "lat": 55.6642448,
+  "lon": 12.6028262,
+  "tags": {
+    "brand": "Frelsens Hær Genbrug",
+    "brand:wikidata": "Q188307",
+    "mapillary": "292538715876039",
+    "name": "Wald’s Vintage",
+    "opening_hours": "Mo-Fr 10:00-17:00; Sa 10:00-14:00",
+    "operator": "Frelsens Hær",
+    "ref:DK:cvr": "43417312",
+    "second_hand": "only",
+    "shop": "charity",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 6898216393,
+  "lat": 55.6948663,
+  "lon": 12.5714094,
+  "tags": {
+    "check_date": "2023-10-08",
+    "name": "Ry 70",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 6898216401,
+  "lat": 55.6969220,
+  "lon": 12.5745917,
+  "tags": {
+    "check_date": "2022-06-08",
+    "check_date:opening_hours": "2022-06-27",
+    "name": "Luna-Loppen",
+    "opening_hours:signed": "no",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6899780046,
+  "lat": 55.7072224,
+  "lon": 12.5662116,
+  "tags": {
+    "check_date:opening_hours": "2022-08-14",
+    "name": "Salgafkunst.dk",
+    "opening_hours:signed": "no",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6915903413,
+  "lat": 55.7122434,
+  "lon": 12.5689298,
+  "tags": {
+    "brand": "Kirkens Korshær Genbrug",
+    "brand:wikidata": "Q12321915",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Tu-Fr 12:00-17:00; Sa[1] 11:00-15:00",
+    "operator": "Kirkens Korshær Genbrug",
+    "operator:wikidata": "Q12321915",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "second_hand": "yes",
+    "shop": "charity",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6919960195,
+  "lat": 55.6865253,
+  "lon": 12.5531968,
+  "tags": {
+    "name": "Second A",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 6969738971,
+  "lat": 55.6667151,
+  "lon": 12.6177227,
+  "tags": {
+    "name": "Kofoeds Skole",
+    "opening_hours": "We-Fr 13:00-17:00; Sa 10:00-14:00",
+    "shop": "second_hand",
+    "website": "https://kofoedsskole.dk/goer-en-forskel/"
+  }
+},
+{
+  "type": "node",
+  "id": 6985038906,
+  "lat": 55.7054329,
+  "lon": 12.5805479,
+  "tags": {
+    "check_date": "2024-12-09",
+    "noname": "yes",
+    "opening_hours": "\"by appointment\"",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6985038917,
+  "lat": 55.7034066,
+  "lon": 12.5796923,
+  "tags": {
+    "check_date:opening_hours": "2023-03-30",
+    "name": "Antik",
+    "opening_hours:signed": "no",
+    "shop": "second_hand",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6993532099,
+  "lat": 55.7190314,
+  "lon": 12.5572018,
+  "tags": {
+    "name": "Folkekirkens Nødhjælp",
+    "opening_hours": "Tu-Fr 10:00-17:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "second_hand": "only",
+    "shop": "charity",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7101343879,
+  "lat": 55.6884338,
+  "lon": 12.5598842,
+  "tags": {
+    "branch": "Megastore",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "Mo-Fr 11:30-17:30; Sa 11:00-16:00",
+    "second_hand": "only",
+    "shop": "charity",
+    "website": "https://www.rodekors.dk/bliv-frivillig/megastore"
+  }
+},
+{
+  "type": "node",
+  "id": 7138526419,
+  "lat": 55.6664049,
+  "lon": 12.6182613,
+  "tags": {
+    "amenity": "recycling",
+    "clothes": "only",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 7138539034,
+  "lat": 55.6669397,
+  "lon": 12.6149204,
+  "tags": {
+    "name": "Red Barnet Genbrugsbutik Amager",
+    "opening_hours": "Mo-We 10:00-17:30; Th-Sa 10:00-14:00",
+    "second_hand": "only",
+    "shop": "charity",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7376497577,
+  "lat": 55.7001129,
+  "lon": 12.5550744,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2026-07-10",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling:scrap_metal": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 7390557885,
+  "lat": 55.7030029,
+  "lon": 12.5846271,
+  "tags": {
+    "check_date:opening_hours": "2025-05-11",
+    "name": "Red Barnet genbrugsbutik",
+    "opening_hours": "Mo-Fr 10:00-17:00; Su 10:00-14:00",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mobilepay": "yes",
+    "phone": "+45 25 67 23 56",
+    "shop": "charity",
+    "website": "https://redbarnet.dk/vaer-med/genbrugsbutikker/%C3%B8sterbro-genbrugsbutik/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 7794861937,
+  "lat": 55.7121656,
+  "lon": 12.5327431,
+  "tags": {
+    "check_date": "2023-04-18",
+    "opening_hours": "Sa 11:00-14:00; Mo-Fr 11:00-17:00",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 7836612485,
+  "lat": 55.6857527,
+  "lon": 12.5865659,
+  "tags": {
+    "brand": "Blå Kors",
+    "brand:wikidata": "Q123178402",
+    "email": "borgergade@blaakorsgenbrug.dk",
+    "name": "Blå Kors Genbrug",
+    "opening_hours": "Mo-Fr 10:00-17:00; Sa 12:00-17:00",
+    "operator": "Blå Kors Danmark",
+    "operator:wikidata": "Q123178402",
+    "phone": "+4529488664",
+    "second_hand": "yes",
+    "shop": "charity",
+    "website": "https://blaakors.dk/"
+  }
+},
+{
+  "type": "node",
+  "id": 7987785285,
+  "lat": 55.6654831,
+  "lon": 12.5996768,
+  "tags": {
+    "name": "Folkekirkens Nødhjælp Genbrug",
+    "opening_hours": "Mo,Tu,Th 10:30-17:30; We,Fr 11:00-15:00; Su 11:00-14:00",
+    "second_hand": "only",
+    "shop": "charity",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8187550217,
+  "lat": 55.6671949,
+  "lon": 12.6023321,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8224385672,
+  "lat": 55.7165326,
+  "lon": 12.5695055,
+  "tags": {
+    "name": "Byttemarked på Borgervænget Genbrugsstation",
+    "opening_hours": "Su 10:00-14:00; Dec 24-26 off; Dec 31 off; Jan 01 off",
+    "shop": "second_hand",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8238925216,
+  "lat": 55.6954587,
+  "lon": 12.5504439,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2023-01-07",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8322305827,
+  "lat": 55.6891937,
+  "lon": 12.5533203,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8394046282,
+  "lat": 55.7075891,
+  "lon": 12.5157710,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8409717728,
+  "lat": 55.7060160,
+  "lon": 12.5070239,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "UFF",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8450959339,
+  "lat": 55.7110825,
+  "lon": 12.4760758,
+  "tags": {
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 8497211968,
+  "lat": 55.6662049,
+  "lon": 12.5984589,
+  "tags": {
+    "check_date:opening_hours": "2025-08-04",
+    "name": "Mødrehjælpen",
+    "opening_hours": "Tu-Fr 10:00-17:00; Sa 10:00-13:00",
+    "shop": "second_hand",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 8516254339,
+  "lat": 55.7049086,
+  "lon": 12.5132075,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8575815728,
+  "lat": 55.6588348,
+  "lon": 12.6071527,
+  "tags": {
+    "check_date": "2025-04-20",
+    "name": "Kirkens Genbrug",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 8691841327,
+  "lat": 55.6557256,
+  "lon": 12.6267960,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8691841329,
+  "lat": 55.6557481,
+  "lon": 12.6267761,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Trasborg",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 8693103191,
+  "lat": 55.6692466,
+  "lon": 12.5538523,
+  "tags": {
+    "check_date": "2025-08-21",
+    "check_date:opening_hours": "2025-08-21",
+    "name": "Reden Genbrug",
+    "opening_hours": "Mo,We-Fr 12:00-17:00; Sa 11:00-15:00",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 8693103194,
+  "lat": 55.6687692,
+  "lon": 12.5523470,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "We,Fr,Sa 12:00-17:00; Tu 12:00-16:00",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 9554592466,
+  "lat": 55.7002096,
+  "lon": 12.5813863,
+  "tags": {
+    "name": "Designmix.dk",
+    "opening_hours": "\"tu fr\"",
+    "shop": "second_hand",
+    "website": "https://designmix.dk",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 9747674209,
+  "lat": 55.7116660,
+  "lon": 12.5623723,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9875270408,
+  "lat": 55.7144007,
+  "lon": 12.5642936,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10011132063,
+  "lat": 55.7022158,
+  "lon": 12.5823188,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "opening_hours": "\"MitId access\"",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "second_hand": "only",
+    "shop": "charity",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10018313317,
+  "lat": 55.6716878,
+  "lon": 12.5456721,
+  "tags": {
+    "brand": "Kirkens Korshær Genbrug",
+    "brand:wikidata": "Q12321915",
+    "name": "Kirkens Korshær Genbrug",
+    "opening_hours": "Th-Fr 12:00-17:00; Sa 11:00-14:00",
+    "operator": "Kirkens Korshær Genbrug",
+    "operator:wikidata": "Q12321915",
+    "phone": "+45 33 12 16 00",
+    "second_hand": "yes",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 10696562243,
+  "lat": 55.6665597,
+  "lon": 12.5448059,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Red Barnet",
+    "operator:wikidata": "Q56404843",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 10696562244,
+  "lat": 55.6665545,
+  "lon": 12.5447904,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Red Barnet",
+    "operator:wikidata": "Q56404843",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 10696562250,
+  "lat": 55.6665496,
+  "lon": 12.5447758,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Red Barnet",
+    "operator:wikidata": "Q56404843",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 10708094116,
+  "lat": 55.6859583,
+  "lon": 12.5868541,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 10708094117,
+  "lat": 55.6859657,
+  "lon": 12.5868619,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 10844497197,
+  "lat": 55.6669262,
+  "lon": 12.5986274,
+  "tags": {
+    "amenity": "recycling",
+    "location": "underground",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 10887481040,
+  "lat": 55.7133601,
+  "lon": 12.5355733,
+  "tags": {
+    "branch": "Tuborgvej",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Røde Kors Butik",
+    "note": "incomplete",
+    "opening_hours": "Mo-Fr 10:30-17:30; Sa 11:00-15:00; Su off",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 11142914095,
+  "lat": 55.6981530,
+  "lon": 12.5749730,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:batteries": "no",
+    "recycling:cans": "no",
+    "recycling:cardboard": "no",
+    "recycling:clothes": "yes",
+    "recycling:cooking_oil": "no",
+    "recycling:engine_oil": "no",
+    "recycling:glass": "no",
+    "recycling:glass_bottles": "no",
+    "recycling:green_waste": "no",
+    "recycling:paper": "no",
+    "recycling:plastic": "no",
+    "recycling:plastic_bottles": "no",
+    "recycling:plastic_packaging": "no",
+    "recycling:scrap_metal": "no",
+    "recycling:shoes": "no",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 11145757525,
+  "lat": 55.6978649,
+  "lon": 12.5734861,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "phone": "+45 35 25 92 80",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "website": "http://rødekors.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11145757526,
+  "lat": 55.6978558,
+  "lon": 12.5735044,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "phone": "+45 35 25 92 80",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "website": "http://rødekors.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11145757527,
+  "lat": 55.6978805,
+  "lon": 12.5734517,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "phone": "+45 35 25 92 80",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "website": "http://rødekors.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11145757528,
+  "lat": 55.6978980,
+  "lon": 12.5734145,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "phone": "+45 35 25 92 80",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "website": "http://rødekors.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11145757529,
+  "lat": 55.6978732,
+  "lon": 12.5734692,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "phone": "+45 35 25 92 80",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "website": "http://rødekors.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11145757530,
+  "lat": 55.6978881,
+  "lon": 12.5734342,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "phone": "+45 35 25 92 80",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "website": "http://rødekors.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11146464731,
+  "lat": 55.7064699,
+  "lon": 12.5771260,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11148466774,
+  "lat": 55.7050079,
+  "lon": 12.5810184,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Red Barnet",
+    "operator:wikidata": "Q56404843",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11151364283,
+  "lat": 55.7068260,
+  "lon": 12.5871696,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11151489169,
+  "lat": 55.6977688,
+  "lon": 12.5944436,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11151489170,
+  "lat": 55.6977626,
+  "lon": 12.5944422,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11157580119,
+  "lat": 55.6609398,
+  "lon": 12.5035339,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11157580120,
+  "lat": 55.6609277,
+  "lon": 12.5035390,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11157580121,
+  "lat": 55.6609506,
+  "lon": 12.5035272,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11159356231,
+  "lat": 55.7093384,
+  "lon": 12.5729945,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11161665649,
+  "lat": 55.6970674,
+  "lon": 12.5488917,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2026-11-10",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11161665650,
+  "lat": 55.6970738,
+  "lon": 12.5489001,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2026-11-10",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11161665651,
+  "lat": 55.6971003,
+  "lon": 12.5489239,
+  "tags": {
+    "amenity": "recycling",
+    "check_date:recycling": "2026-11-10",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11165205074,
+  "lat": 55.7041194,
+  "lon": 12.5909565,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11165205075,
+  "lat": 55.7041542,
+  "lon": 12.5909483,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11165205076,
+  "lat": 55.7041376,
+  "lon": 12.5909517,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11171434931,
+  "lat": 55.7154081,
+  "lon": 12.5453374,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11179073595,
+  "lat": 55.6506070,
+  "lon": 12.5528156,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11179073596,
+  "lat": 55.6505947,
+  "lon": 12.5528073,
+  "tags": {
+    "amenity": "recycling",
+    "note": "check coords",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11179073597,
+  "lat": 55.6506380,
+  "lon": 12.5528517,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11179073599,
+  "lat": 55.6506267,
+  "lon": 12.5528368,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11179073601,
+  "lat": 55.6506182,
+  "lon": 12.5528279,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11195241855,
+  "lat": 55.7116780,
+  "lon": 12.5623436,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11202099950,
+  "lat": 55.7005444,
+  "lon": 12.5431962,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11202099951,
+  "lat": 55.7005305,
+  "lon": 12.5431853,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11220103634,
+  "lat": 55.6566706,
+  "lon": 12.5998953,
+  "tags": {
+    "name": "Frelsens Hær",
+    "opening_hours": "Tu-Fr 10:00-16:00",
+    "phone": "+45 32 55 65 08",
+    "shop": "charity",
+    "website": "https://www.frelsenshaer.dk/"
+  }
+},
+{
+  "type": "node",
+  "id": 11274664326,
+  "lat": 55.7072661,
+  "lon": 12.5767802,
+  "tags": {
+    "amenity": "recycling",
+    "description": "Sorteringspunkt, tekstil og plast",
+    "opening_hours": "24/7",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling:green_waste": "no",
+    "recycling:plastic": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes",
+    "wikimedia_commons": "File:Javob Erlandsensgade recycling.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 11274664327,
+  "lat": 55.7067448,
+  "lon": 12.5727829,
+  "tags": {
+    "amenity": "recycling",
+    "description": "Sorteringspunkt, tekstil og madaffald",
+    "opening_hours": "24/7",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling:green_waste": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes",
+    "wikimedia_commons": "File:Borgmester Jensens Alle recycling.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 11418002560,
+  "lat": 55.6943547,
+  "lon": 12.5701468,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "no",
+    "recycling:green_waste": "no",
+    "recycling:paper": "no",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 11506434153,
+  "lat": 55.7082650,
+  "lon": 12.5865387,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:plastic": "yes",
+    "recycling:plastic_packaging": "yes",
+    "recycling_type": "container",
+    "wikimedia_commons": "File:Vardegade genbrugscontainere.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 11509285959,
+  "lat": 55.7100576,
+  "lon": 12.5761874,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling_type": "container",
+    "wikimedia_commons": "File:Tåsingegade genbrugsterminaler.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 11631466067,
+  "lat": 55.6635110,
+  "lon": 12.6264174,
+  "tags": {
+    "amenity": "recycling",
+    "covered": "no",
+    "indoor": "no",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 11693676433,
+  "lat": 55.6656114,
+  "lon": 12.5109993,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11693676434,
+  "lat": 55.6656071,
+  "lon": 12.5109944,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11693676435,
+  "lat": 55.6656030,
+  "lon": 12.5109900,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11878666570,
+  "lat": 55.6859730,
+  "lon": 12.4870641,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Red Cross",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 11888938219,
+  "lat": 55.6900284,
+  "lon": 12.5629807,
+  "tags": {
+    "name": "Dahl Antik",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 11950394575,
+  "lat": 55.6619458,
+  "lon": 12.6286821,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:plastic_packaging": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12134228046,
+  "lat": 55.6942465,
+  "lon": 12.5505162,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:food_waste": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12138533599,
+  "lat": 55.6927299,
+  "lon": 12.5461237,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12138572414,
+  "lat": 55.6905448,
+  "lon": 12.5439265,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12140581795,
+  "lat": 55.6927402,
+  "lon": 12.5136448,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12140587812,
+  "lat": 55.6927384,
+  "lon": 12.5136203,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12140592969,
+  "lat": 55.6927434,
+  "lon": 12.5136684,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Red Barnet",
+    "operator:wikidata": "Q56404843",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12285088077,
+  "lat": 55.6735766,
+  "lon": 12.5568256,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12287709760,
+  "lat": 55.6873672,
+  "lon": 12.5538219,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12287863284,
+  "lat": 55.6876594,
+  "lon": 12.5488165,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12287865078,
+  "lat": 55.6867730,
+  "lon": 12.5518441,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12287881480,
+  "lat": 55.6928309,
+  "lon": 12.5561040,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12292015742,
+  "lat": 55.7035692,
+  "lon": 12.5284687,
+  "tags": {
+    "check_date:opening_hours": "2026-11-28",
+    "name": "Bingo",
+    "opening_hours:signed": "no",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 12292081479,
+  "lat": 55.7032042,
+  "lon": 12.5307574,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12584627469,
+  "lat": 55.7133158,
+  "lon": 12.5612074,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12612295802,
+  "lat": 55.6821878,
+  "lon": 12.5731169,
+  "tags": {
+    "brand": "Danmission",
+    "brand:wikidata": "Q11964723",
+    "description": "Åbningstider varierer fra uge til uge. Se hjemmesiden for nærmere information.",
+    "name": "Danmission Genbrug",
+    "operator": "Danmission",
+    "operator:wikidata": "Q11964723",
+    "second_hand": "yes",
+    "shop": "charity",
+    "website": "https://danmission.dk/genbrug/"
+  }
+},
+{
+  "type": "node",
+  "id": 12666511206,
+  "lat": 55.6907119,
+  "lon": 12.4761459,
+  "tags": {
+    "amenity": "recycling",
+    "name:signed": "no",
+    "opening_hours": "24/7",
+    "operator": "Københavns Kommune",
+    "operator:type": "public",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "centre",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12705058687,
+  "lat": 55.6657603,
+  "lon": 12.5779389,
+  "tags": {
+    "check_date": "2025-03-27",
+    "name": "2ND PAW",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 12750671805,
+  "lat": 55.6819422,
+  "lon": 12.4741474,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12752257398,
+  "lat": 55.6826324,
+  "lon": 12.4826096,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12757214494,
+  "lat": 55.6624759,
+  "lon": 12.6040516,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:food_waste": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12757231465,
+  "lat": 55.6615872,
+  "lon": 12.6068554,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:food_waste": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12757533285,
+  "lat": 55.6660380,
+  "lon": 12.5773901,
+  "tags": {
+    "name": "Retrograd",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 12762149143,
+  "lat": 55.6710319,
+  "lon": 12.5633045,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12775531971,
+  "lat": 55.6608563,
+  "lon": 12.6081444,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12776443266,
+  "lat": 55.6730254,
+  "lon": 12.5477125,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Frelsens Hær",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12783101093,
+  "lat": 55.6599673,
+  "lon": 12.6047076,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12783355270,
+  "lat": 55.6621284,
+  "lon": 12.5985922,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12791218287,
+  "lat": 55.6825203,
+  "lon": 12.4900282,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12791659920,
+  "lat": 55.6859786,
+  "lon": 12.4897229,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12794857832,
+  "lat": 55.7111530,
+  "lon": 12.4757725,
+  "tags": {
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 12794874738,
+  "lat": 55.7109299,
+  "lon": 12.4765976,
+  "tags": {
+    "check_date": "2025-04-28",
+    "name": "Lumi Genbrug",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 12802123508,
+  "lat": 55.6927860,
+  "lon": 12.5087938,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12802217455,
+  "lat": 55.6977703,
+  "lon": 12.5261139,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Københavns Kommune",
+    "operator:wikidata": "Q504125",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12802226924,
+  "lat": 55.6970944,
+  "lon": 12.5249396,
+  "tags": {
+    "check_date": "2025-05-01",
+    "level": "0",
+    "name": "Toen & Føen",
+    "shop": "second_hand",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 12901553076,
+  "lat": 55.6801903,
+  "lon": 12.5671773,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 12993823244,
+  "lat": 55.7129833,
+  "lon": 12.4689492,
+  "tags": {
+    "brand": "Danmission",
+    "brand:wikidata": "Q11964723",
+    "check_date": "2026-06-15",
+    "name": "Danmission Genbrug",
+    "opening_hours": "Mo-Fr 11:00-18:00; Sa 10:00-14:00; Su off",
+    "operator": "Danmission",
+    "operator:wikidata": "Q11964723",
+    "second_hand": "yes",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 13018538693,
+  "lat": 55.6661159,
+  "lon": 12.5202647,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "fvst:navnelbnr": "1355033",
+    "name": "Joliment",
+    "ref:DK:cvr": "44127571",
+    "ref:DK:cvr:pnummer": "1029411278",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 13074903790,
+  "lat": 55.7118576,
+  "lon": 12.5772809,
+  "tags": {
+    "name": "Arne  Hans & Børge",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 13089143201,
+  "lat": 55.6998268,
+  "lon": 12.5913219,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:plastic": "yes",
+    "recycling:textiles": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13123575108,
+  "lat": 55.6855195,
+  "lon": 12.5673956,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:scrap_metal": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13124747581,
+  "lat": 55.6721847,
+  "lon": 12.5490101,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:plastic": "yes",
+    "recycling:scrap_metal": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13232916444,
+  "lat": 55.6322380,
+  "lon": 12.5784581,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:paper": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13357657909,
+  "lat": 55.6562485,
+  "lon": 12.5365665,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13367244369,
+  "lat": 55.6555404,
+  "lon": 12.5200913,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13375594269,
+  "lat": 55.6584282,
+  "lon": 12.5354770,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "UFF",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13432201331,
+  "lat": 55.6403871,
+  "lon": 12.5888076,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:textiles": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13506947789,
+  "lat": 55.6628133,
+  "lon": 12.5350249,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13597696600,
+  "lat": 55.6506203,
+  "lon": 12.5359786,
+  "tags": {
+    "name": "Folkekirkens Nødhjælp",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 13686515499,
+  "lat": 55.7008736,
+  "lon": 12.5737190,
+  "tags": {
+    "amenity": "recycling",
+    "location": "underground",
+    "recycling:clothes": "yes",
+    "recycling:textile": "yes",
+    "recycling_type": "container",
+    "waste": "textile",
+    "website": "https://affald.kk.dk/kort"
+  }
+},
+{
+  "type": "node",
+  "id": 13781362749,
+  "lat": 55.6936676,
+  "lon": 12.5478712,
+  "tags": {
+    "check_date": "2026-08-29",
+    "check_date:opening_hours": "2026-08-29",
+    "name": "Lidkøb",
+    "opening_hours": "Mo-Su 10:00-19:00",
+    "shop": "second_hand",
+    "website": "https://www.lidkob.dk/butikker/norrebro"
+  }
+},
+{
+  "type": "node",
+  "id": 13898641229,
+  "lat": 55.7014447,
+  "lon": 12.5498811,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13917441265,
+  "lat": 55.6984042,
+  "lon": 12.5805705,
+  "tags": {
+    "name": "Rethink",
+    "product": "lamp",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 13945039752,
+  "lat": 55.6678758,
+  "lon": 12.6030956,
+  "tags": {
+    "amenity": "recycling",
+    "colour": "black",
+    "location": "underground",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 14031366759,
+  "lat": 55.6907243,
+  "lon": 12.4761677,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 14039603701,
+  "lat": 55.6783337,
+  "lon": 12.5709358,
+  "tags": {
+    "branch": "Butik",
+    "brand": "Dansk Røde Kors Genbrug",
+    "brand:wikidata": "Q12307527",
+    "name": "Dansk Røde Kors Genbrug",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 14039624201,
+  "lat": 55.6801616,
+  "lon": 12.5763039,
+  "tags": {
+    "name": "Lucky Vintage Market",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 14081977196,
+  "lat": 55.6694650,
+  "lon": 12.5719837,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Fjolles",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 14437815051,
+  "lat": 55.6555484,
+  "lon": 12.5201299,
+  "tags": {
+    "amenity": "recycling",
+    "mapillary": "1179383907846761",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 14492728350,
+  "lat": 55.6178291,
+  "lon": 12.5712043,
+  "tags": {
+    "addr:city": "København S",
+    "addr:housenumber": "67A",
+    "addr:postcode": "2300",
+    "addr:street": "Richard Mortensens Vej",
+    "email": "info@lelop.dk",
+    "name": "LeLop Ørestad",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa,Su,PH 10:00-15:00; Jan 01,Dec 23-26,Dec 31 off",
+    "phone": "+45 53 51 23 40",
+    "second_hand": "only",
+    "shop": "second_hand",
+    "website": "https://lelop.dk/"
+  }
+},
+{
+  "type": "way",
+  "id": 88411488,
+  "center": {
+    "lat": 55.6726951,
+    "lon": 12.6011699
+  },
+  "nodes": [
+    1027019537,
+    1027159671,
+    1027019477,
+    1027019483,
+    1027019493,
+    1027019537
+  ],
+  "tags": {
+    "building": "industrial",
+    "description": "Christianias byggemarked",
+    "name": "Den Grønne Genbrugshal",
+    "name:en": "The Green Hall",
+    "opening_hours": "Mo 11:00-18:00; Tu-Su 10:00-18:00",
+    "phone": "+45 32 54 79 24",
+    "roof:shape": "gabled",
+    "shop": "second_hand",
+    "toilets:wheelchair": "no",
+    "website": "https://gronnehal.dk",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 96643101,
+  "center": {
+    "lat": 55.6691468,
+    "lon": 12.6016351
+  },
+  "nodes": [
+    1119341310,
+    4069932225,
+    4069932222,
+    4069932220,
+    1119341273,
+    1119341268,
+    4069932229,
+    4069932232,
+    9816578738,
+    9816578739,
+    1119341263,
+    10278540936,
+    1119341275,
+    10278540945,
+    10278589665,
+    1119341306,
+    6122332280,
+    1119341201,
+    1119341310
+  ],
+  "tags": {
+    "amenity": "recycling",
+    "name": "Vermlandsgade Genbrugssstation",
+    "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00",
+    "operator": "Amager Ressource Center",
+    "recycling:batteries": "yes",
+    "recycling:cans": "yes",
+    "recycling:cardboard": "yes",
+    "recycling:clothes": "yes",
+    "recycling:cooking_oil": "yes",
+    "recycling:engine_oil": "yes",
+    "recycling:glass": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:green_waste": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling:plastic_bottles": "yes",
+    "recycling:plastic_packaging": "yes",
+    "recycling:scrap_metal": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "centre",
+    "website": "https://a-r-c.dk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 136066979,
+  "center": {
+    "lat": 55.6921256,
+    "lon": 12.5576839
+  },
+  "nodes": [
+    1493169130,
+    1493169078,
+    467775803,
+    1493169113,
+    1493169130
+  ],
+  "tags": {
+    "amenity": "recycling",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Møllegade Nærgenbrugsstation",
+    "opening_hours": "Mo-Fr 12:00-18:00; Sa,Su 10:00-16:00",
+    "operator": "Amager Ressource Center",
+    "recycling:batteries": "yes",
+    "recycling:cans": "yes",
+    "recycling:cardboard": "yes",
+    "recycling:clothes": "yes",
+    "recycling:cooking_oil": "no",
+    "recycling:engine_oil": "no",
+    "recycling:glass_bottles": "no",
+    "recycling:green_waste": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling:plastic_bottles": "yes",
+    "recycling:plastic_packaging": "yes",
+    "recycling:scrap_metal": "yes",
+    "recycling:shoes": "no",
+    "recycling_type": "centre",
+    "website": "https://www.a-r-c.dk/privat/genbrugsplads/naergenbrugsstationer/moellegade-naergenbrugsstation"
+  }
+},
+{
+  "type": "way",
+  "id": 283000620,
+  "center": {
+    "lat": 55.6958026,
+    "lon": 12.5288901
+  },
+  "nodes": [
+    2869221737,
+    2869221738,
+    3395315241,
+    2869221739,
+    3395315242,
+    3395315244,
+    3395315246,
+    3393456324,
+    2869221740,
+    3393456326,
+    3393456325,
+    2869221741,
+    2869221742,
+    2869221737
+  ],
+  "tags": {
+    "alt_name": "Genbrugspladsen Bispeengen",
+    "amenity": "recycling",
+    "description": "Items can be taken for free, and dropped off for reuse to a staffed desk. Please avoid dropping off mattresses and broken furniture.\nTime allowance: 30 minutes once a day.",
+    "name": "Bispeengen Genbrugsstation",
+    "opening_hours": "Mo-Fr 10:00-17:45; Sa,Su,PH 10:00-16:45; May 1 10:00-16:45; Jun 5 10:00-16:45; Dec 24 off; Dec 26 off; Dec 31 off; Jan 1 off",
+    "recycling:books": "yes",
+    "recycling:cans": "yes",
+    "recycling:clothes": "yes",
+    "recycling:electrical_appliances": "yes",
+    "recycling:furniture": "yes",
+    "recycling:glass": "yes",
+    "recycling:paper": "yes",
+    "recycling_type": "centre",
+    "website": "https://a-r-c.dk/genbrugspladser/bispeengen/"
+  }
+},
+{
+  "type": "way",
+  "id": 380551474,
+  "center": {
+    "lat": 55.7053612,
+    "lon": 12.5368287
+  },
+  "nodes": [
+    3838723500,
+    3838723501,
+    3838723502,
+    3838723503,
+    3838723500
+  ],
+  "tags": {
+    "access": "private",
+    "amenity": "recycling",
+    "barrier": "fence",
+    "covered": "yes",
+    "name:signed": "no",
+    "recycling:cans": "yes",
+    "recycling:clothes": "yes",
+    "recycling:glass": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "centre"
+  }
+},
+{
+  "type": "way",
+  "id": 1186170961,
+  "center": {
+    "lat": 55.6600490,
+    "lon": 12.5854831
+  },
+  "nodes": [
+    11017530686,
+    11017530685,
+    11017530684,
+    11017530683,
+    11017530682,
+    11017530686
+  ],
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass": "no",
+    "recycling:glass_bottles": "yes",
+    "recycling:paper": "yes",
+    "recycling:plastic": "yes",
+    "recycling_type": "centre"
+  }
+},
+{
+  "type": "way",
+  "id": 1271172281,
+  "center": {
+    "lat": 55.6674318,
+    "lon": 12.5036497
+  },
+  "nodes": [
+    11804843878,
+    11804843879,
+    11804843880,
+    11021418910,
+    11804843882,
+    11804843883,
+    2939699038,
+    2939699039,
+    7245009854,
+    2939699037,
+    11804843884,
+    11804843885,
+    11804843886,
+    11804843887,
+    11804843888,
+    11804843889,
+    11804843890,
+    11804843891,
+    11804843892,
+    11804843878
+  ],
+  "tags": {
+    "amenity": "recycling",
+    "description": "Besides waste containers the centre also has a \"free shop\" (byttestation) with shelves where you can give and take free things like clothes, toys, shoes, books, electronics, CDs, DVDs, kitchen utensils, tableware ... etc.",
+    "name": "Langgade Nærgenbrugsstation",
+    "opening_hours": "Mo-Fr 12:00-18:00; Sa-Su 10:00-16:00",
+    "operator": "ARC",
+    "operator:type": "public",
+    "recycling:batteries": "yes",
+    "recycling:beverage_cartons": "yes",
+    "recycling:books": "yes",
+    "recycling:cans": "yes",
+    "recycling:cardboard": "yes",
+    "recycling:cartons": "yes",
+    "recycling:clothes": "yes",
+    "recycling:cooking_oil": "yes",
+    "recycling:electrical_appliances": "yes",
+    "recycling:engine_oil": "yes",
+    "recycling:glass": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:green_waste": "yes",
+    "recycling:magazines": "yes",
+    "recycling:newspaper": "yes",
+    "recycling:organic": "yes",
+    "recycling:paper": "yes",
+    "recycling:paper_packaging": "yes",
+    "recycling:plastic": "yes",
+    "recycling:plastic_bottles": "yes",
+    "recycling:plastic_packaging": "yes",
+    "recycling:scrap_metal": "yes",
+    "recycling:shoes": "yes",
+    "recycling:small_appliances": "yes",
+    "recycling:waste": "yes",
+    "recycling:wood": "yes",
+    "recycling_type": "centre",
+    "website": "https://a-r-c.dk/genbrugspladser/langgade-naergenbrugsstation/"
+  }
+}
+
+  ]
+}
