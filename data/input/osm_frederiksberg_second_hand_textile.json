@@ -1,0 +1,326 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-16T18:32:09Z",
+    "timestamp_areas_base": "2026-12-16T12:45:46Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4886242859,
+  "lat": 55.6863000,
+  "lon": 12.5348022,
+  "tags": {
+    "name": "Den tredje hånd",
+    "shop": "second_hand",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 4886322121,
+  "lat": 55.6842824,
+  "lon": 12.5425167,
+  "tags": {
+    "name": "Mødrehjælpen",
+    "second_hand": "only",
+    "shop": "charity",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "node",
+  "id": 6486483531,
+  "lat": 55.6777098,
+  "lon": 12.5320441,
+  "tags": {
+    "level": "0",
+    "name": "Loppehylder",
+    "opening_hours": "Mo-Fr 10:00-18:00, Sa 10:00-16:00, Su 10:00-16:00",
+    "phone": "+45 53 55 60 01",
+    "shop": "second_hand",
+    "website": "https://loppehylder.dk/"
+  }
+},
+{
+  "type": "node",
+  "id": 7438764929,
+  "lat": 55.6706591,
+  "lon": 12.5313646,
+  "tags": {
+    "check_date": "2023-03-30",
+    "name": "Kirkens Genbrug",
+    "second_hand": "only",
+    "shop": "charity"
+  }
+},
+{
+  "type": "node",
+  "id": 8231522735,
+  "lat": 55.6946707,
+  "lon": 12.5300554,
+  "tags": {
+    "name": "Genfund",
+    "opening_hours": "Th-Fr 11:00-17:00; Sa 11:00-15:00",
+    "phone": "+45 29 67 94 40",
+    "shop": "second_hand",
+    "website": "https://www.genfund.dk/"
+  }
+},
+{
+  "type": "node",
+  "id": 11147071236,
+  "lat": 55.6823030,
+  "lon": 12.5496696,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11147071237,
+  "lat": 55.6822962,
+  "lon": 12.5496986,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11147071238,
+  "lat": 55.6822991,
+  "lon": 12.5496839,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11161446517,
+  "lat": 55.6673474,
+  "lon": 12.5200481,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11163512492,
+  "lat": 55.6789767,
+  "lon": 12.5176708,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11163512493,
+  "lat": 55.6789748,
+  "lon": 12.5176399,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11210345464,
+  "lat": 55.6834571,
+  "lon": 12.5277625,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11210345465,
+  "lat": 55.6834732,
+  "lon": 12.5277746,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11210677745,
+  "lat": 55.6737477,
+  "lon": 12.5541386,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11210677746,
+  "lat": 55.6737458,
+  "lon": 12.5541495,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11210677747,
+  "lat": 55.6737490,
+  "lon": 12.5541280,
+  "tags": {
+    "amenity": "recycling",
+    "opening_hours": "24/7",
+    "operator": "Dansk Røde Kors",
+    "operator:wikidata": "Q12307527",
+    "recycling:clothes": "yes",
+    "recycling_type": "container",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12003445705,
+  "lat": 55.6786121,
+  "lon": 12.4991973,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling:glass_bottles": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13529973195,
+  "lat": 55.6815225,
+  "lon": 12.4961874,
+  "tags": {
+    "amenity": "recycling",
+    "name": "Blå Kors tøjcontainer",
+    "operator": "Blå kors",
+    "operator:en": "Blue Cross",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 13529973215,
+  "lat": 55.6849852,
+  "lon": 12.5001092,
+  "tags": {
+    "amenity": "recycling",
+    "recycling:clothes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "node",
+  "id": 14078441801,
+  "lat": 55.6835072,
+  "lon": 12.5363112,
+  "tags": {
+    "check_date": "2026-08-07",
+    "name": "Uff-Humana",
+    "shop": "second_hand"
+  }
+},
+{
+  "type": "node",
+  "id": 14325686001,
+  "lat": 55.6792368,
+  "lon": 12.5183188,
+  "tags": {
+    "amenity": "recycling",
+    "operator": "Diakonissestiftelsen",
+    "recycling:clothes": "yes",
+    "recycling:shoes": "yes",
+    "recycling_type": "container"
+  }
+},
+{
+  "type": "way",
+  "id": 283000620,
+  "center": {
+    "lat": 55.6958026,
+    "lon": 12.5288901
+  },
+  "nodes": [
+    2869221737,
+    2869221738,
+    3395315241,
+    2869221739,
+    3395315242,
+    3395315244,
+    3395315246,
+    3393456324,
+    2869221740,
+    3393456326,
+    3393456325,
+    2869221741,
+    2869221742,
+    2869221737
+  ],
+  "tags": {
+    "alt_name": "Genbrugspladsen Bispeengen",
+    "amenity": "recycling",
+    "description": "Items can be taken for free, and dropped off for reuse to a staffed desk. Please avoid dropping off mattresses and broken furniture.\nTime allowance: 30 minutes once a day.",
+    "name": "Bispeengen Genbrugsstation",
+    "opening_hours": "Mo-Fr 10:00-17:45; Sa,Su,PH 10:00-16:45; May 1 10:00-16:45; Jun 5 10:00-16:45; Dec 24 off; Dec 26 off; Dec 31 off; Jan 1 off",
+    "recycling:books": "yes",
+    "recycling:cans": "yes",
+    "recycling:clothes": "yes",
+    "recycling:electrical_appliances": "yes",
+    "recycling:furniture": "yes",
+    "recycling:glass": "yes",
+    "recycling:paper": "yes",
+    "recycling_type": "centre",
+    "website": "https://a-r-c.dk/genbrugspladser/bispeengen/"
+  }
+}
+
+  ]
+}

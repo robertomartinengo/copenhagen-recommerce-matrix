@@ -19,11 +19,13 @@ from cpi_engine import calculate_dynamic_cpi
 # waste_supply_score: textile waste / supply pillar score 0-10.
 #                     Auto: WFS bydel boundaries (kk.dk) + OSM recycling:clothes/textiles
 #                     points per 1000 inh., min-max normalised. Updated by
-#                     copenhagen_stats.py; Frederiksberg hand-assigned (no WFS boundary).
+#                     copenhagen_stats.py for all 11 districts (incl. Frederiksberg via
+#                     Overpass boundary fallback).
 # market_gap_score:   market gap / opportunity pillar score 0-10.
 #                     Auto: WFS bydel boundaries (kk.dk) + OSM shop=second_hand/charity
 #                     per 1000 inh., inverse min-max normalised (fewer shops = higher gap).
-#                     Updated by copenhagen_stats.py; Frederiksberg hand-assigned.
+#                     Updated by copenhagen_stats.py for all 11 districts (incl. Frederiksberg
+#                     via Overpass boundary fallback).
 # district_code:      Danish 4-digit postal codes; suffixes like "E" in
 #                     "DK-2300-E" are internal project labels, not official
 #                     Danish administrative subdivisions.

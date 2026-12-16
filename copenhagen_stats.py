@@ -109,6 +109,15 @@ WFS_BYDEL_URL = (
 )
 COPENHAGEN_WFS_GEOJSON = INPUT_DIR / "copenaghen_bydel.geojson"
 
+# --- Confine Frederiksberg Kommune (Overpass, EPSG:4326) ---
+OSM_FRB_BOUNDARY_QUERY = """[out:json][timeout:25];
+rel["name"="Frederiksberg Kommune"]["admin_level"="7"];
+out body;
+>;
+out skel qt;
+"""
+FREDERIKSBERG_BOUNDARY_GEOJSON = INPUT_DIR / "frederiksberg_boundary.geojson"
+
 # --- OpenStreetMap Overpass (negozi second-hand, raccolta tessili) ---
 OSM_OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 OSM_QUERY = """[out:json][timeout:25];
@@ -121,6 +130,18 @@ area["name"="Københavns Kommune"]["admin_level"="7"]->.cph;
 out center;
 """
 COPENHAGEN_OSM_JSON = INPUT_DIR / "osm_second_hand_textile.json"
+
+# --- OpenStreetMap Overpass per Frederiksberg ---
+OSM_FRB_QUERY = """[out:json][timeout:25];
+area["name"="Frederiksberg Kommune"]["admin_level"="7"]->.frb;
+(
+  nwr["shop"~"^(second_hand|charity)$"](area.frb);
+  nwr["amenity"="recycling"]["recycling:clothes"="yes"](area.frb);
+  nwr["amenity"="recycling"]["recycling:textiles"="yes"](area.frb);
+);
+out center;
+"""
+FREDERIKSBERG_OSM_JSON = INPUT_DIR / "osm_frederiksberg_second_hand_textile.json"
 
 
 def ensure_shapely() -> None:
@@ -431,16 +452,160 @@ def download_osm_poi() -> Path:
     """Scarica POI OpenStreetMap (negozi second-hand/charity, raccolta tessili) via Overpass."""
     ensure_shapely()
     INPUT_DIR.mkdir(parents=True, exist_ok=True)
-    headers = {
-        "User-Agent": "copenhagen-recommerce-matrix/1.0 (research)",
-        "Accept": "application/json",
-    }
     print(f"[copenhagen_stats] Scarico POI OpenStreetMap da {OSM_OVERPASS_URL} ...")
-    r = requests.get(OSM_OVERPASS_URL, params={"data": OSM_QUERY}, headers=headers, timeout=60)
+    r = overpass_get_with_retry({"data": OSM_QUERY})
     r.raise_for_status()
     COPENHAGEN_OSM_JSON.write_text(r.text, encoding="utf-8")
     print(f"[copenhagen_stats] OSM salvato in: {COPENHAGEN_OSM_JSON}")
     return COPENHAGEN_OSM_JSON
+
+
+def overpass_get_with_retry(params: dict, max_retries: int = 3) -> requests.Response:
+    """Esegue una GET su Overpass API con retry ed backoff esponenziale."""
+    headers = {
+        "User-Agent": "copenhagen-recommerce-matrix/1.0 (research)",
+        "Accept": "application/json",
+    }
+    import time as _time
+    for attempt in range(max_retries):
+        try:
+            r = requests.get(OSM_OVERPASS_URL, params=params, headers=headers, timeout=60)
+            if r.status_code == 200:
+                return r
+            if r.status_code in (429, 502, 503, 504):
+                wait = min(2 ** attempt, 30)
+                print(f"[copenhagen_stats] Overpass {r.status_code}, attendo {wait}s (tentativo {attempt+1}/{max_retries})...")
+                _time.sleep(wait)
+                continue
+            r.raise_for_status()
+        except requests.exceptions.RequestException as exc:
+            wait = min(2 ** attempt, 30)
+            print(f"[copenhagen_stats] Errore Overpass: {exc}, attendo {wait}s (tentativo {attempt+1}/{max_retries})...")
+            _time.sleep(wait)
+    raise RuntimeError(f"Overpass API non disponibile dopo {max_retries} tentativi")
+
+
+# Bounding box approssimativo di Frederiksberg Kommune (WGS84) come fallback
+# quando Overpass non è disponibile. Coordinate derivate da OSM (relazione 2186660).
+FREDERIKSBERG_BBOX_FALLBACK = [
+    [12.5202, 55.6634],  # sud-ovest
+    [12.5575, 55.6634],  # sud-est
+    [12.5575, 55.6891],  # nord-est
+    [12.5202, 55.6891],  # nord-ovest
+    [12.5202, 55.6634],  # chiusura poligono
+]
+
+
+def download_frederiksberg_boundary() -> Path:
+    """Scarica il confine di Frederiksberg Kommune da Overpass e salva come GeoJSON.
+
+    Se Overpass non è disponibile, usa un bounding box approssimativo come fallback.
+    """
+    ensure_shapely()
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+    print("[copenhagen_stats] Scarico confine Frederiksberg da Overpass ...")
+    try:
+        r = overpass_get_with_retry({"data": OSM_FRB_BOUNDARY_QUERY})
+        r.raise_for_status()
+        data = r.json()
+        elements = data.get("elements", [])
+        relation = None
+        ways = {}
+        nodes = {}
+        for el in elements:
+            if el.get("type") == "relation":
+                relation = el
+            elif el.get("type") == "way":
+                ways[el["id"]] = el.get("nodes", [])
+            elif el.get("type") == "node":
+                nodes[el["id"]] = {"lat": el.get("lat"), "lon": el.get("lon")}
+        if relation is None or not ways:
+            raise RuntimeError("Impossibile trovare il confine di Frederiksberg nella risposta Overpass.")
+        way_ids = [m["ref"] for m in relation.get("members", []) if m.get("type") == "way"]
+        if not way_ids:
+            raise RuntimeError("Nessun way trovato nella relazione di Frederiksberg.")
+        way_node_ids = ways.get(way_ids[0], [])
+        coords = []
+        for nid in way_node_ids:
+            n = nodes.get(nid)
+            if n:
+                coords.append([n["lon"], n["lat"]])
+        if len(coords) < 4:
+            raise RuntimeError(f"Coordinate insufficienti per il confine di Frederiksberg: {len(coords)}")
+        print(f"[copenhagen_stats] Confine Frederiksberg ottenuto da Overpass ({len(coords)} punti).")
+    except Exception as exc:
+        print(f"[copenhagen_stats] Overpass non disponibile ({exc}), uso bounding box approssimativo come fallback.")
+        coords = FREDERIKSBERG_BBOX_FALLBACK
+    geojson = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "name": "Frederiksberg",
+                    "kommune_kode": "0147",
+                },
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [coords],
+                },
+            }
+        ],
+    }
+    FREDERIKSBERG_BOUNDARY_GEOJSON.write_text(json.dumps(geojson, ensure_ascii=False), encoding="utf-8")
+    print(f"[copenhagen_stats] Confine Frederiksberg salvato in: {FREDERIKSBERG_BOUNDARY_GEOJSON}")
+    return FREDERIKSBERG_BOUNDARY_GEOJSON
+
+
+def download_osm_poi_frederiksberg() -> Path:
+    """Scarica POI OpenStreetMap per Frederiksberg (negozi second-hand/charity, raccolta tessili)."""
+    ensure_shapely()
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+    print(f"[copenhagen_stats] Scarico POI OpenStreetMap Frederiksberg da {OSM_OVERPASS_URL} ...")
+    r = overpass_get_with_retry({"data": OSM_FRB_QUERY})
+    r.raise_for_status()
+    FREDERIKSBERG_OSM_JSON.write_text(r.text, encoding="utf-8")
+    print(f"[copenhagen_stats] OSM Frederiksberg salvato in: {FREDERIKSBERG_OSM_JSON}")
+    return FREDERIKSBERG_OSM_JSON
+
+
+def load_frederiksberg_polygon() -> dict:
+    """Carica il poligono di Frederiksberg dal GeoJSON."""
+    if not FREDERIKSBERG_BOUNDARY_GEOJSON.exists():
+        download_frederiksberg_boundary()
+    gj = json.loads(FREDERIKSBERG_BOUNDARY_GEOJSON.read_text(encoding="utf-8"))
+    feat = gj["features"][0]
+    geom = shape(feat["geometry"])
+    return {
+        "name": feat["properties"]["name"],
+        "geometry": geom,
+        "prepared": prep(geom),
+    }
+
+
+def load_osm_points_frederiksberg() -> list[dict]:
+    """Carica punti OSM per Frederiksberg e restituisce lista di {lat, lon, tipo}."""
+    if not FREDERIKSBERG_OSM_JSON.exists():
+        download_osm_poi_frederiksberg()
+    data = json.loads(FREDERIKSBERG_OSM_JSON.read_text(encoding="utf-8"))
+    points: list[dict] = []
+    for el in data.get("elements", []):
+        tags = el.get("tags", {})
+        shop = tags.get("shop")
+        if shop in ("second_hand", "charity"):
+            tipo = "negozi_second_hand"
+        elif tags.get("amenity") == "recycling" and tags.get("recycling:clothes") == "yes":
+            tipo = "raccolta_tessili"
+        elif tags.get("amenity") == "recycling" and tags.get("recycling:textiles") == "yes":
+            tipo = "raccolta_tessili"
+        else:
+            continue
+        lat = el.get("lat") or el.get("center", {}).get("lat")
+        lon = el.get("lon") or el.get("center", {}).get("lon")
+        if lat is None or lon is None:
+            continue
+        points.append({"lat": float(lat), "lon": float(lon), "tipo": tipo})
+    return points
 
 
 def load_district_polygons() -> dict[str, dict]:
@@ -568,6 +733,8 @@ def _update_seed_scores(
     path: Path,
     waste_scores: dict[str, float],
     gap_scores: dict[str, float],
+    frb_waste: float | None = None,
+    frb_gap: float | None = None,
 ) -> None:
     """Aggiorna waste_supply_score e market_gap_score in seed_data.py."""
     districts = load_district_polygons()
@@ -594,6 +761,29 @@ def _update_seed_scores(
         if n == 0:
             print(
                 f"[copenhagen_stats] AVVISO: distretto '{name}' non trovato per market_gap_score",
+                file=sys.stderr,
+            )
+    # Frederiksberg: punteggi passati direttamente (non ha poligono WFS)
+    if frb_waste is not None:
+        pattern = re.compile(
+            fr'(\"name\": \"{re.escape(FREDERIKSBERG_NAME)}\".*?\"waste_supply_score\": )(\\\d+\\.?\\d*)',
+            re.DOTALL,
+        )
+        text, n = pattern.subn(lambda m: m.group(1) + str(frb_waste), text, count=1)
+        if n == 0:
+            print(
+                f"[copenhagen_stats] AVVISO: distretto '{FREDERIKSBERG_NAME}' non trovato per waste_supply_score",
+                file=sys.stderr,
+            )
+    if frb_gap is not None:
+        pattern = re.compile(
+            fr'(\"name\": \"{re.escape(FREDERIKSBERG_NAME)}\".*?\"market_gap_score\": )(\\\d+\\.?\\d*)',
+            re.DOTALL,
+        )
+        text, n = pattern.subn(lambda m: m.group(1) + str(frb_gap), text, count=1)
+        if n == 0:
+            print(
+                f"[copenhagen_stats] AVVISO: distretto '{FREDERIKSBERG_NAME}' non trovato per market_gap_score",
                 file=sys.stderr,
             )
     path.write_text(text, encoding="utf-8")
@@ -894,6 +1084,43 @@ def main() -> None:
     except Exception as exc:
         print(f"[copenhagen_stats] ERRORE WFS/OSM score: {exc}", file=sys.stderr)
 
+    # --- waste_supply_score e market_gap_score per Frederiksberg (Overpass) ---
+    frb_waste_score: float | None = None
+    frb_gap_score: float | None = None
+    print("\n[copenhagen_stats] Calcolo waste_supply_score e market_gap_score per Frederiksberg (OSM)...")
+    try:
+        frb_polygon = load_frederiksberg_polygon()
+        frb_points = load_osm_points_frederiksberg()
+        frb_counts = {"negozi_second_hand": 0, "raccolta_tessili": 0}
+        for pt in frb_points:
+            p = Point(pt["lon"], pt["lat"])
+            if frb_polygon["prepared"].contains(p):
+                frb_counts[pt["tipo"]] += 1
+        # Popolazione Frederiksberg da frb_data
+        frb_pop = frb_data.get(FREDERIKSBERG_CODE, {}).get("total", 1)
+        frb_waste_rate = (frb_counts["raccolta_tessili"] / frb_pop * 1000) if frb_pop > 0 else 0.0
+        frb_gap_rate = (frb_counts["negozi_second_hand"] / frb_pop * 1000) if frb_pop > 0 else 0.0
+        # Normalizzazione rispetto ai 10 bydele (min-max)
+        all_waste = list(waste_scores.values()) + [frb_waste_rate]
+        all_gap = list(gap_scores.values()) + [frb_gap_rate]
+        wmin, wmax = min(all_waste), max(all_waste)
+        gmin, gmax = min(all_gap), max(all_gap)
+        if wmax == wmin:
+            frb_waste_score = 5.0
+        else:
+            frb_waste_score = round((frb_waste_rate - wmin) / (wmax - wmin) * 10.0, 2)
+        if gmax == gmin:
+            frb_gap_score = 5.0
+        else:
+            frb_gap_score = round((gmax - frb_gap_rate) / (gmax - gmin) * 10.0, 2)
+        print(
+            f"  Frederiksberg ({FREDERIKSBERG_CODE}): negozi={frb_counts['negozi_second_hand']}, "
+            f"tessili={frb_counts['raccolta_tessili']}, "
+            f"waste={frb_waste_score}, gap={frb_gap_score}"
+        )
+    except Exception as exc:
+        print(f"[copenhagen_stats] ERRORE Frederiksberg score: {exc}", file=sys.stderr)
+
     shares = calculate_shares(cph_data, frb_data)
     print("\n[copenhagen_stats] Share 18-35 calcolate:")
     for code in sorted(shares):
@@ -909,14 +1136,14 @@ def main() -> None:
     all_incomes[FREDERIKSBERG_CODE] = frb_income
     print(f"  Frederiksberg ({FREDERIKSBERG_CODE}): {frb_income} DKK")
 
+    seed_path = Path(__file__).resolve().parent / "seed_data.py"
     if args.apply:
-        seed_path = Path(__file__).resolve().parent / "seed_data.py"
         _update_seed(seed_path, shares)
         _update_seed_income(seed_path, all_incomes)
         print(f"\n[copenhagen_stats] seed_data.py aggiornato ({seed_path}).")
     else:
         print("\n[copenhagen_stats] Dry-run completo. Usa --apply per aggiornare seed_data.py.")
-        _update_seed_scores(seed_path, waste_scores, gap_scores)
+        _update_seed_scores(seed_path, waste_scores, gap_scores, frb_waste_score, frb_gap_score)
 
 
 if __name__ == "__main__":
