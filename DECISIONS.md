@@ -376,6 +376,20 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - Discarded: inserire numeri di affitto al m2 inventati in `seed_data.py` (vietato dalla regola di onestà del progetto).
 - Consequences: 3.10 è segnata come verificata ma non implementata con dati reali. Non si aggiungono colonne o numeri di affitto finché non si trova una fonte pubblica gratuita citabile. La task resta riapribile quando una fonte zero-cost sarà disponibile.
 
+## D-030 CPI model validation results (TODO 3.08)
+
+- Status: Accepted (script + test added; results below are from the seed data, hand-assigned).
+- Decision: `scripts/model_validation.py` runs fully offline (no DB, no API, no secrets) and produces: (a) baseline Top-5 per business profile; (b) sensitivity analysis perturbing each pillar weight by ±10 / ±20 / ±30 % and checking if the Top-3 changes; (c) Spearman rank-stability matrix across profiles; (d) reality check comparing max CPI per district with `market_gap_score` (low = saturated, high = underserved).
+- Key findings from the current seed data:
+  - `kilo_sale` vs `vintage_premium` rankings diverge strongly (Spearman 0.35): the model discriminates between business models.
+  - `upcycling` vs `curated_vintage` are nearly identical (Spearman 0.99): these two profiles are not well separated by the current weights.
+  - Sensitivity: several Top-3s flip at ±20/30 % perturbation (e.g. `vintage_premium` Supply ±30 %, Demographics -30 %; `curated_vintage` Market Gap -20/-30 %). The Top-3 is not robust to large weight changes — weights are design choices, not empirically validated (TODO 3.09 pending).
+  - Reality check: Østerbro has high CPI (6.77 for kilo_sale) but market_gap 0.0 (saturated, many shops) — the CPI would recommend an already-crowded area. Vanløse has high CPI (7.43 for upcycling) and market_gap 9.48 (underserved) — consistent signal.
+- Reason: ITU-grade validation requires showing sensitivity, stability, and grounding in observed data before the CPI is presented as decision support.
+- Discarded: using scipy (not in requirements.txt, budget zero); Spearman implemented manually in pure Python.
+- Consequences: 3.08 marked `[x]` in TODO.md; `test_model_validation.py` added as a smoke test. Validation must be re-run when Phase 3 replaces hand-assigned seed values with real sourced data.
+
+
 ### Narrative log (fatti verificabili per personal statement e pitch)
 - 2026-11-05: stesso set di zone produce quattro ranking diversi a seconda del profilo di business (prova da `test_business_type_changes_ranking`).
 - 2026-11-05: il PDF resta generabile anche quando il servizio AI fallisce, grazie al fallback deterministico testato.
@@ -393,4 +407,5 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - 2026-11-29: 33 test passanti (+6), copertura reale 65% (era 55%), `ruff check .` verde, `mypy` su 9 moduli verde (task 2.15, 2.16).
 - 2026-12-10: `copenhagen_stats.py` automatizza KKBEF1 (Playwright su kk.statistikbank.dk), KKIND3 (reddito per i 10 bydele di Copenaghen), INDKP101 (reddito Frederiksberg via api.statbank.dk), Overpass (market_gap e waste_supply) e WFS (confini bydele). Tutti e 11 i distretti hanno population_gen_z, avg_income_dkk, waste_supply_score, market_gap_score aggiornati automaticamente, senza inserimento manuale (task 3.03, 3.04, 3.05; D-022 a D-027).
 - 2026-12-10: D-028 aggiito: giustificazione di prodotto dei pesi dei quattro profili di business (inferred; validazione empirica da interviste/desk research ancora pendente) (task 3.09).
+- 2026-12-10: D-030 aggiunto: model validation con `scripts/model_validation.py` (sensitivity ±10/20/30 %, Spearman stability, reality check vs market_gap_score) + `test_model_validation.py`; 34 test passanti, mypy e ruff verdi; 3.08 segnata [x] in TODO.md.
 
