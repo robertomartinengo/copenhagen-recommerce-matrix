@@ -366,6 +366,16 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - Discarded: pesi fissi unici 0.40/0.35/0.25 (non esistono in codice, vedi D-001).
 - Consequences: i pesi sono arbitrari e non validati (vedono TODO 3.09: "Interview or desk research"). Non presentarli come scientifici in pitch o dichiarazioni finché non ci sono riscontri da utenti reali.
 
+## D-029 Commercial real estate: no zero-cost public API found (TODO 3.10)
+
+- Status: Accepted (verifica fatta; nessun dato inserito).
+- Decision: nessuna fonte pubblica gratuita con API utilizzabile è stata trovata per i dati immobiliari commerciali per distretto di Copenaghen.
+  - Ejendomstorvet: l'accesso a udbuds- e omsætningsstatistik è riservato a membri paganti (Erhvervsmæglerbasen); "Data fra Ejendomstorvets database må ikke videregives eller sælges". L'API/integrazione è menzionata solo per membri/annoncører. Non è budget zero.
+  - Lokaleportalen.dk: pubblica statistiche m2-pris per locali commerciali in affitto (per città, comune, regione), ma "Fuld adgang til servicen kræver et løbende abonnement"; nessuna API pubblica gratuita confermata.
+- Reason: verifica fatta su Ejendomstorvet e Lokaleportalen.dk (2026-12-10). Nessuna delle due soddisfa il requisito "usable API at zero cost".
+- Discarded: inserire numeri di affitto al m2 inventati in `seed_data.py` (vietato dalla regola di onestà del progetto).
+- Consequences: 3.10 è segnata come verificata ma non implementata con dati reali. Non si aggiungono colonne o numeri di affitto finché non si trova una fonte pubblica gratuita citabile. La task resta riapribile quando una fonte zero-cost sarà disponibile.
+
 ### Narrative log (fatti verificabili per personal statement e pitch)
 - 2026-11-05: stesso set di zone produce quattro ranking diversi a seconda del profilo di business (prova da `test_business_type_changes_ranking`).
 - 2026-11-05: il PDF resta generabile anche quando il servizio AI fallisce, grazie al fallback deterministico testato.
