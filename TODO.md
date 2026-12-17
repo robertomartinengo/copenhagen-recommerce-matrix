@@ -142,7 +142,7 @@ Done when: the CPI is computed from documented, dated data, and history accumula
 - [ ] **3.06 Time series (original roadmap item).** Each batch run writes a dated snapshot to `zone_metrics`; add a trend view (Gen Z growing or shrinking, shops opening or closing). Needs several months of snapshots before it means anything.
 - [ ] **3.07 Saturation index (original roadmap item).** Derived from snapshot differences of competitor counts over 6 months. Do not promise "a shop just opened" alerts: OSM data is not real time.
 - [ ] **3.08 Model validation (strong for ITU).** Sensitivity analysis on the weights (does the Top-3 change?), rank stability across profiles, compare high-CPI districts with where second-hand shops already exist. Document method and limits.
-- [ ] **3.09 Justify the profile weights** (four personas): why 0.5/0.3/0.2 for `kilo_sale`, etc. Interview or desk research; write in `DECISIONS.md`.
+- [~] **3.09 Justify the profile weights** (four personas): why 0.5/0.3/0.2 for `kilo_sale`, etc. Interview or desk research; write in `DECISIONS.md`. → DECISIONS.md D-028 (giustificazione di prodotto, `inferred`); validazione empirica da interviste/desk research ancora pendente.
 - [ ] **3.10 Commercial real estate (original roadmap item).** First check whether Ejendomstorvet or any other source has a usable API at zero cost (VERIFY). If not, use publicly available average rent per m2 per district as a static reference, clearly dated.
 
 ---

@@ -354,3 +354,33 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - Discarded: hardcoding scores (would be dishonest, no real source); using national API for district-level income/shop data (not available at bydele level).
 - Consequences: all 10 Copenhagen bydele now have population_gen_z, avg_income_dkk, waste_supply_score, and market_gap_score updated automatically by `copenhagen_stats.py --apply`. `seed_data.py` comments updated. `requirements.txt` includes shapely==2.0.6. Limitations: Overpass fair use (respect rate limits, monthly batch job recommended), ODbL attribution required, WFS/OSM selectors may change.
 
+## D-028 Justificazione dei pesi dei profili di business (TODO 3.09)
+
+- Status: Accepted (giustificazione di prodotto scritta; validazione empirica pendente).
+- Decision: i pesi di `BUSINESS_PROFILES` in `cpi_engine.py` sono scelte di progettazione basate sul modello di business di ciascun profilo, non su dati empirici da interviste o desk research.
+  - `vintage_premium` (Boutique/Lusso): waste 0.20, demo 0.40, gap 0.40. Una boutique di lusso punta su una clientela benestante e giovane (alta Demografia) e su zone con poca offerta di concorrenza diretta (alto Market Gap); l'approvvigionamento di rifiuti tessili è meno rilevante perché acquista merce selezionata, non scarti.
+  - `kilo_sale` (Mercatino a Peso): waste 0.50, demo 0.30, gap 0.20. La vendita al chilo dipende dal volume di materiale di scarto disponibile (alta Supply) e da una clientela giovane sensibile al prezzo (media Demografia); la concorrenza conta poco perché il modello è a prezzo fisso al peso.
+  - `upcycling` (Laboratorio Sartoriale): waste 0.40, demo 0.20, gap 0.40. Il laboratorio ha bisogno di materiale tessile da trasformare (alta Supply) e di zone con poca concorrenza di prodotti upcycled (alto Gap); la Demografia conta meno perché il prodotto è di nicchia e non legato all'età.
+  - `curated_vintage` (Pop-Up/Curated): waste 0.33, demo 0.33, gap 0.34. Pesi bilanciati: il pop-up curato ha bisogno di un po' di tutto: approvvigionamento, clientela giovanile e spazi con poca offerta concorrenziale.
+- Reason: ogni profilo business premia il pilastro più rilevante al proprio modello (inferred). Coperto da `test_business_type_changes_ranking`.
+- Discarded: pesi fissi unici 0.40/0.35/0.25 (non esistono in codice, vedi D-001).
+- Consequences: i pesi sono arbitrari e non validati (vedono TODO 3.09: "Interview or desk research"). Non presentarli come scientifici in pitch o dichiarazioni finché non ci sono riscontri da utenti reali.
+
+### Narrative log (fatti verificabili per personal statement e pitch)
+- 2026-11-05: stesso set di zone produce quattro ranking diversi a seconda del profilo di business (prova da `test_business_type_changes_ranking`).
+- 2026-11-05: il PDF resta generabile anche quando il servizio AI fallisce, grazie al fallback deterministico testato.
+- 2026-11-05: revisione di sicurezza ha trovato la tabella `leads` leggibile e cancellabile con la chiave pubblica; RLS attivata e privilegi revocati lo stesso giorno.
+- 2026-11-07: CI configurata con `requirements-dev.txt`, ruff e mypy; 26 test unitari passanti.
+- 2026-11-08: autorouting LLM implementato (Gemini → Groq → OpenRouter → fallback deterministico) in `autorouting.py`.
+- 2026-11-10: rendering PDF e narrazione AI eseguiti in un worker thread (verificato con test sull'ID thread); 26 test offline passanti.
+- 2026-11-10: il bot blocca la scrittura dei lead sul consenso esplicito; path di mutazione/audit implementato con migration additiva in attesa di deploy in produzione.
+- 2026-11-10: `/start` aggiunto come fallback di `ConversationHandler` e `conversation_timeout=300` impostato; handler estratto in `build_conv_handler()`; 27 test passanti.
+- 2026-11-10: timeout `httpx` portato da 10 s a 30 s con un retry (`_fetch_with_retry()`) sulle 3 chiamate API del bot per sopravvivere ai cold start di Render.
+- 2026-11-10: polling duplicato del bot eliminato (`_bot_task` nel lifespan di `main.py`, `stop_telegram_bot()` nel blocco `finally`).
+- 2026-11-11: deduplicazione lead e vincolo `UNIQUE (telegram_user_id)`; migration `20261111000000_dedupe_leads_unique_telegram_user_id.sql` applicata in produzione; `insert_lead_with_consent` diventa upsert.
+- 2026-11-11: hardening sicurezza — endpoint `POST /leads` rimosso, CORS `allow_credentials=False`, nessun PII/segreto nei log di `bot.py`/`database.py`.
+- 2026-11-15: migration multicity `20261115122335_3.01_multicity_schema.sql` applicata: tabelle `cities`, `zones`, `zone_metrics` create; `copenhagen_zones` mantiene `district_code` UNIQUE e guadagna `city_id`; `supabase/schema.sql` aggiornato allo stato finale.
+- 2026-11-29: 33 test passanti (+6), copertura reale 65% (era 55%), `ruff check .` verde, `mypy` su 9 moduli verde (task 2.15, 2.16).
+- 2026-12-10: `copenhagen_stats.py` automatizza KKBEF1 (Playwright su kk.statistikbank.dk), KKIND3 (reddito per i 10 bydele di Copenaghen), INDKP101 (reddito Frederiksberg via api.statbank.dk), Overpass (market_gap e waste_supply) e WFS (confini bydele). Tutti e 11 i distretti hanno population_gen_z, avg_income_dkk, waste_supply_score, market_gap_score aggiornati automaticamente, senza inserimento manuale (task 3.03, 3.04, 3.05; D-022 a D-027).
+- 2026-12-10: D-028 aggiito: giustificazione di prodotto dei pesi dei quattro profili di business (inferred; validazione empirica da interviste/desk research ancora pendente) (task 3.09).
+
