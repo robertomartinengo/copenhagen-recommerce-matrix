@@ -390,6 +390,20 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - Consequences: 3.08 marked `[x]` in TODO.md; `test_model_validation.py` added as a smoke test. Validation must be re-run when Phase 3 replaces hand-assigned seed values with real sourced data.
 
 
+## D-031 Pitch claims audit results (TODO 6.07)
+
+- Status: Accepted (script + test added; document inconsistencies fixed).
+- Decision: `scripts/pitch_claims_audit.py` runs fully offline (no DB, no API, no secrets) and cross-references `README.md` and `docs/core_strategy.md` against `cpi_engine.py`, `DECISIONS.md` and `TODO.md`. It checks: per-profile weight tables, CPI scale (0-10 not 0-100), removed claims (100% coverage, mypy 100%, Radar Chart, Premium tier, GeoJSON choropleth, Plotly), license badge vs text, Demographics share vs absolute count, and Supply/Market Gap data-source statements vs TODO completion.
+- Inconsistencies found and fixed:
+  1. `README.md`: badge said `license-MIT` but text and `LICENSE` say proprietary (D-011). Badge changed to `license-Proprietary`.
+  2. `docs/core_strategy.md`: Demographics pillar said "absolute count of residents aged 18-35"; D-016/D-022 say `population_gen_z` is now the share (%). Corrected.
+  3. `docs/core_strategy.md`: Supply pillar said "No real data source yet (see TODO 3.05)" but 3.05 is done (D-027). Updated to reflect `copenhagen_stats.py` automation.
+  4. `docs/core_strategy.md`: Market Gap pillar said "No real data source yet (see TODO 3.04)" but 3.04 is done (D-027). Updated to reflect `copenhagen_stats.py` automation.
+- Reason: every pitch claim must be traceable to code or a documented decision; no invented or stale numbers in customer-facing documents.
+- Discarded: manually editing documents without a verification script (would drift again).
+- Consequences: 6.07 marked `[x]` in TODO.md; `test_pitch_claims_audit.py` added as a smoke test; audit must be re-run whenever README, core_strategy.md or cpi_engine.py change.
+
+
 ### Narrative log (fatti verificabili per personal statement e pitch)
 - 2026-11-05: stesso set di zone produce quattro ranking diversi a seconda del profilo di business (prova da `test_business_type_changes_ranking`).
 - 2026-11-05: il PDF resta generabile anche quando il servizio AI fallisce, grazie al fallback deterministico testato.
@@ -408,4 +422,5 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - 2026-12-10: `copenhagen_stats.py` automatizza KKBEF1 (Playwright su kk.statistikbank.dk), KKIND3 (reddito per i 10 bydele di Copenaghen), INDKP101 (reddito Frederiksberg via api.statbank.dk), Overpass (market_gap e waste_supply) e WFS (confini bydele). Tutti e 11 i distretti hanno population_gen_z, avg_income_dkk, waste_supply_score, market_gap_score aggiornati automaticamente, senza inserimento manuale (task 3.03, 3.04, 3.05; D-022 a D-027).
 - 2026-12-10: D-028 aggiito: giustificazione di prodotto dei pesi dei quattro profili di business (inferred; validazione empirica da interviste/desk research ancora pendente) (task 3.09).
 - 2026-12-10: D-030 aggiunto: model validation con `scripts/model_validation.py` (sensitivity ±10/20/30 %, Spearman stability, reality check vs market_gap_score) + `test_model_validation.py`; 34 test passanti, mypy e ruff verdi; 3.08 segnata [x] in TODO.md.
+- 2026-12-10: D-031 aggiunto: pitch claims audit con `scripts/pitch_claims_audit.py`; 4 incoerenze trovate e corrette (badge licenza MIT→Proprietary, Demographics absolute count→share %, Supply/Market Gap "no real data source"→automatizzato); `test_pitch_claims_audit.py` aggiunto; audit esce 0; 6.07 segnata [x] in TODO.md.
 
