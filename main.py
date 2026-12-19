@@ -6,10 +6,15 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from supabase import create_client
 from dotenv import load_dotenv
+
+# Rate limiting pubblico (TODO 5.02): slowapi, in-memory storage, zero budget.
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
 
 from cpi_engine import calculate_dynamic_cpi
 from schemas import ZoneOut
@@ -101,6 +106,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Rate limiting pubblico (TODO 5.02): chiave = IP remoto, limite 30 req/min su /zones.
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL and SUPABASE_KEY else None
@@ -128,7 +138,9 @@ def read_root():
 
 
 @app.delete("/leads/{telegram_user_id}")
+@limiter.limit("5/minute")
 def delete_lead(
+    request: Request,
     telegram_user_id: int,
     x_lead_delete_token: str | None = Header(default=None),
     _: str | None = Depends(verify_api_key),
@@ -163,7 +175,10 @@ def delete_lead(
 
 
 @app.get("/zones", response_model=list[ZoneOut])
+@app.get("/zones", response_model=list[ZoneOut])
+@limiter.limit("30/minute")
 def get_zones(
+    request: Request,
     business_type: str = "curated_vintage",
     _: str | None = Depends(verify_api_key),
 ):
@@ -189,9 +204,12 @@ def get_zones(
     return updated_zones
 
 @app.get("/zones/top")
+@app.get("/zones/top")
+@limiter.limit("30/minute")
 def get_top_zone(
+    request: Request,
     business_type: str = "curated_vintage",
     _: str | None = Depends(verify_api_key),
 ):
-    zones = get_zones(business_type=business_type)
+    zones = get_zones(request, business_type=business_type)
     return zones[0] if zones else {}

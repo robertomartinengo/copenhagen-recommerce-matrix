@@ -112,6 +112,13 @@ def fake_db(monkeypatch):
     monkeypatch.setattr(main, "supabase", FakeSupabase(FAKE_ZONES))
 
 
+@pytest.fixture(autouse=True)
+def _reset_rate_limiter():
+    """Resetta lo storage del limiter prima di ogni test così il limite
+    di 30 req/min non viene superato tra test indipendenti."""
+    main.limiter.reset()
+
+
 def test_read_root_endpoint():
     response = client.get("/")
     assert response.status_code == 200
@@ -281,4 +288,27 @@ def test_delete_lead_requires_api_key(fake_db, monkeypatch):
         headers={"X-API-Key": "test-api-key", "X-Lead-Delete-Token": "test-token"},
     )
     assert response.status_code == 200
+
+
+# ---------------------------------------------------------
+# 4. RATE LIMITING (TODO 5.02)
+# ---------------------------------------------------------
+
+
+def test_rate_limiting_429_after_excess_requests(fake_db, monkeypatch):
+    """Più di 30 richieste/minute a /zones dallo stesso client → 429."""
+    monkeypatch.setattr(main, "API_KEY", None)
+    main._zones_cache.clear()
+
+    statuses = []
+    for i in range(31):
+        r = client.get("/zones", params={"business_type": "vintage_premium"})
+        statuses.append(r.status_code)
+
+    # Le prime richieste devono passare, una deve essere limitata (429).
+    assert 200 in statuses
+    assert 429 in statuses
+
+
+
 

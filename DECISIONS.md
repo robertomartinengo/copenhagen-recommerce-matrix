@@ -444,6 +444,14 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 
 - 2026-12-10: 1.16 chiusa — tutte e 6 le tabelle pubbliche hanno RLS attiva, nessuna policy pubblica, nessun privilegio per `anon`/`authenticated`; migration `20261211000000_harden_rls_phase3_tables` applicata e verificata con le tre query di controllo.
 
+## D-035 Rate limiting pubblico con slowapi (TODO 5.02)
+
+- Status: Accepted (implementato in `main.py`; test in `test_main.py`; dependency `slowapi==0.1.9` in `requirements.txt`).
+- Decision: Le rotte pubbliche usate da dashboard e bot (`GET /zones`, `GET /zones/top`, `DELETE /leads/{telegram_user_id}`) sono protette da `slowapi` con `MemoryStorage` (in-process, zero budget). Limite: 30 richieste/minuto per `/zones` e `/zones/top`, 5 richieste/minuto per `DELETE /leads/{telegram_user_id}`. Chiave = indirizzo IP remoto (`get_remote_address`). Superato il limite, FastAPI risponde 429 via l'exception handler di slowapi. `GET /` resta aperto (health check).
+- Reason: `slowapi` è gratuito, stdlib-friendly (solo `limits` come transitorio), e non aggiunge servizi esterni (Redis è fuori budget, vedi 5.03). Il limite è volontariamente moderato: i dati cambiano solo col batch mensile, quindi 30 req/min per IP sono più che sufficienti per l'uso legittimo.
+- Discarded: `slowapi` con Redis storage (costo e complessità); limiti diversi per endpoint (troppo complessi per il beneficio marginale).
+- Consequences: 5.02 segnata `[x]` in TODO.md; nuovo test `test_rate_limiting_429_after_excess_requests` verifica che oltre 30 req/min si ottenga 429. Fixture `_reset_rate_limiter` resetta lo storage prima di ogni test. La chiave API (5.01) e il rate limiting si applicano in sequenza: API key prima, poi rate limit.
+
 ## D-034 Protected API with shared X-API-Key header (TODO 5.01)
 
 - Status: Accepted (implementato in `main.py`; test in `test_main.py`).
