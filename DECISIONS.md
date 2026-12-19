@@ -5,6 +5,48 @@ Companion file: `TODO.md`. Keep entries concise (`Status`, `Decision`, `Reason`,
 
 ---
 
+## Index
+
+| ID | Short title | Area | Lines |
+|---|---|---|---|
+| `D-001` | Dynamic CPI weighted sum per business profile | Core Model | L52-L57 |
+| `D-002` | CPI computed at read time, not stored | Core Model | L59-L62 |
+| `D-003` | Missing `demographics_score` column (defect) | Core Model | L64-L67 |
+| `D-004` | Telegram bot runs inside the API process | Core Model | L69-L73 |
+| `D-005` | Leads written directly from bot to Supabase | Core Model | L75-L78 |
+| `D-006` | Deterministic CPI + LLM commentary only | Core Model | L80-L83 |
+| `D-007` | PyDeck ColumnLayer instead of GeoJSON choropleth | Core Model | L85-L88 |
+| `D-008` | Map and UI follow browser theme | Core Model | L90-L93 |
+| `D-009` | Budget zero (hard constraint) | Core Model | L95-L98 |
+| `D-010` | Hand-curated seed data | Core Model | L100-L103 |
+| `D-011` | Repository licence changed from MIT to Propri... | Licensing, Security, Privacy | L109-L112 |
+| `D-012` | Supabase access model: RLS on, server-side ke... | Licensing, Security, Privacy | L114-L117 |
+| `D-013` | Multi-city schema (`cities`, `zones`, `zone_m... | Licensing, Security, Privacy | L119-L123 |
+| `D-014` | Removal of public setup/deployment instructions | Licensing, Security, Privacy | L125-L127 |
+| `D-015` | Multi-provider free-tier LLM autorouting | Licensing, Security, Privacy | L129-L132 |
+| `D-016` | Demographics score formula | Licensing, Security, Privacy | L134-L138 |
+| `D-017` | Single source of truth for CPI computation | Licensing, Security, Privacy | L140-L143 |
+| `D-018` | GDPR consent, minimisation & 12-month retention | Licensing, Security, Privacy | L145-L147 |
+| `D-019` | Consent-aware, auditable lead persistence | Licensing, Security, Privacy | L149-L153 |
+| `D-020` | CPI pillar definitions | Data Pipeline | L159-L161 |
+| `D-021` | Danish open data sources verified | Data Pipeline | L163-L165 |
+| `D-022` | Demographics pillar uses KKBEF1 18-35 share (%) | Data Pipeline | L167-L170 |
+| `D-023` | Semi-manual KKBEF1 CSV refresh | Data Pipeline | L172-L174 |
+| `D-024` | Automated KKBEF1 download via Playwright | Data Pipeline | L176-L179 |
+| `D-025` | Frederiksberg income via INDKP101 (KKIND1 abs... | Data Pipeline | L181-L183 |
+| `D-026` | Full district income automation (KKIND3 + IND... | Data Pipeline | L185-L188 |
+| `D-027` | Supply & Market Gap automation (WFS + OpenStr... | Data Pipeline | L190-L193 |
+| `D-028` | Business profile weight rationale (unvalidated) | Data Pipeline | L195-L198 |
+| `D-029` | Commercial real estate: no zero-cost public API | Data Pipeline | L200-L203 |
+| `D-030` | Offline CPI model validation | Data Pipeline | L205-L209 |
+| `D-031` | Offline pitch claims audit | Data Pipeline | L211-L214 |
+| `D-032` | In-process TTL cache on `GET /zones` | Platform, Security Hardening | L220-L223 |
+| `D-033` | RLS hardening on Phase 3 tables | Platform, Security Hardening | L225-L227 |
+| `D-034` | Shared `X-API-Key` protection | Platform, Security Hardening | L229-L232 |
+| `D-035` | Public rate limiting with `slowapi` | Platform, Security Hardening | L234-L237 |
+| `D-036` | Structured JSON logging (no PII) | Platform, Security Hardening | L239-L241 |
+
+
 ## Core Model & Architecture
 
 ### D-001 Dynamic CPI weighted sum per business profile

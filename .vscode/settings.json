@@ -10,5 +10,11 @@
       "source.fixAll.ruff": "explicit",
       "source.organizeImports.ruff": "explicit"
     }
+  },
+  "search.exclude": {
+    "**/data/input/*.geojson": true,
+    "**/data/input/*.json": true,
+    "**/data/input/*.csv": true,
+    "**/supabase/config.toml": true
   }
 }

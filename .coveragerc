@@ -1,0 +1,8 @@
+[run]
+omit =
+    venv/*
+    .venv/*
+    _scratch_archive/*
+    test_*.py
+    debug_*.py
+    tmp_*.py

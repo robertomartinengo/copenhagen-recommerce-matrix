@@ -6,6 +6,68 @@ Legend: `[ ]` todo, `[~]` partial, `[x]` done, `[!]` broken/regression found in 
 
 ---
 
+## Open Tasks Index
+
+| ID | Short title | Likely files | Difficulty | Lines |
+|---|---|---|---|---|
+| `1.15` (~) | Docker  | `Dockerfile` | BASSA | L95 |
+| `1.22` (~) | scripts/keep_alive | `scripts/keep_alive.py` | BASSA | L96 |
+| `1.24` ( ) | population_gen_z type mismatch (INTEGER... | `schemas.py, seed_data.py, supabase/` | MEDIA | L106 |
+| `1.25` ( ) | Fix dashboard | `dashboard.py` | BASSA | L107 |
+| `1.26` ( ) | Send X-API-Key header from both dashboard | `dashboard.py, bot.py` | BASSA | L108 |
+| `1.27` ( ) | Update population_gen_z labels/formatti... | `dashboard.py, bot.py, pdf_generator.py, ai_reporter.py` | MEDIA | L109 |
+| `1.28` ( ) | Fix bot | `bot.py` | MEDIA | L110-L116 |
+| `1.29` ( ) | Code cleanup | `main.py, pdf_generator.py, ai_reporter.py` | BASSA | L117 |
+| `1.30` ( ) | Clean root clutter | `root tmp_/debug_, scripts/fetch_demographics.py` | BASSA | L118 |
+| `1.31` ( ) | Re-verify README | `README.md, docs/core_strategy.md, scripts/model_validation.py` | BASSA | L119 |
+| `2.01` (~) | Privacy notice (PRIVACY | `PRIVACY.md` | BASSA | L125 |
+| `2.03` (~) | /delete_my_data + DELETE /leads/{telegr... | `bot.py, main.py, PRIVACY.md` | MEDIA | L126 |
+| `2.04` (~) | 12-month anonymisation RPC + monthly Gi... | `scripts/anonymize_leads.py, .github/workflows/` | BASSA | L127 |
+| `2.05` (~) | Data minimisation review | `PRIVACY.md, supabase/schema.sql` | BASSA | L128 |
+| `2.17` (~) | Cline LiteLLM setup abandoned due to fr... | `—` | BASSA | L129 |
+| `3.06` ( ) | Time series snapshots | `copenhagen_stats.py, supabase/` | ALTA | L139 |
+| `3.07` ( ) | Saturation index | `copenhagen_stats.py, cpi_engine.py` | MEDIA | L140 |
+| `3.09` (~) | Profile weight justification | `DECISIONS.md, cpi_engine.py` | MEDIA | L141 |
+| `3.11` ( ) | Unify pipeline -> DB -> API | `copenhagen_stats.py, main.py, supabase/` | ALTA | L142 |
+| `3.12` ( ) | Data quality & scraper drift checks | `copenhagen_stats.py, .github/workflows/` | MEDIA | L143 |
+| `3.13` ( ) | Cross-city normalization strategy | `cpi_engine.py, docs/core_strategy.md` | MEDIA | L144 |
+| `3.14` ( ) | Differentiate upcycling vs curated_vintage | `cpi_engine.py, copenhagen_stats.py` | MEDIA | L145 |
+| `3.15` ( ) | Free OSM location proxies (real-estate ... | `copenhagen_stats.py` | MEDIA | L146 |
+| `3.16` ( ) | Second pilot city (e | `copenhagen_stats.py, supabase/` | ALTA | L147 |
+| `4.06` ( ) | Two-district benchmark + pillar breakdo... | `dashboard.py` | MEDIA | L158 |
+| `4.08` ( ) | Direct PDF download button | `dashboard.py, pdf_generator.py` | BASSA | L159 |
+| `4.16` ( ) | Explainability, freshness & attribution | `dashboard.py, bot.py, pdf_generator.py` | MEDIA | L160 |
+| `4.07` ( ) | Map quality | `dashboard.py` | MEDIA | L161 |
+| `4.09` ( ) | Responsive QA | `dashboard.py` | BASSA | L162 |
+| `4.10` ( ) | Auth & saved scenarios | `dashboard.py, supabase/` | ALTA | L163 |
+| `4.11` ( ) | Enterprise branding | `dashboard.py` | MEDIA | L164 |
+| `4.01` ( ) | Functional onboarding quiz | `bot.py` | MEDIA | L167 |
+| `4.02` ( ) | Favorites /salva | `bot.py, supabase/` | MEDIA | L168 |
+| `4.03` ( ) | Natural-language query -> structured JS... | `bot.py, autorouting.py` | ALTA | L169 |
+| `4.04` ( ) | Proactive snapshot alerts | `bot.py, copenhagen_stats.py` | ALTA | L170 |
+| `4.05` ( ) | In-chat payments | `—` | ALTA | L171 |
+| `4.12` ( ) | Multi-page PDF redesign | `pdf_generator.py` | MEDIA | L174 |
+| `4.13` ( ) | Embedded charts in PDF | `pdf_generator.py` | MEDIA | L175 |
+| `4.14` ( ) | PPTX export | `pdf_generator.py` | MEDIA | L176 |
+| `4.15` ( ) | White-label & monthly recap email | `pdf_generator.py, supabase/` | ALTA | L177 |
+| `5.05` ( ) | CD & post-deploy check | `.github/workflows/ci.yml, Render` | BASSA | L183 |
+| `5.06` ( ) | Automated DB backups | `.github/workflows/, supabase/` | MEDIA | L184 |
+| `5.07` ( ) | Docker cleanup | `Dockerfile, docker-compose.yml` | BASSA | L185 |
+| `5.08` ( ) | Split batch dependencies | `requirements.txt, requirements-batch.txt` | BASSA | L186 |
+| `5.09` ( ) | Contract tests (API <-> dashboard <-> bot) | `test_main.py, test_bot.py` | MEDIA | L187 |
+| `5.10` ( ) | Deduplicate CI + type main | `.github/workflows/ci.yml, main.py, bot.py` | MEDIA | L188 |
+| `6.01` ( ) | Competitor & Blue Ocean research | `docs/core_strategy.md` | BASSA | L196 |
+| `6.02` ( ) | Customer discovery (highest business ROI) | `DECISIONS.md` | MEDIA | L197 |
+| `6.03` ( ) | Pricing hypothesis | `docs/core_strategy.md` | BASSA | L198 |
+| `6.04` ( ) | Free static landing page | `docs/` | MEDIA | L199 |
+| `6.05` ( ) | Freemium tiers | `main.py, bot.py, dashboard.py` | ALTA | L200 |
+| `6.06` ( ) | API-as-a-service | `main.py, PRIVACY.md` | ALTA | L201 |
+| `6.08` ( ) | Honest AI framing (IASC/CBS/ITU) | `docs/core_strategy.md` | BASSA | L202 |
+| `6.09` ( ) | Narrative log maintenance | `DECISIONS.md` | BASSA | L203 |
+| `6.10` ( ) | Competition rules & deadlines | `docs/` | BASSA | L204 |
+| `6.11` ( ) | Pilot design-partner offer | `docs/, DECISIONS.md` | MEDIA | L205 |
+
+
 ## Execution Focus (Now -> Next -> Later)
 
 - **Now (Stabilize, ~1 session):** Fix audit regressions `1.24`–`1.29` (clients sending `business_type` + `X-API-Key`, `population_gen_z` float/`%` alignment, bot gaps, duplicate decorators).
@@ -30,31 +92,12 @@ Legend: `[ ]` todo, `[~]` partial, `[x]` done, `[!]` broken/regression found in 
 
 ## Phase 1 - Foundation Fixes & Security (Complete)
 
-- [x] **1.01** CI green with pinned `requirements-dev.txt`, `ruff`, `mypy`. (2026-11-07)
-- [x] **1.02** Removed circular `cpi_score` fallback in `calculate_dynamic_cpi`; added `demographics_score` (D-016).
-- [x] **1.03** Removed double CPI computation from `dashboard.py` (D-017; see regression `1.25`).
-- [x] **1.04** Rewrote `seed_data.py` with idempotent upsert on `district_code` + `--reset` flag.
-- [x] **1.05** Safe PDF filenames (`_sanitize_filename`) + unique `NamedTemporaryFile`.
-- [x] **1.06** Offloaded PDF/AI generation to `asyncio.to_thread` (verified with thread-ID test).
-- [x] **1.07** Telegram HTML parse mode with `_md_to_html()` escaping.
-- [x] **1.08** Error instead of `zones[0]` fallback when district missing in PDF flow.
-- [x] **1.09** Non-200 API branches return errors (`calc_top`, `list_zones`; PDF flow regressed -> `1.28`).
-- [x] **1.10** `/start` fallback + `conversation_timeout=300` + `build_conv_handler()`.
-- [x] **1.11** `httpx` timeout 30 s + 1 retry (`_fetch_with_retry`) for Render cold starts.
-- [x] **1.12** Single bot polling lifecycle via `_bot_task` + `stop_telegram_bot()`.
-- [x] **1.13** Lead deduplication + `UNIQUE(telegram_user_id)` upsert migration.
-- [x] **1.14** Gemini default set to `gemini-3.8-flash` (env `GEMINI_MODEL`); provider failures logged via `logging` (D-006, D-015).
 - [~] **1.15** Docker `.env` risk — N/A (Dockerfile/compose intentionally empty, no image distributed).
-- [x] **1.16** RLS ON + `anon`/`authenticated` revoked on all 6 public tables (`eu-west-1`, D-033). **VERIFY** Render env key role.
-- [x] **1.17** Removed unused open `POST /leads`.
-- [x] **1.18** CORS `allow_credentials=False`.
-- [x] **1.19** No PII/secrets in `database.py`/`bot.py` logs.
-- [x] **1.20** Basic git history secret scan (`git log --all -p`); no real secrets found (no Docker/gitleaks).
-- [x] **1.21** Pinned runtime deps in `requirements.txt` (removed unused `plotly`).
 - [~] **1.22** `scripts/keep_alive.py` built (Render `/zones` ping); external cron setup pending.
-- [x] **1.23** Verified Streamlit Cloud sleeps after 12 h inactivity (manual wake; no official keep-alive).
 
 ---
+
+- *(21 completed `[x]` task(s) archived verbatim in `docs/TODO_ARCHIVE.md`.)*
 
 ## Phase 1.5 - Audit Regressions & Repo Hygiene (DO FIRST)
 
@@ -80,40 +123,22 @@ Done when: changing profile in dashboard/bot updates real data with `X-API-Key`,
 ## Phase 2 - Honesty, GDPR & Quality
 
 - [~] **2.01** Privacy notice (`PRIVACY.md`) shown before collection. **VERIFY** controller contact details with Rob.
-- [x] **2.02** DB columns `consent_version`, `consent_at`, `privacy_notice_url`, `contact_consent`, `contact_consent_at` migrated to prod (2026-11-15). Bot UI wiring in `1.28`.
 - [~] **2.03** `/delete_my_data` + `DELETE /leads/{telegram_user_id}` with audit live; email erasure path + future related tables pending.
 - [~] **2.04** 12-month anonymisation RPC + monthly GitHub Actions workflow applied in prod (2026-11-15).
 - [~] **2.05** Data minimisation review: **VERIFY** whether `telegram_username` is needed. (Region confirmed: `eu-west-1`.)
-- [x] **2.06** No PII in LLM prompts (D-006, D-018, D-019).
-- [x] **2.07** Removed false README claims (choropleth, radar, Plotly, Premium tier, 100% coverage).
-- [x] **2.08** Aligned CPI weights (4 profiles) and 0-10 scale across docs.
-- [x] **2.09** Documented provenance in `seed_data.py` (now automated sources, D-022..D-027).
-- [x] **2.10** Licence wording aligned to Proprietary (D-011).
-- [x] **2.11** DB coords take priority over `COPENHAGEN_COORDS` fallback in `dashboard.py`; map theme matches D-008.
-- [x] **2.12** `.env.example` aligned (`GEMINI_MODEL`, `API_URL=http://127.0.0.1:8000`).
-- [x] **2.13** PDF footer honestly labels `llm` vs `template`, real page count, no "high ROI" claim.
-- [x] **2.14** Wired `schemas.ZoneOut` as `response_model` on `GET /zones`; removed unused `copenhagen_districts.geojson`.
-- [x] **2.15** Mocked Gemini in `test_pdf_generator.py`; added bot handler tests (33 tests, 65% real coverage at 2026-11-29).
-- [x] **2.16** Added `ruff` + 9-module `mypy` in CI (`bot.py` & `main.py` excluded pending typing cleanup).
 - [~] **2.17** Cline LiteLLM setup abandoned due to free-tier quota blocks.
-- [x] **2.18** Project LLM autorouting implemented (`autorouting.py`, D-015).
 
 ---
+
+- *(13 completed `[x]` task(s) archived verbatim in `docs/TODO_ARCHIVE.md`.)*
 
 ## Phase 3 - Data Foundation & Model Moat (Core Startup Advantage)
 
 Done when: every monthly run writes dated snapshots to `zone_metrics`, the API reads the normalized multi-city schema, and the CPI model is empirically grounded and defensible across cities.
 
-- [x] **3.01** Multi-city schema deployed (`cities`, `zones`, `zone_metrics`, D-013, D-033).
-- [x] **3.02** Written formulas for Supply, Demographics, Market Gap (`docs/core_strategy.md`, D-020).
-- [x] **3.03** Automated demographics & income for all 11 districts (`KKBEF1`, `KKIND3`, `FOLK1A`, `INDKP101`, D-022..D-026).
-- [x] **3.04 Market Gap from OpenStreetMap (Overpass).** Automated WFS/OSM join for `shop=second_hand|charity` per 1k inh. (inverse min-max, D-027).
-- [x] **3.05 Supply data.** Automated WFS/OSM join for `recycling:clothes|textiles=yes` per 1k inh. (min-max, D-027).
 - [ ] **3.06 Time series snapshots.** Monthly run writes dated rows to `zone_metrics`; add trend delta view (6+ months needed before claiming trends).
 - [ ] **3.07 Saturation index.** Compute 6-month delta of second-hand shop counts from `zone_metrics` (frame as "change since last snapshot", never real-time).
-- [x] **3.08** Offline validation script (`scripts/model_validation.py`, D-030) + smoke test. Re-run on fresh automated data (`1.31`).
 - [~] **3.09** Profile weight justification: product rationale written (D-028); **still needs interviews / desk research** (`6.02`).
-- [x] **3.10** Commercial real estate check: no zero-cost API (Ejendomstorvet/Lokaleportalen paid, D-029). No invented rent numbers.
 - [ ] **3.11 Unify pipeline -> DB -> API.** Have `copenhagen_stats.py` upsert `zones` + `zone_metrics` (not just rewrite `seed_data.py`), and switch `main.py` to read from `zones`/`zone_metrics` with `city` filter. Deprecate `copenhagen_zones` only after parity tests pass.
 - [ ] **3.12 Data quality & scraper drift checks.** Fail loudly / alert in GitHub Actions if KKBEF1/KKIND3 ASP selectors break, districts < 11, Overpass returns 0 POIs, or values shift >30% month-over-month. Commit OSM/WFS snapshots in `update-demographics.yml` too.
 - [ ] **3.13 Cross-city normalization strategy.** Min-max on 11 districts is outlier-sensitive and breaks city-to-city comparison. Evaluate percentile ranks, z-scores, or national reference bands before adding city #2.
@@ -122,6 +147,8 @@ Done when: every monthly run writes dated snapshots to `zone_metrics`, the API r
 - [ ] **3.16 Second pilot city (e.g. Aarhus or Odense).** Prove multi-city architecture works by adding rows + config only (no code forks). Uses StatBank national tables + OSM.
 
 ---
+
+- *(7 completed `[x]` task(s) archived verbatim in `docs/TODO_ARCHIVE.md`.)*
 
 ## Phase 4 - High-Impact Product Features
 
@@ -153,10 +180,6 @@ Focus on demo/B2B-conversion wins first; defer auth/white-label/payments until r
 
 ## Phase 5 - Platform, QA & DevOps
 
-- [x] **5.01** Shared `X-API-Key` guard (`hmac.compare_digest`, D-034). Client wiring in `1.26`.
-- [x] **5.02** Rate limiting with `slowapi` (30/min read, 5/min delete, D-035).
-- [x] **5.03** In-process 60 s `TTLCache` on `GET /zones` (D-032).
-- [x] **5.04** PII-free JSON structured logging (D-036); Sentry SDK deferred.
 - [ ] **5.05 CD & post-deploy check.** Ensure Render deploys only after green CI (**VERIFY** setting) + hit `/` health check.
 - [ ] **5.06 Automated DB backups.** **VERIFY** Supabase free-tier backup policy; if none, add encrypted scheduled `pg_dump` via GitHub Actions honoring 12-mo retention (`2.04`).
 - [ ] **5.07 Docker cleanup** (only if Docker is re-enabled later).
@@ -166,6 +189,8 @@ Focus on demo/B2B-conversion wins first; defer auth/white-label/payments until r
 
 ---
 
+- *(4 completed `[x]` task(s) archived verbatim in `docs/TODO_ARCHIVE.md`.)*
+
 ## Phase 6 - Traction, Business & Competitions (Run in Parallel)
 
 - [ ] **6.01 Competitor & Blue Ocean research.** Verify CARTO, Placer.ai, Nordic GIS players; build fact-backed ERRC grid in `docs/core_strategy.md`.
@@ -174,13 +199,14 @@ Focus on demo/B2B-conversion wins first; defer auth/white-label/payments until r
 - [ ] **6.04 Free static landing page** (e.g. GitHub Pages) with interactive screenshots + GDPR-compliant waitlist.
 - [ ] **6.05 Freemium tiers** — only after `1.26`, `2.01`–`2.03`, and real demand.
 - [ ] **6.06 API-as-a-service** — only after checking OSM ODbL + Statistics Denmark licences and securing a pilot buyer.
-- [x] **6.07 Pitch claims audit** (`scripts/pitch_claims_audit.py`, D-031). Re-run after any README/strategy/CPI edit.
 - [ ] **6.08 Honest AI framing (IASC/CBS/ITU).** Pitch as "deterministic, open-data CPI + zero-PII LLM strategic narration" (add `4.03` NL search if pursuing stronger AI angle).
 - [ ] **6.09 Narrative log maintenance.** Append one verifiable line to `DECISIONS.md` after every milestone.
 - [ ] **6.10 Competition rules & deadlines.** Record official rubrics/dates when available.
 - [ ] **6.11 Pilot design-partner offer.** Recruit 1–2 Copenhagen re-commerce operators to test a real site-selection decision and publish an anonymized case study (real traction > hypothetical TAM).
 
 ---
+
+- *(1 completed `[x]` task(s) archived verbatim in `docs/TODO_ARCHIVE.md`.)*
 
 ## Re-Evaluated / Intentionally Deferred (Budget Zero)
 

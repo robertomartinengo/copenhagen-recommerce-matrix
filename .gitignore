@@ -1,8 +1,10 @@
 .env
 __pycache__/
+.pytest_cache/
 *.pyc
 .venv/
 venv/
 .DS_Store
 supabase/.temp/
 .coverage
+_scratch_archive/
