@@ -44,3 +44,13 @@ PowerShell 5.1 (no `&&`; use `;`). Python 3.13 local, **3.11 CI** (`$env:PYTHONU
 - Use a short Conventional Commit including the task ID when present (e.g. `feat: ... (task 3.06)` or `chore: ...`), then run `git push` on the current branch. On PowerShell 5.1 use `;`, never `&&`. Never use `--force` or `--force-with-lease`.
 - If push fails (divergence, detached HEAD, network, authentication, or hook), stop without rewriting history and report that the local commit is ready but push failed.
 - Always report the local commit hash and whether `git push` succeeded, failed, or was skipped.
+
+### Full-Access Safety Guardrails
+- Run live scripts, Supabase commands, or HTTP actions only when explicitly requested; never initiate `--apply`, `seed_data.py`, Render deploy, bot polling/messages, or lead anonymization.
+- Never read/print `.env*` except `.env.example`, secret values, or environment values; never edit `.env*`.
+- Never edit `data/input/*`, `.github/workflows/*`, or `supabase/config.toml` unless explicitly requested; never rewrite an applied migration.
+- Never force-push, `git reset --hard`, or `git clean -fd`; destructive SQL needs written confirmation, and recursive deletion is limited to task-created temporary paths.
+- If push is rejected because the remote advanced, stop and report; never pull/rebase automatically or rewrite history.
+- Commit/push only complete, unambiguous tasks after required checks pass; leave partial or ambiguous work uncommitted.
+- `ci.yml` runs on pushes to `main`/`master` and passes Supabase credentials to `pytest`; tests must use fakes and never write to a live DB.
+- `update-demographics.yml` is scheduled/manual and creates a branch/PR after changing data; `anonymize-leads.yml` is scheduled/manual and writes to Supabase. Never dispatch either without an explicit request.
