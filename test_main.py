@@ -212,3 +212,73 @@ def test_delete_lead_calls_audit_function(monkeypatch):
         )
     ]
 
+
+# ---------------------------------------------------------
+# 3. API KEY PROTECTION (TODO 5.01)
+# ---------------------------------------------------------
+
+
+def test_zones_requires_api_key(fake_db, monkeypatch):
+    monkeypatch.setattr(main, "API_KEY", "test-api-key")
+    main._zones_cache.clear()
+
+    # Nessun header → 401
+    assert client.get("/zones", params={"business_type": "vintage_premium"}).status_code == 401
+
+    # Header sbagliato → 401
+    assert client.get(
+        "/zones",
+        params={"business_type": "vintage_premium"},
+        headers={"X-API-Key": "wrong-key"},
+    ).status_code == 401
+
+    # Header corretto → 200
+    response = client.get(
+        "/zones",
+        params={"business_type": "vintage_premium"},
+        headers={"X-API-Key": "test-api-key"},
+    )
+    assert response.status_code == 200
+
+
+def test_top_zone_requires_api_key(fake_db, monkeypatch):
+    monkeypatch.setattr(main, "API_KEY", "test-api-key")
+
+    assert client.get("/zones/top", params={"business_type": "kilo_sale"}).status_code == 401
+    assert client.get(
+        "/zones/top",
+        params={"business_type": "kilo_sale"},
+        headers={"X-API-Key": "wrong-key"},
+    ).status_code == 401
+    assert client.get(
+        "/zones/top",
+        params={"business_type": "kilo_sale"},
+        headers={"X-API-Key": "test-api-key"},
+    ).status_code == 200
+
+
+def test_delete_lead_requires_api_key(fake_db, monkeypatch):
+    monkeypatch.setattr(main, "API_KEY", "test-api-key")
+    monkeypatch.setenv("LEAD_DELETE_TOKEN", "test-token")
+
+    # Nessun header API key → 401 anche se il delete token è presente
+    assert client.delete(
+        "/leads/123",
+        headers={"X-Lead-Delete-Token": "test-token"},
+    ).status_code == 401
+
+    # API key corretta ma delete token mancante → 401 (ordine dei controlli: API key prima)
+    assert client.delete(
+        "/leads/123",
+        headers={"X-API-Key": "test-api-key"},
+    ).status_code == 401
+
+    # Entrambi corretti → 200 (rpc non chiamato perché supabase è vuoto ma il token passa)
+    fake = FakeSupabase([], rpc_result=1)
+    monkeypatch.setattr(main, "supabase", fake)
+    response = client.delete(
+        "/leads/123",
+        headers={"X-API-Key": "test-api-key", "X-Lead-Delete-Token": "test-token"},
+    )
+    assert response.status_code == 200
+

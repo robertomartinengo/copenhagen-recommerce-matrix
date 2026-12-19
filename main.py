@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from typing import Any
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from supabase import create_client
 from dotenv import load_dotenv
@@ -105,6 +105,22 @@ SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL and SUPABASE_KEY else None
 
+# Chiave condivisa tra dashboard, bot e API (TODO 5.01).
+# Letta solo dall'ambiente; mai stampata nei log né committata.
+API_KEY = os.getenv("API_KEY")
+
+
+def verify_api_key(x_api_key: str | None = Header(default=None)) -> None:
+    """Verifica la chiave API condivisa (TODO 5.01).
+
+    Se API_KEY non è configurata (sviluppo locale), il controllo è saltato.
+    In produzione deve essere impostata e inviata come header X-API-Key.
+    """
+    if API_KEY is None:
+        return
+    if not x_api_key or not hmac.compare_digest(x_api_key, API_KEY):
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+
 
 @app.get("/")
 def read_root():
@@ -115,6 +131,7 @@ def read_root():
 def delete_lead(
     telegram_user_id: int,
     x_lead_delete_token: str | None = Header(default=None),
+    _: str | None = Depends(verify_api_key),
 ):
     """Delete all lead data for a Telegram user after an authenticated request."""
     configured_token = os.getenv("LEAD_DELETE_TOKEN")
@@ -146,7 +163,10 @@ def delete_lead(
 
 
 @app.get("/zones", response_model=list[ZoneOut])
-def get_zones(business_type: str = "curated_vintage"):
+def get_zones(
+    business_type: str = "curated_vintage",
+    _: str | None = Depends(verify_api_key),
+):
     # Cache hit: restituisce il risultato già calcolato entro il TTL.
     cache_key = f"zones:{business_type}"
     cached = _zones_cache.get(cache_key)
@@ -169,6 +189,9 @@ def get_zones(business_type: str = "curated_vintage"):
     return updated_zones
 
 @app.get("/zones/top")
-def get_top_zone(business_type: str = "curated_vintage"):
+def get_top_zone(
+    business_type: str = "curated_vintage",
+    _: str | None = Depends(verify_api_key),
+):
     zones = get_zones(business_type=business_type)
     return zones[0] if zones else {}

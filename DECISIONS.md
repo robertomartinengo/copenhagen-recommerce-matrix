@@ -444,3 +444,11 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 
 - 2026-12-10: 1.16 chiusa — tutte e 6 le tabelle pubbliche hanno RLS attiva, nessuna policy pubblica, nessun privilegio per `anon`/`authenticated`; migration `20261211000000_harden_rls_phase3_tables` applicata e verificata con le tre query di controllo.
 
+## D-034 Protected API with shared X-API-Key header (TODO 5.01)
+
+- Status: Accepted (implementato in `main.py`; test in `test_main.py`).
+- Decision: Le rotte pubbliche usate da dashboard e bot (`GET /zones`, `GET /zones/top`, `DELETE /leads/{telegram_user_id}`) richiedono l'header `X-API-Key`. Il valore è letto da `API_KEY` (variabile d'ambiente); se non configurato (sviluppo locale) il controllo è saltato. La confronto usa `hmac.compare_digest` per evitare timing attack. `GET /` resta aperto come health check.
+- Reason: un shared secret tra dashboard, bot e API è sufficiente ora e gratuito (TODO 5.01). JWT è rinviato a quando esiste auth end-user (4.10). Non si aggiungono nuove dependency (stdlib only).
+- Discarded: `fastapi.security.HTTPBearer` / `OAuth2PasswordBearer` (sovradimensionato per ora); `slowapi` rate limiting (task separata 5.02).
+- Consequences: 5.01 segnata `[x]` in TODO.md; tre nuovi test (`test_zones_requires_api_key`, `test_top_zone_requires_api_key`, `test_delete_lead_requires_api_key`) verificano 401 senza/sbagliata chiave e 200 con chiave corretta. La chiave API va configurata su Render/Streamlit come segreto (mai incollata in chat).
+
