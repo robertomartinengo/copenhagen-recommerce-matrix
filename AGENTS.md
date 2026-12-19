@@ -35,3 +35,12 @@ PowerShell 5.1 (no `&&`; use `;`). Python 3.13 local, **3.11 CI** (`$env:PYTHONU
 - **Git:** Explicit `git add <file>` (never `.`/`-A`). Conventional Commits (`type(scope): subject`, ≤72 chars). No `--force`/`--no-verify`/`reset --hard`. Secret scan staged diff before commit (`sb_secret_|sb_publishable_|rnd_|eyJ|\d{8,10}:[A-Za-z0-9_-]{35}`).
 - **Docs:** Update `TODO.md`/`DECISIONS.md` (`D-0XX`) on real changes; run `scripts/pitch_claims_audit.py` after editing `README.md`/`docs/core_strategy.md`. Report measured numbers only.
 - **Summary (Italian, short):** changes, files, real outputs, commit/push, doc updates, next step + max 1 question.
+
+### Auto Commit & Push Policy
+- After the task is complete and all required relevant checks pass (docs/Markdown only: `git diff --check`), commit and push automatically. If a check fails, do not commit or push.
+- An explicit user instruction to skip commit/push for a task always takes precedence.
+- Stage only task files with `git add <file1> <file2>`. Never use `git add -A` or `git add .`; never commit `.env*`, secrets, temporary files, `_scratch_archive/`, or unrelated working-tree changes.
+- Before committing, run `git status` and `git diff --cached --stat`; confirm staging contains no secrets or out-of-scope files.
+- Use a short Conventional Commit including the task ID when present (e.g. `feat: ... (task 3.06)` or `chore: ...`), then run `git push` on the current branch. On PowerShell 5.1 use `;`, never `&&`. Never use `--force` or `--force-with-lease`.
+- If push fails (divergence, detached HEAD, network, authentication, or hook), stop without rewriting history and report that the local commit is ready but push failed.
+- Always report the local commit hash and whether `git push` succeeded, failed, or was skipped.
