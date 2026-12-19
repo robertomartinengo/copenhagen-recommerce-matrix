@@ -452,6 +452,14 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - Discarded: `slowapi` con Redis storage (costo e complessità); limiti diversi per endpoint (troppo complessi per il beneficio marginale).
 - Consequences: 5.02 segnata `[x]` in TODO.md; nuovo test `test_rate_limiting_429_after_excess_requests` verifica che oltre 30 req/min si ottenga 429. Fixture `_reset_rate_limiter` resetta lo storage prima di ogni test. La chiave API (5.01) e il rate limiting si applicano in sequenza: API key prima, poi rate limit.
 
+## D-036 Error monitoring e structured logging (TODO 5.04)
+
+- Status: Accepted (implementato in `main.py`; test in `test_main.py`; documentato in `DECISIONS.md`).
+- Decision: Sentry free tier (Developer plan) dal 27/08/2025 offre 5k errori/mese, 5GB log applicativi, 5M spans, 50 session replay, 1 cron monitor, 1 uptime monitor, 1GB attachment. Non è stato aggiunto l'SDK Sentry per evitare una dipendenza e una DSN segreta aggiuntiva in questa fase. Al suo posto è implementato structured logging JSON in `main.py` (logger `cpi_matrix`, output JSON su stdout con `ts`, `level`, `logger`, `msg` e, per le richieste HTTP, `method`, `path`, `status_code`, `duration_ms`). Il path della query string viene scartato per evitare di registrare PII (email, telegram_user_id, district, ecc.). Nessun dato personale finisce nei log.
+- Reason: Sentry è gratuito nei limiti sopra ma richiede configurazione di una chiave segreta (DSN) e un servizio esterno; il requisito minimo di 5.04 è "structured logs without PII", soddisfatto dallo structured logging nativo. Sentry può essere attivato in seguito impostando `SENTRY_DSN` e inizializzando l'SDK solo se presente.
+- Discarded: `sentry-sdk` aggiunto a `requirements.txt` (dipendenza + segreto da gestire); invio di PII a Sentry (vietato dalle regole del progetto).
+- Consequences: 5.04 segnata `[x]` in TODO.md; nuovi test `test_structured_logger_configured` e `test_log_request_middleware_no_pii`. `pytest` 43 passati, `ruff` verde, `mypy` su `cpi_engine.py schemas.py` verde.
+
 ## D-034 Protected API with shared X-API-Key header (TODO 5.01)
 
 - Status: Accepted (implementato in `main.py`; test in `test_main.py`).

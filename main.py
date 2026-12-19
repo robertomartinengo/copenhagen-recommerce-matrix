@@ -1,7 +1,10 @@
 import hmac
+import json
+import logging
 import os
 import asyncio
 import threading
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 from typing import Any
@@ -118,6 +121,60 @@ supabase = create_client(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL and SUPABAS
 # Chiave condivisa tra dashboard, bot e API (TODO 5.01).
 # Letta solo dall'ambiente; mai stampata nei log né committata.
 API_KEY = os.getenv("API_KEY")
+
+
+# ---------------------------------------------------------------------------
+# Structured logging (TODO 5.04): output JSON, senza PII.
+# Logga method, path (senza query string), status_code e durata per ogni
+# richiesta HTTP. Non logga mai parametri di query, body, header di
+# autenticazione o dati personali (nomi, email, telegram_user_id, indirizzi).
+# ---------------------------------------------------------------------------
+class _JsonFormatter(logging.Formatter):
+    """Formatter JSON che include i campi `extra` passati al logger."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        payload = {
+            "ts": self.formatTime(record),
+            "level": record.levelname,
+            "logger": record.name,
+            "msg": record.getMessage(),
+        }
+        for key in ("method", "path", "status_code", "duration_ms"):
+            if hasattr(record, key):
+                payload[key] = getattr(record, key)
+        return json.dumps(payload, ensure_ascii=False)
+
+
+_logger = logging.getLogger("cpi_matrix")
+_logger.setLevel(logging.INFO)
+_handler = logging.StreamHandler()
+_handler.setFormatter(_JsonFormatter())
+_logger.addHandler(_handler)
+_logger.propagate = False
+
+logger = _logger
+
+
+@app.middleware("http")
+async def _log_request(request: Request, call_next):
+    """Middleware di logging strutturato: logga ogni richiesta senza PII.
+
+    Il path della query string viene scartato per evitare di registrare
+    dati personali (es. email, telegram_user_id, district).
+    """
+    start = time.time()
+    response = await call_next(request)
+    duration_ms = int((time.time() - start) * 1000)
+    logger.info(
+        "request_handled",
+        extra={
+            "method": request.method,
+            "path": request.url.path,
+            "status_code": response.status_code,
+            "duration_ms": duration_ms,
+        },
+    )
+    return response
 
 
 def verify_api_key(x_api_key: str | None = Header(default=None)) -> None:

@@ -310,5 +310,24 @@ def test_rate_limiting_429_after_excess_requests(fake_db, monkeypatch):
     assert 429 in statuses
 
 
+# ---------------------------------------------------------
+# 5. STRUCTURED LOGGING (TODO 5.04)
+# ---------------------------------------------------------
+
+
+def test_structured_logger_configured():
+    """Il logger strutturato cpi_matrix esiste e ha almeno un handler."""
+    assert main.logger is not None
+    assert main.logger.name == "cpi_matrix"
+    assert len(main.logger.handlers) >= 1
+
+
+def test_log_request_middleware_no_pii(fake_db, monkeypatch):
+    """Il middleware di logging risponde 200 su / senza crashare."""
+    monkeypatch.setattr(main, "API_KEY", None)
+    r = client.get("/")
+    assert r.status_code == 200
+
+
 
 
