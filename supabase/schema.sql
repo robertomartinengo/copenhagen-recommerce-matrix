@@ -94,3 +94,14 @@ REVOKE ALL ON leads_audit FROM anon, authenticated;
 
 -- Consent-aware insert, deletion, and 12-month anonymisation are implemented as
 -- SECURITY DEFINER functions in supabase/migrations/. Only service_role may call them.
+
+-- RLS e revoca privilegi pubblici sulle tabelle Phase 3 (migration 20261211000000_harden_rls_phase3_tables)
+ALTER TABLE public.cities ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.zones ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.zone_metrics ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.cities FROM anon, authenticated;
+REVOKE ALL ON public.zones FROM anon, authenticated;
+REVOKE ALL ON public.zone_metrics FROM anon, authenticated;
+
+-- Nessuna policy pubblica: solo service_role (che bypassa RLS) può accedere.

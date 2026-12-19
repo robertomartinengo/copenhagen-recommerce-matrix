@@ -434,3 +434,13 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - 2026-12-10: D-031 aggiunto: pitch claims audit con `scripts/pitch_claims_audit.py`; 4 incoerenze trovate e corrette (badge licenza MIT→Proprietary, Demographics absolute count→share %, Supply/Market Gap "no real data source"→automatizzato); `test_pitch_claims_audit.py` aggiunto; audit esce 0; 6.07 segnata [x] in TODO.md.
 - 2026-12-10: D-032 aggiunto: in-process TTL cache (60 s, per business_type) su `GET /zones` in `main.py`; due nuovi test di cache; `ruff` e `mypy` verdi; 37 test passanti; 5.03 segnata [x] in TODO.md.
 
+## D-033 Hardening sicurezza RLS su tabelle Phase 3 (TODO 1.16)
+
+- Status: Accepted (applicato su produzione Supabase `Copenhagen-Matrix-DB`, regione `eu-west-1`).
+- Decision: Abilitato `ROW LEVEL SECURITY` su `public.cities`, `public.zones`, `public.zone_metrics`; revocati tutti i privilegi da `anon` e `authenticated` su queste tabelle; nessuna policy pubblica aggiunta (solo `service_role`, che bypassa RLS, può accedere).
+- Reason: le tabelle Phase 3 erano esposte senza RLS e con tutti i privilegi (INSERT/SELECT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER) per `anon` e `authenticated`, violando la regola progetto: nessuna tabella pubblica senza RLS e nessun privilegio ad `anon`/`authenticated`.
+- Discarded: aggiungere policy SELECT per `anon` (esporrebbe dati delle zone a chiunque conosca la chiave pubblica).
+- Consequences: 1.16 segnata `[x]` in TODO.md; `supabase/schema.sql` aggiornato con lo stato finale. La chiave usata da Render/API va verificata separatamente (task residua 1.16 punto c), mai incollata in chat).
+
+- 2026-12-10: 1.16 chiusa — tutte e 6 le tabelle pubbliche hanno RLS attiva, nessuna policy pubblica, nessun privilegio per `anon`/`authenticated`; migration `20261211000000_harden_rls_phase3_tables` applicata e verificata con le tre query di controllo.
+
