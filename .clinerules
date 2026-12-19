@@ -1,7 +1,3 @@
 # .clinerules
 
 Read and follow all project rules in `AGENTS.md` before acting.
-
-# Codex Prompter & Decision Modeller (read-only trigger)
-Quando l'utente scrive `prompt per task <ID>` o chiede un prompt/modello per Codex: opera SOLO in sola lettura,
-leggi docs/CODEX_PROMPTER.md prima di rispondere e seguilo alla lettera (non modificare/creare/eliminare file).
