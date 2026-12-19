@@ -126,14 +126,8 @@ Auto-generated AST index of non-test Python files. Read targeted line ranges ins
 ## `scripts/anonymize_leads.py` (24 lines)
 - *(script / no top-level defs)*
 
-## `scripts/fetch_demographics.py` (223 lines)
-- `fetch_statbank_data(table_id, variables)` [L64-L86] — Chiama l'endpoint DATA della StatBank API e restituisce il JSON parsato.
-- `list_available_tables(limit)` [L89-L107] — Elenca le tabelle StatBank disponibili (per scoprire il codice corretto).
-- `_extract_values(data)` [L110-L117] — Estrae le righe dati dalla risposta StatBank in formato dizionario.
-- `compute_gen_z_share(rows)` [L120-L141] — Calcola la share 18-35 per distretto dalle righe StatBank.
-- `_read_seed(path)` [L144-L145]
-- `_update_seed(path, shares)` [L148-L165] — Sostituisce i valori population_gen_z in seed_data.py con quelli reali.
-- `main()` [L168-L219]
+## `scripts/fetch_demographics.py` (27 lines)
+- *(thin wrapper delegating to `copenhagen_stats.main()`)*
 
 ## `scripts/keep_alive.py` (45 lines)
 - `poll_once()` [L16-L35]
