@@ -35,8 +35,8 @@ jobs:
 
     - name: Run Pytest with Coverage
       env:
-        SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-        SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        SUPABASE_URL: https://supabase.invalid
+        SUPABASE_KEY: ci-placeholder-not-a-secret
       run: |
         pytest --cov=. --cov-report=term-missing
         python -m ruff check .
