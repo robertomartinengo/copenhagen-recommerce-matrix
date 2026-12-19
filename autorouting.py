@@ -9,7 +9,7 @@ Tries, in order:
 4. Returns None if all fail (caller must use deterministic fallback).
 
 All API keys are read from environment variables. No personal data is sent
-to any model (see .clinerules rule 10).
+to any model (see AGENTS.md, Secrets & Privacy).
 """
 
 import logging
