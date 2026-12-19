@@ -404,6 +404,15 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - Consequences: 6.07 marked `[x]` in TODO.md; `test_pitch_claims_audit.py` added as a smoke test; audit must be re-run whenever README, core_strategy.md or cpi_engine.py change.
 
 
+## D-032 In-process TTL cache per l'endpoint /zones (TODO 5.03)
+
+- Status: Accepted (implementato in `main.py`; test in `test_main.py`).
+- Decision: `GET /zones` usa una `TTLCache` in-process (stdlib only, zero budget) con TTL 60 s e chiave `zones:<business_type>`. Entro il TTL la risposta è restituita dalla cache senza rieseguire la query a Supabase né il ricalcolo del CPI. Business_type diversi generano voci di cache separate. La cache è thread-safe (`threading.Lock`) ed espone `clear()` per i test.
+- Reason: l'endpoint /zones è pubblico e i dati cambiano solo con il batch mensile di `copenhagen_stats.py`; una cache in-process riduce le chiamate a Supabase e il carico di CPU senza aggiungere moventi esterni (Redis è fuori budget e non giustificato da ~una dozzina di righe).
+- Discarded: `cachetools` (nuova dependency, non necessaria per poche decine di voci); Redis (costo e complessità non giustificati); cache per endpoint `/` e `/zones/top` (troppo pochi benefici).
+- Consequences: 5.03 segnata `[x]` in TODO.md; due nuovi test (`test_zones_cache_hit_same_business_type`, `test_zones_cache_miss_different_business_type`) verificano hit e miss. La cache è condivisa tra i test: `_zones_cache.clear()` va chiamato all'inizio di ogni test che tocca `/zones`.
+
+
 ### Narrative log (fatti verificabili per personal statement e pitch)
 - 2026-11-05: stesso set di zone produce quattro ranking diversi a seconda del profilo di business (prova da `test_business_type_changes_ranking`).
 - 2026-11-05: il PDF resta generabile anche quando il servizio AI fallisce, grazie al fallback deterministico testato.
@@ -423,4 +432,5 @@ Kommune"). Scores are normalised together with the 10 Copenhagen bydele.
 - 2026-12-10: D-028 aggiito: giustificazione di prodotto dei pesi dei quattro profili di business (inferred; validazione empirica da interviste/desk research ancora pendente) (task 3.09).
 - 2026-12-10: D-030 aggiunto: model validation con `scripts/model_validation.py` (sensitivity ±10/20/30 %, Spearman stability, reality check vs market_gap_score) + `test_model_validation.py`; 34 test passanti, mypy e ruff verdi; 3.08 segnata [x] in TODO.md.
 - 2026-12-10: D-031 aggiunto: pitch claims audit con `scripts/pitch_claims_audit.py`; 4 incoerenze trovate e corrette (badge licenza MIT→Proprietary, Demographics absolute count→share %, Supply/Market Gap "no real data source"→automatizzato); `test_pitch_claims_audit.py` aggiunto; audit esce 0; 6.07 segnata [x] in TODO.md.
+- 2026-12-10: D-032 aggiunto: in-process TTL cache (60 s, per business_type) su `GET /zones` in `main.py`; due nuovi test di cache; `ruff` e `mypy` verdi; 37 test passanti; 5.03 segnata [x] in TODO.md.
 

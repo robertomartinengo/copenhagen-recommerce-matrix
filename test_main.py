@@ -96,8 +96,10 @@ class FakeSupabase:
         self._data = data
         self._rpc_result = rpc_result
         self.rpc_calls = []
+        self.table_calls = []
 
     def table(self, _name):
+        self.table_calls.append(_name)
         return FakeQuery(self._data)
 
     def rpc(self, function_name, parameters):
@@ -143,6 +145,39 @@ def test_top_zone_empty_returns_empty_dict(monkeypatch):
     response = client.get("/zones/top")
     assert response.status_code == 200
     assert response.json() == {}
+
+
+def test_zones_cache_hit_same_business_type(fake_db):
+    """Stesso business_type entro il TTL: Supabase chiamato una sola volta."""
+    main._zones_cache.clear()
+    fake: FakeSupabase = main.supabase  # type: ignore[assignment]
+    calls_before = len(fake.table_calls)
+
+    r1 = client.get("/zones", params={"business_type": "vintage_premium"})
+    assert r1.status_code == 200
+    calls_after_first = len(fake.table_calls)
+    assert calls_after_first == calls_before + 1
+
+    r2 = client.get("/zones", params={"business_type": "vintage_premium"})
+    assert r2.status_code == 200
+    # Cache hit: nessuna nuova chiamata a table()
+    assert len(fake.table_calls) == calls_after_first
+    assert r1.json() == r2.json()
+
+
+def test_zones_cache_miss_different_business_type(fake_db):
+    """Business_type diverso: cache miss, nuova chiamata a Supabase."""
+    main._zones_cache.clear()
+    fake: FakeSupabase = main.supabase  # type: ignore[assignment]
+    calls_before = len(fake.table_calls)
+
+    client.get("/zones", params={"business_type": "vintage_premium"})
+    calls_after_first = len(fake.table_calls)
+    assert calls_after_first == calls_before + 1
+
+    client.get("/zones", params={"business_type": "kilo_sale"})
+    # Cache miss per business_type diverso: nuova chiamata a table()
+    assert len(fake.table_calls) == calls_after_first + 1
 
 
 def test_delete_lead_requires_valid_token(monkeypatch):

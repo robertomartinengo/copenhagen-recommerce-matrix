@@ -176,7 +176,7 @@ Done when: the CPI is computed from documented, dated data, and history accumula
 
 - [ ] **5.01 Protect the API.** A shared secret in a header (`X-API-Key`) between dashboard, bot and API is enough now and free. Move to JWT only when end-user auth exists (4.10).
 - [ ] **5.02 Rate limiting** (e.g. `slowapi`) on public routes.
-- [ ] **5.03 Cache.** In-process TTL cache (`cachetools`) for `/zones` per `business_type`. Redis is unnecessary with about a dozen rows; revisit when multi-city and traffic justify it.
+- [x] **5.03 Cache.** In-process TTL cache (`cachetools`) for `/zones` per `business_type`. Redis is unnecessary with about a dozen rows; revisit when multi-city and traffic justify it. → Done: `TTLCache` (stdlib only, TTL 60 s, chiave `zones:<business_type>`) aggiunta in `main.py` su `GET /zones`; thread-safe con `threading.Lock`; due nuovi test (`test_zones_cache_hit_same_business_type`, `test_zones_cache_miss_different_business_type`); `ruff` verde, `mypy` su `cpi_engine.py schemas.py` verde, 37 test passanti.
 - [ ] **5.04 Error monitoring.** Evaluate Sentry's free plan (VERIFY limits); at minimum structured logs without PII.
 - [ ] **5.05 CD.** Make Render deploy only after CI passes (check the option in Render settings, VERIFY) and add a post-deploy health check on `/`.
 - [ ] **5.06 Backups.** Check what the free Supabase plan includes (VERIFY; free plans may have none). If none, scheduled `pg_dump` from GitHub Actions to an encrypted artifact. Backups contain PII: apply the retention rule (2.04).

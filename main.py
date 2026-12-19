@@ -1,7 +1,10 @@
 import hmac
 import os
 import asyncio
+import threading
 from contextlib import asynccontextmanager
+from datetime import datetime, timedelta
+from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,6 +20,44 @@ load_dotenv(override=True)
 # Riferimento al task del bot Telegram per evitare avvii duplicati
 # (es. reload in sviluppo) e per lo shutdown pulito.
 _bot_task: asyncio.Task | None = None
+
+
+# ---------------------------------------------------------------------------
+# In-process TTL cache (stdlib only, zero budget). Usata per l'endpoint
+# /zones: stesso business_type entro il TTL restituisce il risultato in
+# cache senza rieseguire la query a Supabase né il ricalcolo del CPI.
+# TODO 5.03: in-process TTL cache per /zones per business_type.
+# ---------------------------------------------------------------------------
+class TTLCache:
+    """Cache in-process con time-to-live, thread-safe."""
+
+    def __init__(self, ttl_seconds: int = 60):
+        self._ttl = timedelta(seconds=ttl_seconds)
+        self._store: dict[str, tuple[datetime, Any]] = {}
+        self._lock = threading.Lock()
+
+    def get(self, key: str) -> Any | None:
+        with self._lock:
+            entry = self._store.get(key)
+            if entry is None:
+                return None
+            expiry, value = entry
+            if datetime.now() > expiry:
+                del self._store[key]
+                return None
+            return value
+
+    def set(self, key: str, value: Any) -> None:
+        with self._lock:
+            self._store[key] = (datetime.now() + self._ttl, value)
+
+    def clear(self) -> None:
+        with self._lock:
+            self._store.clear()
+
+
+# Cache per l'endpoint /zones: chiave "<endpoint>:<business_type>", TTL 60 s.
+_zones_cache = TTLCache(ttl_seconds=60)
 
 
 @asynccontextmanager
@@ -106,18 +147,25 @@ def delete_lead(
 
 @app.get("/zones", response_model=list[ZoneOut])
 def get_zones(business_type: str = "curated_vintage"):
-    # Recupera i dati da Supabase
+    # Cache hit: restituisce il risultato già calcolato entro il TTL.
+    cache_key = f"zones:{business_type}"
+    cached = _zones_cache.get(cache_key)
+    if cached is not None:
+        return cached
+
+    # Cache miss: recupera i dati da Supabase e ricalcola il CPI.
     response = supabase.table("copenhagen_zones").select("*").execute()
     zones = response.data
 
-    # Ricalcola il CPI dinamico per ogni zona in base al profilo
     updated_zones = [
         {**z, **calculate_dynamic_cpi(z, business_type=business_type)}
         for z in zones
     ]
 
-    # Ordina decrescente per il nuovo CPI dinamico
     updated_zones.sort(key=lambda x: float(x.get("cpi_score", 0)), reverse=True)
+
+    # Memorizza in cache per le richieste successive entro il TTL.
+    _zones_cache.set(cache_key, updated_zones)
     return updated_zones
 
 @app.get("/zones/top")
