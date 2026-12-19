@@ -115,7 +115,7 @@ Done when: changing profile in dashboard/bot updates real data with `X-API-Key`,
   - Pass `business_type` in `list_zones()` instead of hardcoding `:curated_vintage`.
   - Keep standalone `python bot.py` running (block on stop signal) or document API-only entrypoint.
 - [ ] **1.29** Code cleanup: remove duplicate `@app.get("/zones")` and `@app.get("/zones/top")` decorators and guard `supabase is None` in `main.py`; remove residual `cpi_score` fallback in `pdf_generator.py`; drop unused `DEFAULT_MODEL` in `ai_reporter.py`.
-- [ ] **1.30** Clean root clutter: delete or archive untracked `debug_*.py`, `tmp_*.py`, and duplicate root CSV/GeoJSON files (keep canonical inputs in `data/input/`). Review & commit or revert uncommitted changes in `scripts/fetch_demographics.py`.
+- [x] **1.30** Clean root clutter: delete or archive untracked `debug_*.py`, `tmp_*.py`, and duplicate root CSV/GeoJSON files (keep canonical inputs in `data/input/`). Review & commit or revert uncommitted changes in `scripts/fetch_demographics.py`. Verified: no matching files in the root, scratch files are already in `_scratch_archive/`, canonical CSV/GeoJSON files remain in `data/input/`, and the wrapper has no uncommitted changes.
 - [ ] **1.31** Re-verify `README.md`, `docs/core_strategy.md`, and `scripts/model_validation.py`: fix contradictory KKIND3 income sentence in `docs/core_strategy.md`, update `README.md` `mypy` command (9 modules), and update `model_validation.py` stale "hand-assigned" banner after re-running on real data.
 
 ---
