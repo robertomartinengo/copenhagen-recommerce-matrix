@@ -104,7 +104,7 @@ Legend: `[ ]` todo, `[~]` partial, `[x]` done, `[!]` broken/regression found in 
 Done when: changing profile in dashboard/bot updates real data with `X-API-Key`, `%` Gen Z share is typed and displayed accurately end-to-end, bot handles all errors honestly, and root clutter is gone.
 
 - [ ] **1.24** `population_gen_z` type mismatch (`INTEGER` vs `%` float): migrate DB column to `NUMERIC` (or add `share_18_35_pct`), change `schemas.py` `ZoneBase.population_gen_z` to `float`, and remove `int(...)` truncation in `seed_data.py` `POPULATION_MIN`/`POPULATION_MAX`. (Additive SQL + explicit approval required per DB rules.)
-- [ ] **1.25** Fix `dashboard.py` profile selector regression: pass `params={"business_type": active_profile_key}` into `fetch_raw_zones(business_type)` so cache key and API call reflect the sidebar choice.
+- [x] **1.25** Fix `dashboard.py` profile selector regression: pass `params={"business_type": active_profile_key}` into `fetch_raw_zones(business_type)` so cache key and API call reflect the sidebar choice.
 - [ ] **1.26** Send `X-API-Key` header from both `dashboard.py` and `bot.py` (`_fetch_with_retry`), read from `API_KEY` env var (breaks with `401` once `5.01` is enabled on Render).
 - [ ] **1.27** Update `population_gen_z` labels/formatting from `"{:,.0f} residenti"` to `"{:.1f}%"` / `"Quota 18-35 (%)"` across `dashboard.py`, `bot.py`, `pdf_generator.py`, and `ai_reporter.py` (prompt + `_fallback_narrative`).
 - [ ] **1.28** Fix `bot.py` defects:

@@ -119,8 +119,12 @@ COPENHAGEN_COORDS = {
 # Le eccezioni non vengono messe in cache: un errore temporaneo (es. cold start
 # di Render) non resta "bloccato" per 60 secondi.
 @st.cache_data(ttl=60, show_spinner="Caricamento dati dall'API…")
-def fetch_raw_zones():
-    response = requests.get(f"{API_URL}/zones", timeout=40)
+def fetch_raw_zones(business_type: str):
+    response = requests.get(
+        f"{API_URL}/zones",
+        params={"business_type": business_type},
+        timeout=40,
+    )
     response.raise_for_status()
     return response.json()
 
@@ -174,7 +178,7 @@ active_profile_key = profile_options[selected_label]
 
 api_error = None
 try:
-    raw_zones = fetch_raw_zones()
+    raw_zones = fetch_raw_zones(active_profile_key)
 except Exception as e:
     raw_zones = []
     api_error = str(e)
