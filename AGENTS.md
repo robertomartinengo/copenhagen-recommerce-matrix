@@ -9,6 +9,11 @@ Universal one-shot rules (Codex, Antigravity, Claude Code, Cline, Cursor). Verbo
 - Otherwise execute in scope, run only relevant checks (offline in cloud), and apply Auto Commit & Push Policy; report UI push/merge if cloud prevents direct push.
 - Finish in max 8 lines (6 remote): task ID and title, changed files, command/test results, commit hash, and push result.
 
+## Task Completion Sync in TODO.md
+- On task completion, update every occurrence of its ID in `TODO.md` in the same commit: mark the detail `[x]` (with note/hash if applicable) and remove its Open Tasks Index row; the Legend has no closed index state.
+- Before commit, use `Select-String` on the task ID to verify no inconsistent states or duplicate `( )` rows remain. `prossima task` treats a task as open only when neither detail nor index marks it complete; stop and report any discrepancy.
+- Final report must state: `TODO.md aggiornato (indice + dettaglio)`.
+
 ## Priority & Style
 1. Secrets/PII security (inviolable). 2. Budget zero (free tiers only). 3. Honesty (no invented numbers/claims). 4. Correctness & green tests. 5. Speed.
 - Reply in **Italian**; write code, comments, commits, docs, identifiers in **English**.

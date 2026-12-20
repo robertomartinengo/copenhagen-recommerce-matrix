@@ -13,12 +13,10 @@ Legend: `[ ]` todo, `[~]` partial, `[x]` done, `[!]` broken/regression found in 
 | `1.15` (~) | Docker  | `Dockerfile` | BASSA | L95 |
 | `1.22` (~) | scripts/keep_alive | `scripts/keep_alive.py` | BASSA | L96 |
 | `1.24` ( ) | population_gen_z type mismatch (INTEGER... | `schemas.py, seed_data.py, supabase/` | MEDIA | L106 |
-| `1.25` ( ) | Fix dashboard | `dashboard.py` | BASSA | L107 |
 | `1.26` ( ) | Send X-API-Key header from both dashboard | `dashboard.py, bot.py` | BASSA | L108 |
 | `1.27` ( ) | Update population_gen_z labels/formatti... | `dashboard.py, bot.py, pdf_generator.py, ai_reporter.py` | MEDIA | L109 |
 | `1.28` ( ) | Fix bot | `bot.py` | MEDIA | L110-L116 |
 | `1.29` ( ) | Code cleanup | `main.py, pdf_generator.py, ai_reporter.py` | BASSA | L117 |
-| `1.30` ( ) | Clean root clutter | `root tmp_/debug_, scripts/fetch_demographics.py` | BASSA | L118 |
 | `1.31` ( ) | Re-verify README | `README.md, docs/core_strategy.md, scripts/model_validation.py` | BASSA | L119 |
 | `2.01` (~) | Privacy notice (PRIVACY | `PRIVACY.md` | BASSA | L125 |
 | `2.03` (~) | /delete_my_data + DELETE /leads/{telegr... | `bot.py, main.py, PRIVACY.md` | MEDIA | L126 |
