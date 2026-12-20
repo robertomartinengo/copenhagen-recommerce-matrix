@@ -2,6 +2,13 @@
 
 Universal one-shot rules (Codex, Antigravity, Claude Code, Cline, Cursor). Verbose archive: `docs/AGENT_NOTES_ARCHIVE.md`.
 
+## Short Command Shorthand
+- Triggers (case-insensitive, full user message): `task <ID>` (e.g. `task 1.25`, `Task 3.12`) selects that TODO.md task; `prossima task` (e.g. `Prossima task`) selects the first open task in file order, skipping only completed or explicitly blocked/pending tasks.
+- Treat either trigger as a complete instruction: run Pre-Task Auto Sync first, then inspect only the selected TODO.md task and apply current environment and read-budget rules.
+- If missing, complete, none open, ambiguous, or requiring unstated live/destructive/manual actions or actions unavailable offline in cloud, stop without edits or commit. For `prossima task`, name the first offline, unblocked executable task in one line; do not start it.
+- Otherwise execute in scope, run only relevant checks (offline in cloud), and apply Auto Commit & Push Policy; report UI push/merge if cloud prevents direct push.
+- Finish in max 8 lines (6 remote): task ID and title, changed files, command/test results, commit hash, and push result.
+
 ## Priority & Style
 1. Secrets/PII security (inviolable). 2. Budget zero (free tiers only). 3. Honesty (no invented numbers/claims). 4. Correctness & green tests. 5. Speed.
 - Reply in **Italian**; write code, comments, commits, docs, identifiers in **English**.
