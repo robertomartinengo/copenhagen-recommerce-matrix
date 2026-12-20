@@ -14,7 +14,6 @@ Open Tasks Index lists only open/partial/blocked items; completed `[x]` tasks ar
 | `1.15` (~) | Docker  | `Dockerfile` | BASSA | L95 |
 | `1.22` (~) | scripts/keep_alive | `scripts/keep_alive.py` | BASSA | L96 |
 | `1.24` ( ) | population_gen_z type mismatch (INTEGER... | `schemas.py, seed_data.py, supabase/` | MEDIA | L106 |
-| `1.26` ( ) | Send X-API-Key header from both dashboard | `dashboard.py, bot.py` | BASSA | L108 |
 | `1.27` ( ) | Update population_gen_z labels/formatti... | `dashboard.py, bot.py, pdf_generator.py, ai_reporter.py` | MEDIA | L109 |
 | `1.28` ( ) | Fix bot | `bot.py` | MEDIA | L110-L116 |
 | `1.29` ( ) | Code cleanup | `main.py, pdf_generator.py, ai_reporter.py` | BASSA | L117 |
@@ -104,7 +103,7 @@ Done when: changing profile in dashboard/bot updates real data with `X-API-Key`,
 
 - [ ] **1.24** `population_gen_z` type mismatch (`INTEGER` vs `%` float): migrate DB column to `NUMERIC` (or add `share_18_35_pct`), change `schemas.py` `ZoneBase.population_gen_z` to `float`, and remove `int(...)` truncation in `seed_data.py` `POPULATION_MIN`/`POPULATION_MAX`. (Additive SQL + explicit approval required per DB rules.)
 - [x] **1.25** Fix `dashboard.py` profile selector regression: pass `params={"business_type": active_profile_key}` into `fetch_raw_zones(business_type)` so cache key and API call reflect the sidebar choice.
-- [ ] **1.26** Send `X-API-Key` header from both `dashboard.py` and `bot.py` (`_fetch_with_retry`), read from `API_KEY` env var (breaks with `401` once `5.01` is enabled on Render).
+- [x] **1.26** Send `X-API-Key` header from both `dashboard.py` and `bot.py` (`_fetch_with_retry`), read from `API_KEY` env var (breaks with `401` once `5.01` is enabled on Render).
 - [ ] **1.27** Update `population_gen_z` labels/formatting from `"{:,.0f} residenti"` to `"{:.1f}%"` / `"Quota 18-35 (%)"` across `dashboard.py`, `bot.py`, `pdf_generator.py`, and `ai_reporter.py` (prompt + `_fallback_narrative`).
 - [ ] **1.28** Fix `bot.py` defects:
   - Move misplaced `else:` in `receive_email()` so non-200 API responses actually notify the user.

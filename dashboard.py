@@ -11,6 +11,7 @@ from streamlit_theme import st_theme
 load_dotenv()
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+API_KEY = os.getenv("API_KEY", "")
 
 # --- CONFIGURAZIONE PAGINA ---
 st.set_page_config(
@@ -123,6 +124,7 @@ def fetch_raw_zones(business_type: str):
     response = requests.get(
         f"{API_URL}/zones",
         params={"business_type": business_type},
+        headers={"X-API-Key": API_KEY},
         timeout=40,
     )
     response.raise_for_status()

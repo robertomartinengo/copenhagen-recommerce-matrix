@@ -49,16 +49,19 @@ async def _fetch_with_retry(client: httpx.AsyncClient, url: str) -> httpx.Respon
     last_error: Exception | None = None
     for attempt in range(API_MAX_RETRIES):
         try:
-            return await client.get(url, timeout=API_TIMEOUT)
+            return await client.get(
+                url, headers={"X-API-Key": API_KEY}, timeout=API_TIMEOUT
+            )
         except (httpx.TimeoutException, httpx.NetworkError) as e:
             last_error = e
             if attempt < API_MAX_RETRIES - 1:
                 await asyncio.sleep(2)
     if last_error is not None:
         raise last_error
-    return await client.get(url, timeout=API_TIMEOUT)
+    return await client.get(url, headers={"X-API-Key": API_KEY}, timeout=API_TIMEOUT)
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+API_KEY = os.getenv("API_KEY", "")
 
 # Timeout e retry per le chiamate API. Render free tier può impiegare fino a
 # ~1 minuto per svegliarsi dopo il cold start; un singolo tentativo da 10 s
