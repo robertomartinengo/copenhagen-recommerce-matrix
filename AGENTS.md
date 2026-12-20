@@ -10,9 +10,10 @@ Universal one-shot rules (Codex, Antigravity, Claude Code, Cline, Cursor). Verbo
 - Finish in max 8 lines (6 remote): task ID and title, changed files, command/test results, commit hash, and push result.
 
 ## Task Completion Sync in TODO.md
-- On task completion, update every occurrence of its ID in `TODO.md` in the same commit: mark the detail `[x]` (with note/hash if applicable) and remove its Open Tasks Index row; the Legend has no closed index state.
-- Before commit, use `Select-String` on the task ID to verify no inconsistent states or duplicate `( )` rows remain. `prossima task` treats a task as open only when neither detail nor index marks it complete; stop and report any discrepancy.
-- Final report must state: `TODO.md aggiornato (indice + dettaglio)`.
+- Same execution and commit: update the detail and `## Open Tasks Index` together. `[x]`: detail `[x]` (optional brief `YYYY-MM-DD` note; never guess the in-progress commit hash), remove index row. `[~]`: detail `[~]` with one line on what's missing; keep index row `(~)`. `[!]`: detail `[!]` with one line on the blocker; keep index row `(!)`.
+- Before commit, run `Select-String` on the task ID in `TODO.md`: `[x]` must be absent from the index; partial/blocked must have matching `(~)`/`[~]` or `(!)`/`[!]` states. Stop and report discrepancies.
+- `prossima task`: scan `## Open Tasks Index` top to bottom, skip `(!)`, select the first `( )` only after confirming its detail is not `[x]`; stop and report discrepancies. Mention remaining `(~)` IDs in one line; do not start them automatically.
+- Every task's final report must state its TODO status (`TODO.md`: `<ID> → ...`), the remaining `( )` count and `(~)`/`(!)` IDs, and Git status, commit hash, and push result; say `working tree pulita` when status is empty.
 
 ## Priority & Style
 1. Secrets/PII security (inviolable). 2. Budget zero (free tiers only). 3. Honesty (no invented numbers/claims). 4. Correctness & green tests. 5. Speed.

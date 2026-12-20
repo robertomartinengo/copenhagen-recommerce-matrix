@@ -3,6 +3,7 @@
 Single source of truth for bugs, architecture, product, DevOps, and GTM. Companion: `DECISIONS.md`.
 **Hard rules:** budget zero | no real secrets anywhere | no invented numbers or claims | verify before claiming (`VERIFY`).
 Legend: `[ ]` todo, `[~]` partial, `[x]` done, `[!]` broken/regression found in 2026-12-19 audit.
+Open Tasks Index lists only open/partial/blocked items; completed `[x]` tasks are removed from the index and kept `[x]` in details.
 
 ---
 
