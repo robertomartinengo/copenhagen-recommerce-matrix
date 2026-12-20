@@ -129,9 +129,9 @@ Auto-generated AST index of non-test Python files. Read targeted line ranges ins
 ## `scripts/fetch_demographics.py` (27 lines)
 - *(thin wrapper delegating to `copenhagen_stats.main()`)*
 
-## `scripts/keep_alive.py` (45 lines)
-- `poll_once()` [L16-L35]
-- `main()` [L38-L41]
+## `scripts/keep_alive.py` (63 lines)
+- `poll_once()` [L17-L41]
+- `main()` [L44-L59]
 
 ## `scripts/render_deploy.py` (13 lines)
 - `trigger_deploy()` [L4-L10]

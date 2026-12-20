@@ -93,7 +93,7 @@ Legend: `[ ]` todo, `[~]` partial, `[x]` done, `[!]` broken/regression found in 
 ## Phase 1 - Foundation Fixes & Security (Complete)
 
 - [~] **1.15** Docker `.env` risk — N/A (Dockerfile/compose intentionally empty, no image distributed).
-- [~] **1.22** `scripts/keep_alive.py` built (Render `/zones` ping); external cron setup pending.
+- [~] **1.22** `scripts/keep_alive.py` + GitHub Actions schedule added; set repository variable `API_URL` to the Render service base URL to activate scheduled pings.
 
 ---
 
