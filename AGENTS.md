@@ -8,11 +8,20 @@ Universal one-shot rules (Codex, Antigravity, Claude Code, Cline, Cursor). Verbo
 - One task = minimal diff. No unrequested refactors. Missing decision/value: ask **1** question.
 
 ## 1. Verified Commands (`.github/workflows/ci.yml` & `requirements-dev.txt`)
-PowerShell 5.1 (no `&&`; use `;`). Python 3.13 local, **3.11 CI** (`$env:PYTHONUTF8="1"`, `.\venv\Scripts\python.exe`).
+PowerShell 5.1 (no `&&`; use `;`) *(su Windows locale)*. Python 3.13 local, **3.11 CI** (`$env:PYTHONUTF8="1"`, `.\venv\Scripts\python.exe`).
 - `ruff check .` (`ruff==0.9.9`)
 - `mypy ai_reporter.py autorouting.py cpi_engine.py dashboard.py database.py pdf_generator.py privacy.py schemas.py seed_data.py --ignore-missing-imports` (`mypy==1.15.0`)
 - `pytest --cov=. --cov-report=term-missing` (`pytest==8.3.4`, `pytest-cov==6.0.0`)
 - No blocking servers (`uvicorn`, `streamlit run`, `python bot.py`) in foreground. No Docker. No `pip install` outside `venv`.
+
+## Local Windows vs Remote Cloud (Linux)
+- Windows locale: PowerShell 5.1 (`;`, never `&&`), `.\venv\Scripts\python.exe`, and Auto Commit & Push Policy on `main` apply.
+- Remote Linux containers (including Codex Cloud): use bash/sh and the active container tools (`python`, `pytest`, `ruff`, `mypy`); never use `C:\...` or `.\venv\Scripts\python.exe` paths.
+- Remote environments have no real `.env` or live secrets; tests must remain fully offline with fakes/mocks and the `.invalid` placeholders from `ci.yml` (and `conftest.py`, if present).
+- Cloud/PR-based environments or environments without credentials to push to `main`: use a dedicated branch and PR diff for manual review; never force-push to `main` and report Git outcomes clearly.
+- Prefer self-contained tasks that can be tested offline. Defer live Streamlit visual checks, Telegram bot checks, Supabase migrations, and `--apply` runs.
+- In the report, list manual or visual checks deferred until returning to the Windows PC.
+- In the report, say whether changed files require `git pull` on the Windows PC before continuing.
 
 ## 2. Read Budget & Navigation (MANDATORY)
 - Check `docs/CODE_MAP.md` before opening any `.py` >200 lines; read only needed `[Lstart-Lend]` ranges.
