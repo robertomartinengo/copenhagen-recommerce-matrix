@@ -18,10 +18,9 @@ PowerShell 5.1 (no `&&`; use `;`) *(su Windows locale)*. Python 3.13 local, **3.
 - Windows locale: PowerShell 5.1 (`;`, never `&&`), `.\venv\Scripts\python.exe`, and Auto Commit & Push Policy on `main` apply.
 - Remote Linux containers (including Codex Cloud): use bash/sh and the active container tools (`python`, `pytest`, `ruff`, `mypy`); never use `C:\...` or `.\venv\Scripts\python.exe` paths.
 - Remote environments have no real `.env` or live secrets; tests must remain fully offline with fakes/mocks and the `.invalid` placeholders from `ci.yml` (and `conftest.py`, if present).
-- Cloud/PR-based environments or environments without credentials to push to `main`: use a dedicated branch and PR diff for manual review; never force-push to `main` and report Git outcomes clearly.
+- Windows and cloud/tablet tasks follow the same post-task staging, secret-scan, Conventional Commit, and push policy on `main` or the current branch. If cloud/sandbox permissions, auth, network, or PR-only policy physically prevent pushing to `main`, do not force or bypass controls; leave the clean commit on its branch/workspace and report that only UI push/merge remains.
 - Prefer self-contained tasks that can be tested offline. Defer live Streamlit visual checks, Telegram bot checks, Supabase migrations, and `--apply` runs.
 - In the report, list manual or visual checks deferred until returning to the Windows PC.
-- In the report, say whether changed files require `git pull` on the Windows PC before continuing.
 
 ## 2. Read Budget & Navigation (MANDATORY)
 - Check `docs/CODE_MAP.md` before opening any `.py` >200 lines; read only needed `[Lstart-Lend]` ranges.
@@ -44,6 +43,10 @@ PowerShell 5.1 (no `&&`; use `;`) *(su Windows locale)*. Python 3.13 local, **3.
 - **Git:** Explicit `git add <file>` (never `.`/`-A`). Conventional Commits (`type(scope): subject`, ≤72 chars). No `--force`/`--no-verify`/`reset --hard`. Secret scan staged diff before commit (`sb_secret_|sb_publishable_|rnd_|eyJ|\d{8,10}:[A-Za-z0-9_-]{35}`).
 - **Docs:** Update `TODO.md`/`DECISIONS.md` (`D-0XX`) on real changes; run `scripts/pitch_claims_audit.py` after editing `README.md`/`docs/core_strategy.md`. Report measured numbers only.
 - **Summary (Italian, short):** changes, files, real outputs, commit/push, doc updates, next step + max 1 question.
+
+### Pre-Task Auto Sync
+- At the start of every local or remote task, run `git status`; if `origin` exists, the working tree is clean, and HEAD is attached, run `git pull --ff-only` on the current branch before reading or editing files.
+- If local changes, conflicts, detached HEAD, or a non-fast-forward pull prevent sync, stop and report; never use `reset --hard`, automatic rebase, or silent stash.
 
 ### Auto Commit & Push Policy
 - After the task is complete and all required relevant checks pass (docs/Markdown only: `git diff --check`), commit and push automatically. If a check fails, do not commit or push.
