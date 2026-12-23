@@ -23,7 +23,8 @@ def poll_once() -> bool:
     target = api_url.rstrip("/") + "/zones"
     try:
         req = urllib.request.Request(target, method="GET")
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        # Render free instances can take 50 seconds or more to wake from sleep.
+        with urllib.request.urlopen(req, timeout=120) as resp:
             resp.read(1)  # Consume a byte without logging API response data.
             print(
                 f"[keep_alive] GET /zones -> HTTP {resp.status}",

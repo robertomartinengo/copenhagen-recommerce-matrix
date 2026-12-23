@@ -12,7 +12,6 @@ Open Tasks Index lists only open/partial/blocked items; completed `[x]` tasks ar
 | ID | Short title | Likely files | Difficulty | Lines |
 |---|---|---|---|---|
 | `1.15` (~) | Docker  | `Dockerfile` | BASSA | L95 |
-| `1.22` (~) | scripts/keep_alive | `scripts/keep_alive.py` | BASSA | L96 |
 | `1.24` ( ) | population_gen_z type mismatch (INTEGER... | `schemas.py, seed_data.py, supabase/` | MEDIA | L106 |
 | `1.27` ( ) | Update population_gen_z labels/formatti... | `dashboard.py, bot.py, pdf_generator.py, ai_reporter.py` | MEDIA | L109 |
 | `1.28` ( ) | Fix bot | `bot.py` | MEDIA | L110-L116 |
@@ -91,7 +90,7 @@ Open Tasks Index lists only open/partial/blocked items; completed `[x]` tasks ar
 ## Phase 1 - Foundation Fixes & Security (Complete)
 
 - [~] **1.15** Docker `.env` risk — N/A (Dockerfile/compose intentionally empty, no image distributed).
-- [~] **1.22** `scripts/keep_alive.py` + GitHub Actions schedule added; set repository variable `API_URL` to the Render service base URL to activate scheduled pings.
+- [x] **1.22** `scripts/keep_alive.py` + GitHub Actions schedule configured with `API_URL`; allow up to 120 seconds for Render free-instance wake-up.
 
 ---
 
