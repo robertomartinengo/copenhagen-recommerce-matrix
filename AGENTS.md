@@ -1,3 +1,5 @@
+# Project status: Paused (2026-12-24). This repository is a public historical snapshot; do not restart feature development without an explicit reopening decision.
+
 # AGENTS.md — Copenhagen Re-Commerce Matrix
 
 Universal one-shot rules (Codex, Antigravity, Claude Code, Cline, Cursor). Verbose archive: `docs/AGENT_NOTES_ARCHIVE.md`.

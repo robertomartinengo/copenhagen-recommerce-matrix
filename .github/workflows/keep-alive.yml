@@ -1,8 +1,7 @@
 name: Keep Render service awake
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
+  # Disabled on 2026-12-24 while repository is paused
   workflow_dispatch:
 
 permissions:

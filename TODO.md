@@ -1,5 +1,7 @@
 # TODO - Copenhagen Re-Commerce Matrix
 
+> **Status: FROZEN / PAUSED — 2026-12-24.** Active development is stopped because the current business model did not support a sustainable recurring service, and key data and methodology assumptions need reconsideration. All open and partial items below are frozen. See the [project retrospective](docs/PROJECT_RETROSPECTIVE.md).
+
 Single source of truth for bugs, architecture, product, DevOps, and GTM. Companion: `DECISIONS.md`.
 **Hard rules:** budget zero | no real secrets anywhere | no invented numbers or claims | verify before claiming (`VERIFY`).
 Legend: `[ ]` todo, `[~]` partial, `[x]` done, `[!]` broken/regression found in 2026-12-19 audit.
@@ -59,7 +61,7 @@ Open Tasks Index lists only open/partial/blocked items; completed `[x]` tasks ar
 | `6.04` ( ) | Free static landing page | `docs/` | MEDIA | L199 |
 | `6.05` ( ) | Freemium tiers | `main.py, bot.py, dashboard.py` | ALTA | L200 |
 | `6.06` ( ) | API-as-a-service | `main.py, PRIVACY.md` | ALTA | L201 |
-| `6.08` ( ) | Honest AI framing (IASC/CBS/ITU) | `docs/core_strategy.md` | BASSA | L202 |
+| `6.08` ( ) | Honest AI framing | `docs/core_strategy.md` | BASSA | L202 |
 | `6.09` ( ) | Narrative log maintenance | `DECISIONS.md` | BASSA | L203 |
 | `6.10` ( ) | Competition rules & deadlines | `docs/` | BASSA | L204 |
 | `6.11` ( ) | Pilot design-partner offer | `docs/, DECISIONS.md` | MEDIA | L205 |
@@ -140,7 +142,7 @@ Done when: every monthly run writes dated snapshots to `zone_metrics`, the API r
 - [ ] **3.12 Data quality & scraper drift checks.** Fail loudly / alert in GitHub Actions if KKBEF1/KKIND3 ASP selectors break, districts < 11, Overpass returns 0 POIs, or values shift >30% month-over-month. Commit OSM/WFS snapshots in `update-demographics.yml` too.
 - [ ] **3.13 Cross-city normalization strategy.** Min-max on 11 districts is outlier-sensitive and breaks city-to-city comparison. Evaluate percentile ranks, z-scores, or national reference bands before adding city #2.
 - [ ] **3.14 Differentiate `upcycling` vs `curated_vintage`.** D-030 found Spearman 0.99 between them. Add a distinguishing feature (e.g. OSM textile/fabric/tailor/repair POIs) or merge/re-weight profiles based on `6.02`.
-- [ ] **3.15 Free OSM location proxies (real-estate substitute).** Add zero-cost layers via Overpass: Metro/S-tog station density, university/student housing proximity, pedestrian streets, café density (youth footfall proxy). Keep separate from CPI until validated.
+- [ ] **3.15 Free OSM location proxies (real-estate substitute).** Add zero-cost layers via Overpass: Metro/S-tog station density, student housing proximity, pedestrian streets, café density (youth footfall proxy). Keep separate from CPI until validated.
 - [ ] **3.16 Second pilot city (e.g. Aarhus or Odense).** Prove multi-city architecture works by adding rows + config only (no code forks). Uses StatBank national tables + OSM.
 
 ---
@@ -196,7 +198,7 @@ Focus on demo/B2B-conversion wins first; defer auth/white-label/payments until r
 - [ ] **6.04 Free static landing page** (e.g. GitHub Pages) with interactive screenshots + GDPR-compliant waitlist.
 - [ ] **6.05 Freemium tiers** — only after `1.26`, `2.01`–`2.03`, and real demand.
 - [ ] **6.06 API-as-a-service** — only after checking OSM ODbL + Statistics Denmark licences and securing a pilot buyer.
-- [ ] **6.08 Honest AI framing (IASC/CBS/ITU).** Pitch as "deterministic, open-data CPI + zero-PII LLM strategic narration" (add `4.03` NL search if pursuing stronger AI angle).
+- [ ] **6.08 Honest AI framing.** Document where deterministic CPI ends and generated narration begins (add `4.03` natural-language search only if independently justified).
 - [ ] **6.09 Narrative log maintenance.** Append one verifiable line to `DECISIONS.md` after every milestone.
 - [ ] **6.10 Competition rules & deadlines.** Record official rubrics/dates when available.
 - [ ] **6.11 Pilot design-partner offer.** Recruit 1–2 Copenhagen re-commerce operators to test a real site-selection decision and publish an anonymized case study (real traction > hypothetical TAM).

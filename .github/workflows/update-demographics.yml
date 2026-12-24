@@ -1,8 +1,7 @@
 name: Update demographics data
 
 on:
-  schedule:
-    - cron: "0 0 1 * *"  # primo giorno di ogni mese, mezzanotte UTC
+  # Disabled on 2026-12-24 while repository is paused
   workflow_dispatch:
 
 jobs:

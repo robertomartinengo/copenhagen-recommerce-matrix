@@ -1,8 +1,7 @@
 name: Anonymize old leads
 
 on:
-  schedule:
-    - cron: "17 3 1 * *"
+  # Disabled on 2026-12-24 while repository is paused
   workflow_dispatch:
 
 jobs:
